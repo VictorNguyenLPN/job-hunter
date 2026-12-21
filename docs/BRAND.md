@@ -1,0 +1,95 @@
+# Job Hunter frontend design standard
+
+Job Hunter helps users turn their confirmed experience into a CV for a specific role. Give each screen one main task, with its evidence, status, and next action close together.
+
+## Identity
+
+The approved mark depicts a running ninja releasing a CV tilted 45° at hand height. The wordmark reads **Job Hunter**. The brand line is **Tạo CV theo từng vị trí ứng tuyển**. Use it when the product needs an introduction.
+
+| Use | File on light surfaces | File on dark surfaces |
+| --- | --- | --- |
+| Header, footer, and sign-in header | [Horizontal logo](../public/brand/logo.svg) | [Horizontal logo](../public/brand/logo-dark.svg) |
+| Collapsed navigation and compact spaces | [Ninja mark](../public/brand/mark.svg) | [Ninja mark](../public/brand/mark-dark.svg) |
+| Browser tab | [Favicon](../public/brand/favicon.svg) | Same asset |
+| Apple home-screen shortcut | [Apple touch icon](../public/brand/apple-touch-icon.png) | Same asset |
+| Shared links | [Social image](../public/brand/social-card.png) | Same asset |
+
+Use the horizontal logo in shared navigation at **210 px wide on desktop** and **184 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
+
+## Color and theme
+
+The interface starts with **pure white** `#FFFFFF` in light mode and **pure black** `#000000` in dark mode. Use neutral grays for surfaces, dividers, and supporting controls. Reserve color for the logo, selection, keyboard focus, and semantic status. The logo palette is **ink green** `#173C35`, **rust** `#BC542F`, and **paper** `#FFF2D9`. Use [theme.css](../assets/brand/theme.css) as the source of truth for interface colors and geometry. Apply each semantic surface and its matching foreground together.
+
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `background` / `foreground` | `#FFFFFF` / `#111111` | `#000000` / `#F5F5F5` | Workspace and body text |
+| `card` / `card-foreground` | `#FFFFFF` / `#111111` | `#111111` / `#F5F5F5` | Distinct surfaces such as sign-in or a dialog |
+| `primary` / `primary-foreground` | `#111111` / `#FFFFFF` | `#F5F5F5` / `#111111` | Main action and active navigation indicator |
+| `secondary` / `secondary-foreground` | `#EEEEEE` / `#242424` | `#242424` / `#EEEEEE` | Supporting actions |
+| `muted` / `muted-foreground` | `#F5F5F5` / `#525252` | `#181818` / `#A3A3A3` | Quiet surfaces and supporting text |
+| `accent` / `accent-foreground` | `#F5EAE5` / `#78361F` | `#251711` / `#F2AB8D` | Selection and low-emphasis highlights |
+| `success` / `success-foreground` | `#EAF2EC` / `#285037` | `#14231A` / `#B9DDC2` | Confirmed facts and approved revisions |
+| `warning` / `warning-foreground` | `#F7EEDC` / `#664411` | `#2A2113` / `#ECCC90` | Facts to verify and revisions awaiting approval |
+| `info` / `info-foreground` | `#EEEEEE` / `#434343` | `#242424` / `#D6D6D6` | Processing and informational notices |
+| `destructive` / `destructive-foreground` | `#A12A36` / `#FFFFFF` | `#F3A3A7` / `#341418` | Error states and destructive actions |
+| `border` | `#DEDEDE` | `#333333` | Section dividers |
+| `input` | `#858585` | `#737373` | Visible control boundaries |
+| `ring` | `#8C3F24` | `#E89A76` | Keyboard focus |
+
+## Layout and typography
+
+- Compose each task on one workspace surface. Group related content with headings, whitespace, and thin dividers. Use a single distinct surface for an independent object such as the CV sheet.
+- Center the workspace in a container up to **1264 px** wide. Use horizontal gutters of 16 px on phones, 24 px from 768 px, and 48 px from 1024 px. Use 4, 8, 12, 16, 24, 32, and 48 px as the spacing scale. Use the shared 10 px radius on controls and panels.
+- Start with one column. At 1024 px and above, a document workspace can use a main content column and a 280–320 px side column for context and actions. Keep the same content and keyboard reading order when the columns stack.
+- Use the **ChatGPT web system font stack** for interface text. The device supplies its native face. OpenAI Sans is an optional brand typeface that requires the original webfont files with permission for Job Hunter to serve them. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [ChatGPT web typography inspection](https://font-inspector.com/fonts-used-by/chatgpt) · [OpenAI brand guidelines](https://openai.com/brand/)
+
+| Text role | Size / line height | Weight |
+| --- | --- | --- |
+| Page heading | 28/36 px on mobile, 36/44 px on desktop | 700 |
+| Section heading | 20/28 px | 600 |
+| Body and form fields | 16/24 px | 400 |
+| Navigation, controls, and field labels | 14/20 px | 600 |
+| Supporting metadata | 12/16 px | 400–500 |
+
+## Components, states, and copy
+
+- Use shared shadcn/ui primitives and semantic theme tokens. Give each decision area one prominent primary action. Use links for navigation and buttons for operations. Put status and feedback close to the item or action they describe.
+- Use visible labels for inputs. Put format limits by the input and describe the fix beside an invalid field. Keep entered values available when a request fails.
+- Name actions with a verb and its object, such as `Tải tài liệu`, `Tìm việc làm`, `Duyệt CV`, and `Tải CV`. Use concise Vietnamese in the interface and retain the original language of source excerpts.
+- Pair every status color with a label. Use `Đang xử lý` for work in progress, `Cần xác minh` for unresolved evidence, and `Đã duyệt` for a successful approval. For an empty search, explain the outcome and offer `Dán mô tả công việc`. For a failed upload, identify the affected file and offer a retry.
+- Keep the core action and its state visible at mobile widths. Use the `ring` token for a visible keyboard focus indicator with an offset. Use a 44 × 44 px touch area for primary controls, meaningful accessible names for icon controls, and the user's reduced-motion preference for transitions.
+- Apply WCAG 2.2 AA. Verify text at 4.5:1 for normal text and 3:1 for large text. Check 3:1 for required control boundaries and indicators against adjacent colors, and verify pointer targets and focus visibility. [Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Control contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [Focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
+
+## Screen patterns
+
+| Flow | Content and action |
+| --- | --- |
+| Sign-in | Put the horizontal logo above a single form. Keep field labels, recovery, and validation near the input and sign-in action. |
+| Profile and evidence | Present facts in rows with confirmation status. Open the matching excerpt from the fact and keep confirmation and corrections close to the evidence. |
+| Job search | Keep role and location filters near the results. Show the posting source and original link, and give users access to the pasted job description flow. |
+| CV review and download | Show the CV and its application destination together. On desktop, place the CV to the left and the destination, approval, and downloads to the right. Stack the context and actions after the CV on narrow screens. |
+| CV revision and submission | Show the current revision and its approval status. Make the Markdown and LaTeX downloads available after approval of that revision and destination. Edits to either return the UI to `Chờ duyệt`. Record submission when the user marks it after submitting on the recruitment site. |
+
+## Appearance preferences
+
+[appearance.ts](../assets/brand/appearance.ts) defines the option lists and defaults for theme, palette, language, and font. Render controls from those lists even when a list contains one option. Persist stable IDs together under `job-hunter:appearance:v1` in browser storage. On read, resolve each saved ID against the available options so a removed or disabled option resets only its own setting.
+
+| Preference | Default | How to extend |
+| --- | --- | --- |
+| Theme | `light` | Add an option with a display label and its light or dark color scheme. |
+| Palette | `job-hunter` | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. |
+| Language | `vi` | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting. |
+| Font | `chatgpt-web` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
+
+## Next.js setup
+
+1. Import `assets/brand/theme.css` from the global stylesheet, after the framework imports. Keep the shadcn/ui utility mappings and remove generated declarations for tokens supplied by the brand stylesheet. Map the app's sans-serif font to `--brand-font-sans`. Use `loadAppearance`, `saveAppearance`, and `applyAppearance` at the app root to restore the user's choice and set the palette, language, and dark class consistently. [shadcn/ui theming](https://ui.shadcn.com/docs/theming)
+2. Reference files under `public/brand/` with the URL prefix `/brand/`. Select the light or dark logo through the same theme state that controls the app shell. [Next.js public folder](https://nextjs.org/docs/app/api-reference/file-conventions/public-folder)
+3. Set `metadata.icons.icon` to `/brand/favicon.svg` and `metadata.icons.apple` to `/brand/apple-touch-icon.png`. Use `/brand/social-card.png` (1200 × 630) for `openGraph.images` and `twitter.images`, with `metadataBase` set to the deployment origin. [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+
+## Frontend review
+
+- Check the affected screen at 320, 390, 768, and 1440 px in both themes. Confirm that the logo, Vietnamese labels, long source names, and primary action fit.
+- Use the keyboard to complete the main interaction. Check focus visibility, form errors, and supported loading, empty, and success states.
+- For CV changes, verify that editing the content or application destination requires approval of the new revision before both downloads become available.
+- When changing the app shell or metadata, verify the logo variant, browser tab icon, and link preview.

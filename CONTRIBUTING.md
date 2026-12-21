@@ -1,0 +1,80 @@
+# Team workflow
+
+Track work in Trello. **Backlog → Ready → In progress → In review → Done.** Record blockers and who can resolve them on the card. Use GitHub for code, pull requests, and CI results.
+
+## Roles
+
+- **Manager** maintains the product scope, prioritizes and assigns Trello cards, and makes release decisions.
+- **Card owner** implements, tests, opens the PR, and addresses feedback.
+- **Reviewer** is another teammate who verifies the change. A maintainer merges it and a named release owner verifies deployment. The manager can fill either operational role.
+
+## Workflow
+
+| Step | What to do | Move forward when |
+| --- | --- | --- |
+| **1. Define the scope** | Use the [product specification](docs/PRODUCT.md) to identify user flows and acceptance criteria. Update the spec and affected cards when scope changes. | Each planned outcome has a criterion the team can verify. |
+| **2. Split and assign** | Create one [Trello card](#trello-card) per verifiable outcome. Assign an owner and name a reviewer. | The owner can start. Move the card to **Ready**. |
+| **3. Start a branch** | On `main`, run `git pull --ff-only`, then create a branch such as `feat/cv-approval` or `codex/cv-approval`. Give the agent the card and relevant spec section. If the card is inaccessible to the agent, provide its contents in the task brief. | Move the card to **In progress**. |
+| **4. Implement and test** | Implement the change. Exercise the normal flow, a relevant failure case, and any affected existing behavior. Record commands and results. Use the [commit format](#commit-messages). | Each criterion has evidence or a stated gap. |
+| **5. Open a PR and run CI** | Push the branch and open a PR to `main` with the Trello card URL, a summary, and test evidence. Attach the PR URL to the card. CI runs configured checks on PR updates. [Trello card attachments](https://support.atlassian.com/trello/docs/adding-attachments-to-cards/) | Request review and move the card to **In review** when the PR is ready. |
+| **6. Review and fix** | A teammate checks the diff against the card and reproduces important behavior. Fix blockers and failed checks on the same branch, then request another review. | Criteria are verified, a teammate approves, and required checks pass. |
+| **7. Merge** | A maintainer merges into `main`. The card owner verifies that the merged change completes the card. | The owner moves the card to **Done** in Trello. |
+| **8. Deploy and verify** | Deploy a reviewed `main` commit to staging. Check that the app opens and the changed flow works. For a production release, get manager approval to promote that version, then verify it in the target environment. Record the commit and result. If verification fails, stop promotion and restore the last working release if needed. | The release works in its target environment. |
+
+`git pull` updates your local branch. `git push` publishes your changes. A **pull request (PR)** asks to review and merge them. **CI** runs checks. **CD** delivers a reviewed build and can deploy it automatically.
+
+## Commit messages
+
+Job Hunter adds one emoji and requires a scope in the `type(scope): message` structure. Use the exact emoji paired with the type below. [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/)
+
+```text
+<emoji> <type>(<scope>): <message>
+```
+
+- Choose the type for the kind of change and the scope for the affected area. Use a lowercase scope such as `cv`, `profile`, `jobs`, `workflow`, or `ci`. Join multiword scopes with hyphens. Use `repo` for repository-wide changes.
+- Write a short English message that starts with an action verb and describes the change. Use the same format for the final commit subject when squash merging.
+
+| Emoji | Type | Use for |
+| --- | --- | --- |
+| ✨ | `feat` | Add a capability |
+| 🐛 | `fix` | Correct a defect |
+| 🔧 | `chore` | Maintain repository or development tooling |
+| 📝 | `docs` | Update documentation |
+| ♻️ | `refactor` | Restructure code while preserving behavior |
+| 💄 | `style` | Adjust formatting or presentation while preserving behavior |
+| ✅ | `test` | Add or update tests |
+| ⚡️ | `perf` | Improve performance |
+| 📦 | `build` | Change the build system, packaging, or dependencies |
+| 👷 | `ci` | Change CI or deployment workflows |
+| ⏪ | `revert` | Undo an earlier commit |
+
+```text
+✨ feat(ci): add a build report generator
+🐛 fix(cv): block export after editing an approved revision
+👷 ci(checks): run integration tests on pull requests
+📝 docs(workflow): document commit message conventions
+```
+
+## Build and release checks
+
+Document build and test commands and run them in CI. Require configured checks and a review before merging into `main`. Record manual verification in the PR. Document deployment steps and automate them once they are repeatable. [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
+
+## Trello card
+
+- **Outcome and spec** — describe one change and link its product criterion.
+- **Acceptance checklist** — state what should happen and how to verify it.
+- **Owner and reviewer** — assign the card owner and name the teammate who reviews the PR.
+- **Dependencies and links** — record blockers and attach the PR URL when available.
+
+**Example.** Require approval again after a CV edit ([P05](docs/PRODUCT.md#acceptance-criteria)). Edit an approved CV, verify both download formats are blocked, then reapprove it and verify both contain the edited content.
+
+## Shared agent skills
+
+Codex and Antigravity share [AGENTS.md](AGENTS.md) and `.agents/skills/`. Keep one writer per branch and use a fresh session for agent-assisted review. Invoke `$skill-name` in Codex or `/<skill-name>` in Antigravity where available. [Codex skills](https://learn.chatgpt.com/docs/build-skills), [Antigravity skills](https://antigravity.google/docs/skills/)
+
+| Skill | When to use it | Output |
+| --- | --- | --- |
+| [job-hunter-implement](.agents/skills/job-hunter-implement/SKILL.md) | Implementing an assigned Trello card | Focused changes, verification against the criteria, and a PR-ready summary. |
+| [job-hunter-review](.agents/skills/job-hunter-review/SKILL.md) | Reviewing a PR or diff | Prioritized findings with evidence and any checks the reviewer could not perform. |
+
+Use the [skill guide](docs/SKILLS.md) to choose specialist skills for a card and the [PR template](.github/PULL_REQUEST_TEMPLATE.md) when opening a PR.

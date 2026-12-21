@@ -1,0 +1,81 @@
+:root,
+.dark {
+  --brand-ink: #173c35;
+  --brand-rust: #bc542f;
+  --brand-paper: #fff2d9;
+  --font-chatgpt-web: -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
+  --brand-font-sans: var(--font-chatgpt-web);
+  --brand-logo-width: 13.125rem;
+  --brand-logo-width-compact: 11.5rem;
+  --brand-mark-size: 2rem;
+  --brand-content-max: 79rem;
+  --radius: 0.625rem;
+
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--card-foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--accent-foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+}
+
+:root:not([data-palette]),
+[data-palette="job-hunter"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #111111;
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --primary: #111111;
+  --primary-foreground: #ffffff;
+  --secondary: #eeeeee;
+  --secondary-foreground: #242424;
+  --muted: #f5f5f5;
+  --muted-foreground: #525252;
+  --accent: #f5eae5;
+  --accent-foreground: #78361f;
+  --destructive: #a12a36;
+  --destructive-foreground: #ffffff;
+  --border: #dedede;
+  --input: #858585;
+  --ring: #8c3f24;
+  --success: #eaf2ec;
+  --success-foreground: #285037;
+  --warning: #f7eedc;
+  --warning-foreground: #664411;
+  --info: #eeeeee;
+  --info-foreground: #434343;
+}
+
+.dark:not([data-palette]),
+.dark[data-palette="job-hunter"] {
+  color-scheme: dark;
+  --background: #000000;
+  --foreground: #f5f5f5;
+  --card: #111111;
+  --card-foreground: var(--foreground);
+  --primary: #f5f5f5;
+  --primary-foreground: #111111;
+  --secondary: #242424;
+  --secondary-foreground: #eeeeee;
+  --muted: #181818;
+  --muted-foreground: #a3a3a3;
+  --accent: #251711;
+  --accent-foreground: #f2ab8d;
+  --destructive: #f3a3a7;
+  --destructive-foreground: #341418;
+  --border: #333333;
+  --input: #737373;
+  --ring: #e89a76;
+  --success: #14231a;
+  --success-foreground: #b9ddc2;
+  --warning: #2a2113;
+  --warning-foreground: #eccc90;
+  --info: #242424;
+  --info-foreground: #d6d6d6;
+}
