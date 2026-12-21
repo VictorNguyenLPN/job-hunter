@@ -1,3 +1,11 @@
+@font-face {
+  font-family: "Geist";
+  src: url("./fonts/geist/Geist-Variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 :root,
 .dark {
   --brand-ink: #173c35;
@@ -5,7 +13,8 @@
   --brand-paper: #fff2d9;
   --font-chatgpt-web: -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
     Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
-  --brand-font-sans: var(--font-chatgpt-web);
+  --font-geist: "Geist", var(--font-chatgpt-web);
+  --brand-font-sans: var(--font-geist);
   --brand-logo-width: 14rem;
   --brand-logo-width-compact: 12.25rem;
   --brand-mark-size: 2rem;

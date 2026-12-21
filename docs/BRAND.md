@@ -44,7 +44,7 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 - Compose each task on one workspace surface. Group related content with headings, whitespace, and thin dividers. Use a single distinct surface for an independent object such as the CV sheet.
 - Center the workspace in a container up to **1264 px** wide. Use horizontal gutters of 16 px on phones, 24 px from 768 px, and 48 px from 1024 px. Use 4, 8, 12, 16, 24, 32, and 48 px as the spacing scale. Use the shared 10 px radius on controls and panels.
 - Start with one column. At 1024 px and above, a document workspace can use a main content column and a 280–320 px side column for context and actions. Keep the same content and keyboard reading order when the columns stack.
-- Use the **ChatGPT web system font stack** for interface text. The device supplies its native face. OpenAI Sans is an optional brand typeface that requires the original webfont files with permission for Job Hunter to serve them. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [ChatGPT web typography inspection](https://font-inspector.com/fonts-used-by/chatgpt) · [OpenAI brand guidelines](https://openai.com/brand/)
+- Use **Geist Sans** for interface text. Both apps serve the same variable font from the Geist 1.8.0 release, with Vietnamese glyphs and weights 100 through 900. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [Geist release](https://github.com/vercel/geist-font/releases/tag/1.8.0) · [Font license](../assets/brand/fonts/geist/OFL.txt)
 
 | Text role | Size / line height | Weight |
 | --- | --- | --- |
@@ -82,7 +82,7 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 | Theme | `light` | Add an option with a display label and its light or dark color scheme. |
 | Palette | `job-hunter` | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. |
 | Language | `vi` | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting. |
-| Font | `chatgpt-web` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
+| Font | `geist` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
 
 ## Next.js setup
 
