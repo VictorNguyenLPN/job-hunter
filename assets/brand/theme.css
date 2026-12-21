@@ -6,8 +6,8 @@
   --font-chatgpt-web: -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
     Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
   --brand-font-sans: var(--font-chatgpt-web);
-  --brand-logo-width: 13.125rem;
-  --brand-logo-width-compact: 11.5rem;
+  --brand-logo-width: 14rem;
+  --brand-logo-width-compact: 12.25rem;
   --brand-mark-size: 2rem;
   --brand-content-max: 79rem;
   --radius: 0.625rem;

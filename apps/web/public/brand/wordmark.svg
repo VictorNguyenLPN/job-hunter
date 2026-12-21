@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="54" viewBox="94 37 330 54" role="img" aria-label="Job Hunter">
+<title>Job Hunter</title>
+<defs>
+  <linearGradient id="speed-trail">
+    <stop offset="0" stop-color="#BC542F" stop-opacity=".32"/>
+    <stop offset="1" stop-color="#BC542F"/>
+  </linearGradient>
+</defs>
+<g fill="url(#speed-trail)">
+  <path d="M112 49 L135 47.35 l-3 3.3Z"/>
+  <path d="M97 59 L135 56.7 l-3 4.6Z"/>
+  <path d="M278 86 L341 84.1 l-3 3.8Z"/>
+</g>
+<g fill="#173C35" fill-rule="evenodd" transform="translate(116 80.5) scale(.88) skewX(-9)">
+  <path d="M18-46H41L37-38H34V-16C34-5 27 1 16 1 8 1 2-3 0-10L8-14C9-9 12-7 16-7 22-7 25-10 25-16V-38H14Z"/>
+  <path transform="translate(38)" d="M17-35C27-35 34-28 34-17S27 1 17 1 0-6 0-17 7-35 17-35ZM17-27C12-27 9-23 9-17S12-7 17-7 25-11 25-17 22-27 17-27Z"/>
+  <path transform="translate(77)" d="M0-43 9-46V-30C12-33 16-35 21-35 30-35 36-28 36-17S30 1 21 1C15 1 11-1 8-5L6 0H0ZM18-27C13-27 9-23 9-17S13-7 18-7 27-11 27-17 23-27 18-27Z"/>
+  <path transform="translate(130)" d="M0-46H9V-27L30-30V-46H39V0H30V-21L9-18V0H0Z"/>
+  <path transform="translate(175)" d="M0-34H9V-14C9-9 11-7 15-7 21-7 24-11 24-16V-34H33V0H26L25-5C22-1 18 1 13 1 4 1 0-4 0-13Z"/>
+  <path transform="translate(214)" d="M0-34H7L9-29C12-33 16-35 21-35 29-35 33-30 33-21V0H24V-20C24-25 22-27 18-27 12-27 9-23 9-18V0H0Z"/>
+  <path transform="translate(252)" d="M5-42 14-45V-34H26L22-27H14V-11C14-8 15-7 18-7H23V0H16C9 0 5-4 5-11V-27H0V-34H5Z"/>
+  <path transform="translate(279)" d="M17-35C28-35 34-28 34-17V-14H9C10-9 13-7 19-7 23-7 27-9 30-12L34-6C30-2 25 1 18 1 7 1 0-6 0-17S7-35 17-35ZM9-21H25C24-25 21-28 17-28S10-25 9-21Z"/>
+  <path transform="translate(318)" d="M0-34H7L9-28C12-33 17-35 23-35L20-26C13-27 9-23 9-16V0H0Z"/>
+</g>
+</svg>

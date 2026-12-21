@@ -9,12 +9,15 @@ The approved mark depicts a running ninja releasing a CV tilted 45° at hand hei
 | Use | File on light surfaces | File on dark surfaces |
 | --- | --- | --- |
 | Header, footer, and sign-in header | [Horizontal logo](../apps/web/public/brand/logo.svg) | [Horizontal logo](../apps/web/public/brand/logo-dark.svg) |
+| Standalone lettering | [Job Hunter wordmark](../apps/web/public/brand/wordmark.svg) | [Job Hunter wordmark](../apps/web/public/brand/wordmark-dark.svg) |
 | Collapsed navigation and compact spaces | [Ninja mark](../apps/web/public/brand/mark.svg) | [Ninja mark](../apps/web/public/brand/mark-dark.svg) |
 | Browser tab | [Favicon](../apps/web/public/brand/favicon.svg) | Same asset |
 | Apple home-screen shortcut | [Apple touch icon](../apps/web/public/brand/apple-touch-icon.png) | Same asset |
 | Shared links | [Social image](../apps/web/public/brand/social-card.png) | Same asset |
 
-Use the horizontal logo in shared navigation at **210 px wide on desktop** and **184 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
+Use the horizontal logo in shared navigation at **224 px wide on desktop** and **196 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
+
+The planned header design uses the standalone wordmark on desktop and the ninja mark on mobile.
 
 ## Color and theme
 

@@ -9,14 +9,14 @@ export default function HomePage() {
             <Image
               src="/brand/logo.svg"
               alt="Job Hunter"
-              width={398}
+              width={424}
               height={104}
               className="h-auto w-full dark:hidden"
             />
             <Image
               src="/brand/logo-dark.svg"
               alt="Job Hunter"
-              width={398}
+              width={424}
               height={104}
               className="hidden h-auto w-full dark:block"
             />
