@@ -1,9 +1,7 @@
 import {
-  ArrowDown,
   ArrowUp,
   ArrowUpRight,
   Building2,
-  ChevronDown,
   Compass,
   GraduationCap,
   Hexagon,
@@ -11,7 +9,6 @@ import {
   Mountain,
   Network,
   Orbit,
-  Plus,
   Shapes,
   Sparkles,
   Triangle,
@@ -22,16 +19,10 @@ import markDark from "../../web/public/brand/mark-dark.svg";
 import wordmarkDark from "../../web/public/brand/wordmark-dark.svg";
 import { footerSocialIcons } from "./footer-social-icons";
 import heroArtwork from "./hero-cv.webp";
-import { CvExample, WorkflowCarousel } from "./landing-interactions";
+import { WorkflowCarousel } from "./landing-interactions";
 import styles from "./landing.module.css";
-import { TechnologyStack } from "./technology-stack";
 
 const appUrl = new URL(process.env.APP_ORIGIN ?? "http://localhost:3000");
-
-const links = [
-  { href: "#cach-hoat-dong", label: "Cách hoạt động" },
-  { href: "#cau-hoi", label: "Câu hỏi thường gặp" },
-];
 
 const exampleOrganizations = [
   { name: "Mộc Labs", icon: Hexagon },
@@ -103,24 +94,6 @@ const steps = [
   },
 ];
 
-const questions = [
-  {
-    question: "Job Hunter dành cho ai?",
-    answer:
-      "Job Hunter dành cho người đang tìm việc, từ sinh viên mới ra trường đến người muốn chuyển việc hoặc đổi nghề.",
-  },
-  {
-    question: "Tôi có thể dùng những tài liệu nào?",
-    answer:
-      "Bạn có thể tải lên tệp TXT, Markdown hoặc PDF. Với PDF, hãy dùng bản có thể sao chép chữ. Bạn cũng có thể dán ghi chú hoặc nội dung tệp README.",
-  },
-  {
-    question: "Nếu tôi sửa CV sau khi đã duyệt thì sao?",
-    answer:
-      "Nếu sửa CV hoặc đổi nơi nhận, bạn cần duyệt lại trước khi agent gửi hồ sơ.",
-  },
-];
-
 export default function OfficialHomePage() {
   return (
     <div className={styles.landing} id="dau-trang">
@@ -132,19 +105,6 @@ export default function OfficialHomePage() {
           <Image src={wordmarkDark} alt="" className={styles.wordmark} />
           <Image src={markDark} alt="" className={styles.mark} />
         </a>
-        {/* <nav aria-label="Điều hướng chính" className={styles.nav}>
-          <a href="#dau-trang" aria-current="page">
-            Trang chủ
-          </a>
-          {links.map(({ href, label }) => (
-            <a key={href} href={href}>
-              {label}
-            </a>
-          ))}
-        </nav>
-        <a href="#cv-mau" className={`${styles.button} ${styles.headerCta}`}>
-          Xem CV mẫu <ArrowDown size={16} aria-hidden="true" />
-        </a> */}
       </header>
 
       <main
@@ -412,12 +372,6 @@ export default function OfficialHomePage() {
             </a>
           </div>
         </div>
-        {/* <details className={styles.stackDetails}>
-          <summary>
-            Công nghệ sử dụng <ChevronDown aria-hidden="true" size={16} />
-          </summary>
-          <TechnologyStack className="p-4 md:p-6" />
-        </details> */}
       </footer>
     </div>
   );
