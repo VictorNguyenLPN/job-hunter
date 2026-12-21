@@ -103,3 +103,9 @@ Codex and Antigravity share [AGENTS.md](AGENTS.md) and `.agents/skills/`. Keep o
 | [job-hunter-review](.agents/skills/job-hunter-review/SKILL.md) | Reviewing a PR or diff | Prioritized findings with evidence and any checks the reviewer could not perform. |
 
 Use the [skill guide](docs/SKILLS.md) to choose specialist skills for a card and the [PR template](.github/PULL_REQUEST_TEMPLATE.md) when opening a PR.
+
+
+
+
+def sum(a, b):
+    return a + b
