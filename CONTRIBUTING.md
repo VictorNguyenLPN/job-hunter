@@ -59,10 +59,6 @@ Job Hunter adds one emoji and requires a scope in the `type(scope): message` str
 📝 docs(workflow): document commit message conventions
 ```
 
-abc
-
-unstage - stage commit
-
 ## Build and release checks
 
 Document build and test commands and run them in CI. Require configured checks and a review before merging into `main`. Record manual verification in the PR. Document deployment steps and automate them once they are repeatable. [GitHub protected branches](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)
