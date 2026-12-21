@@ -137,14 +137,17 @@ export default function OfficialHomePage() {
                 </h1>
                 <div>
                   <p>
-                    Tự động hóa quy trình ứng tuyền việc làm từ tìm kiếm thông tin, chuẩn bị hồ sơ, nộp hồ sơ với hệ thống tác tử thông minh
+                    Tự động hóa quy trình ứng tuyền việc làm từ tìm kiếm thông
+                    tin, chuẩn bị hồ sơ, nộp hồ sơ với hệ thống tác tử thông
+                    minh
                   </p>
                   <div className={styles.heroActions}>
                     <a
                       href="#cv-mau"
                       className={`${styles.button} ${styles.primaryButton}`}
                     >
-                      Trải nghiệm ngay <ArrowUpRight size={17} aria-hidden="true" />
+                      Trải nghiệm ngay{" "}
+                      <ArrowUpRight size={17} aria-hidden="true" />
                     </a>
                     <a
                       href="#cach-hoat-dong"
@@ -287,7 +290,8 @@ export default function OfficialHomePage() {
                 <Image src={markDark} alt="" />
               </a>
               <p className={styles.footerDescription}>
-                Tự động hóa quy trình ứng tuyền việc làm từ tìm kiếm thông tin, chuẩn bị hồ sơ, nộp hồ sơ với hệ thống tác tử thông minh
+                Tự động hóa quy trình ứng tuyền việc làm từ tìm kiếm thông tin,
+                chuẩn bị hồ sơ, nộp hồ sơ với hệ thống tác tử thông minh
               </p>
             </div>
 

@@ -54,7 +54,7 @@
 }
 
 .landing :is(a, summary):focus-visible,
-.roleOptions input:focus-visible+span,
+.roleOptions input:focus-visible + span,
 .workflowControls button:focus-visible,
 .steps:focus-visible {
   outline: 2px solid var(--mint);
@@ -260,11 +260,13 @@
 .heroVisual::after {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center,
-      #000d 10%,
-      #000b 45%,
-      #0005 80%,
-      transparent);
+  background: radial-gradient(
+    ellipse at center,
+    #000d 10%,
+    #000b 45%,
+    #0005 80%,
+    transparent
+  );
   content: "";
 }
 
@@ -302,7 +304,9 @@
 }
 
 .heroTrust {
-  padding-block: calc((clamp(1.5rem, 4vw, 3rem) + clamp(3rem, 4vw, 6rem)) * 0.75);
+  padding-block: calc(
+    (clamp(1.5rem, 4vw, 3rem) + clamp(3rem, 4vw, 6rem)) * 0.75
+  );
   text-align: center;
 }
 
@@ -363,11 +367,13 @@
   .heroOrganizationViewport {
     container-type: inline-size;
     overflow: clip;
-    mask-image: linear-gradient(to right,
-        transparent,
-        #000 1.5rem,
-        #000 calc(100% - 1.5rem),
-        transparent);
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 1.5rem,
+      #000 calc(100% - 1.5rem),
+      transparent
+    );
   }
 
   .heroOrganizationTrack {
@@ -416,14 +422,14 @@
   border-radius: var(--radius);
 }
 
-.heroMetrics>div {
+.heroMetrics > div {
   display: grid;
   align-content: start;
   gap: 1rem;
   padding: clamp(1.25rem, 3vw, 2.5rem);
 }
 
-.heroMetrics>div+div {
+.heroMetrics > div + div {
   border-inline-start: 1px solid var(--line);
 }
 
@@ -484,7 +490,7 @@
 }
 
 .sectionIntro p,
-.exportDetails>p,
+.exportDetails > p,
 .appSection p {
   max-width: 34ch;
   color: var(--quiet);
@@ -630,7 +636,7 @@
   border-color: var(--mint);
 }
 
-.roleOptions input:checked+span {
+.roleOptions input:checked + span {
   border-color: var(--mint);
   background: var(--mint);
   color: #0b2118;
@@ -720,7 +726,7 @@
   letter-spacing: -0.045em;
 }
 
-.exampleOutput>h3 {
+.exampleOutput > h3 {
   margin: 0.375rem 0 1rem;
   color: var(--paper-quiet);
 }
@@ -730,7 +736,7 @@
   border-block-start: 1px solid var(--paper-line);
 }
 
-.outputEntry+.outputEntry {
+.outputEntry + .outputEntry {
   margin-top: 0.75rem;
 }
 
@@ -767,7 +773,7 @@
   margin-top: 1.5rem;
 }
 
-.exportFormats>div {
+.exportFormats > div {
   display: flex;
   align-items: center;
   gap: 0.625rem;
@@ -1009,7 +1015,7 @@
   font-size: 0.875rem;
 }
 
-.stackDetails>section {
+.stackDetails > section {
   margin-bottom: 1.25rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1024,11 +1030,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .heroMetrics>div:nth-child(odd) {
+  .heroMetrics > div:nth-child(odd) {
     border-inline-start: 0;
   }
 
-  .heroMetrics>div:nth-child(n + 3) {
+  .heroMetrics > div:nth-child(n + 3) {
     border-block-start: 1px solid var(--line);
   }
 
@@ -1127,7 +1133,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .heroMetrics>div+div {
+  .heroMetrics > div + div {
     border-inline-start: 0;
     border-block-start: 1px solid var(--line);
   }
