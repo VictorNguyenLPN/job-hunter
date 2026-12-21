@@ -34,12 +34,23 @@ jobs:
         run: pnpm format:check
       - name: Run tests
         run: pnpm test
-      - name: Build
+      - name: Build the application and official website
         run: pnpm build
-      - name: Check production startup
+      - name: Smoke-test both production servers
         run: |
           pnpm start --hostname 127.0.0.1 &
-          server_pid=$!
-          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          web_pid=$!
+          pnpm start:official --hostname 127.0.0.1 &
+          official_pid=$!
+          trap 'kill "$web_pid" "$official_pid" 2>/dev/null || true' EXIT
+
           curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
             http://127.0.0.1:3000/ --output /dev/null
+          curl --fail --silent --show-error http://127.0.0.1:3000/brand/favicon.svg \
+            --output /dev/null
+          official_html=$(curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+            http://127.0.0.1:3001/)
+          if [[ "$official_html" != *'href="http://localhost:3000/"'* ]]; then
+            echo "The official website is missing its link to the web application."
+            exit 1
+          fi

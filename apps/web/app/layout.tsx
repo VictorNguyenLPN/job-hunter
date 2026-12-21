@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { defaultAppearance } from "../assets/brand/appearance";
+import { defaultAppearance } from "../../../assets/brand/appearance";
+import "../../../assets/brand/globals.css";
 import { RestoreAppearance } from "./restore-appearance";
-import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN ?? "http://localhost:3000"),

@@ -1,6 +1,8 @@
 # Architecture
 
-Job Hunter runs from one TypeScript repository with a web process and a background worker. Both use PostgreSQL for persistent application data.
+Job Hunter uses a single pnpm workspace with two independently built Next.js apps. `apps/official` serves the public website on the main domain. `apps/web` serves the authenticated product and its API routes on `app.<domain>`. The application and background worker use PostgreSQL for persistent application data.
+
+Caddy routes each hostname to its own build. The public website links to the application origin. The application serves its API and keeps session cookies scoped to its own host.
 
 ## Tech Stack
 
@@ -30,3 +32,9 @@ Job Hunter runs from one TypeScript repository with a web process and a backgrou
 ## Architecture decisions
 
 For each decision, record the problem, constraints, alternatives, selected option, owner, and verification steps. Link the decision from the Trello cards it affects.
+
+### Public website and application hosting
+
+The two hosts need independent builds so the team can work on the public website and the authenticated product in parallel. The project owner chose two apps in the existing repository to retain shared brand and tooling. The alternatives were hostname-based routing in a single app and separate repositories.
+
+Verify that each build starts independently, the public website links to the application origin, and each deployment serves its assigned hostname.

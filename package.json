@@ -6,17 +6,14 @@
     "node": "24.x"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "oxlint --deny-warnings app assets/brand tests",
-    "format:check": "prettier --check app tests README.md package.json tsconfig.json postcss.config.mjs .github/workflows/ci.yml",
+    "dev": "pnpm --filter @job-hunter/web dev",
+    "dev:official": "pnpm --filter @job-hunter/official dev",
+    "build": "pnpm -r --workspace-concurrency=1 build",
+    "start": "pnpm --filter @job-hunter/web start",
+    "start:official": "pnpm --filter @job-hunter/official start",
+    "lint": "oxlint --deny-warnings apps assets/brand tests",
+    "format:check": "prettier --check apps assets/brand/globals.css tests README.md package.json pnpm-workspace.yaml tsconfig.base.json postcss.config.mjs .github/workflows/ci.yml",
     "test": "vitest run"
-  },
-  "dependencies": {
-    "next": "16.5.3",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.3.5",

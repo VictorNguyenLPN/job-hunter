@@ -8,11 +8,11 @@ The approved mark depicts a running ninja releasing a CV tilted 45° at hand hei
 
 | Use | File on light surfaces | File on dark surfaces |
 | --- | --- | --- |
-| Header, footer, and sign-in header | [Horizontal logo](../public/brand/logo.svg) | [Horizontal logo](../public/brand/logo-dark.svg) |
-| Collapsed navigation and compact spaces | [Ninja mark](../public/brand/mark.svg) | [Ninja mark](../public/brand/mark-dark.svg) |
-| Browser tab | [Favicon](../public/brand/favicon.svg) | Same asset |
-| Apple home-screen shortcut | [Apple touch icon](../public/brand/apple-touch-icon.png) | Same asset |
-| Shared links | [Social image](../public/brand/social-card.png) | Same asset |
+| Header, footer, and sign-in header | [Horizontal logo](../apps/web/public/brand/logo.svg) | [Horizontal logo](../apps/web/public/brand/logo-dark.svg) |
+| Collapsed navigation and compact spaces | [Ninja mark](../apps/web/public/brand/mark.svg) | [Ninja mark](../apps/web/public/brand/mark-dark.svg) |
+| Browser tab | [Favicon](../apps/web/public/brand/favicon.svg) | Same asset |
+| Apple home-screen shortcut | [Apple touch icon](../apps/web/public/brand/apple-touch-icon.png) | Same asset |
+| Shared links | [Social image](../apps/web/public/brand/social-card.png) | Same asset |
 
 Use the horizontal logo in shared navigation at **210 px wide on desktop** and **184 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
 
@@ -83,9 +83,9 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 
 ## Next.js setup
 
-1. Import `assets/brand/theme.css` from the global stylesheet, after the framework imports. Keep the shadcn/ui utility mappings and remove generated declarations for tokens supplied by the brand stylesheet. Map the app's sans-serif font to `--brand-font-sans`. Use `loadAppearance`, `saveAppearance`, and `applyAppearance` at the app root to restore the user's choice and set the palette, language, and dark class consistently. [shadcn/ui theming](https://ui.shadcn.com/docs/theming)
-2. Reference files under `public/brand/` with the URL prefix `/brand/`. Select the light or dark logo through the same theme state that controls the app shell. [Next.js public folder](https://nextjs.org/docs/app/api-reference/file-conventions/public-folder)
-3. Set `metadata.icons.icon` to `/brand/favicon.svg` and `metadata.icons.apple` to `/brand/apple-touch-icon.png`. Use `/brand/social-card.png` (1200 × 630) for `openGraph.images` and `twitter.images`, with `metadataBase` set to the deployment origin. [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+1. Import [the shared global stylesheet](../assets/brand/globals.css) from each app's root layout. It loads the brand tokens after Tailwind and maps the sans-serif font to `--brand-font-sans`. Use `loadAppearance`, `saveAppearance`, and `applyAppearance` at the product app root to restore the user's choice and set the palette, language, and dark class consistently. [shadcn/ui theming](https://ui.shadcn.com/docs/theming)
+2. Use `apps/web/public/brand/` as the source for brand images. The product app serves them under `/brand/`. The official site imports the same files into its own build. Select the logo variant using the current theme. [Next.js public folder](https://nextjs.org/docs/app/api-reference/file-conventions/public-folder)
+3. Use the shared favicon, Apple touch icon, and 1200 × 630 social image in both apps' metadata. Set each app's `metadataBase` to its own public origin. [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
 
 ## Frontend review
 
