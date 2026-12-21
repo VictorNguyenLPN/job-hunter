@@ -17,6 +17,7 @@ import Image from "next/image";
 import markDark from "../../web/public/brand/mark-dark.svg";
 import wordmarkDark from "../../web/public/brand/wordmark-dark.svg";
 import heroArtwork from "./hero-cv.webp";
+import { WorkflowCarousel } from "./landing-interactions";
 import styles from "./landing.module.css";
 
 const appUrl = new URL(process.env.APP_ORIGIN ?? "http://localhost:3000");
@@ -44,6 +45,51 @@ const exampleMetrics = [
   },
   { value: "2x", label: "Nhanh hơn so với các nền tảng tương tự" },
   { value: "100+", label: "Nguồn tin tuyển dụng." },
+];
+
+const steps = [
+  {
+    iconPath:
+      "M9 10h30a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4V14a4 4 0 0 1 4-4Z M11 18h3v9h5v3h-8Z M21 18h3v9h4v3h-7Z M30 18h2.5l2.5 5 2.5-5H40v12h-2.5v-6l-2.5 4-2.5-4v6H30Z M10 3h4v7h-4Z M22 3h4v7h-4Z M34 3h4v7h-4Z M10 38h4v7h-4Z M22 38h4v7h-4Z M34 38h4v7h-4Z",
+    title: "Dựng hồ sơ với LLM",
+    description:
+      "Thêm liên kết bài báo, GitHub, dự án, ghi chú, giải thưởng hoặc bằng cấp. LLM soạn hồ sơ nháp để bạn chỉnh sửa và xác nhận.",
+  },
+  {
+    iconPath:
+      "M21 5a16 16 0 0 1 13 25l9 9a3 3 0 0 1-4 4l-9-9A16 16 0 1 1 21 5Z M21 11a10 10 0 1 0 0 20 10 10 0 0 0 0-20Z",
+    title: "Thu thập tin tuyển dụng",
+    description:
+      "Agent tự động quét các trang tuyển dụng và dùng công cụ tìm kiếm để cập nhật tin mới hằng ngày.",
+  },
+  {
+    iconPath:
+      "M12 8h6a6 6 0 0 1 12 0h6a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4Z M24 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z M13 20l5 5 7-8-2-2-5 6-3-3Z M27 19v3h7v-3Z M13 32l5 5 7-8-2-2-5 6-3-3Z M27 31v3h7v-3Z",
+    title: "Chọn công việc phù hợp",
+    description:
+      "Lọc tin theo vị trí và địa điểm làm việc. Đọc yêu cầu trong tin gốc rồi chọn công việc bạn muốn ứng tuyển.",
+  },
+  {
+    iconPath:
+      "M12 4h16l11 11v25a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4Z M28 8v8h8Z M14 36l2-7 12-12 6 6-12 12Z",
+    title: "Chỉnh CV theo từng tin",
+    description:
+      "LLM điều chỉnh CV theo yêu cầu tuyển dụng, dựa trên hồ sơ đã xác nhận. Bạn có thể tự sửa hoặc yêu cầu viết lại.",
+  },
+  {
+    iconPath:
+      "M4 20 43 5a1 1 0 0 1 1 1L34 43a1 1 0 0 1-2 0L21 30l-7 6v-9L4 22a1 1 0 0 1 0-2Z M16 24l5 3 16-15Z",
+    title: "Duyệt và nộp hồ sơ",
+    description:
+      "Bạn kiểm tra và duyệt CV cùng nơi nhận. Agent tự động nộp đúng bản CV đã duyệt đến nơi bạn chọn.",
+  },
+  {
+    iconPath:
+      "M24 6c11 0 20 7 20 17S35 40 24 40c-2 0-5 0-7-1L6 43l3-9a15 15 0 0 1-5-11C4 13 13 6 24 6Z M15 20a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z M24 20a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z M33 20a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z",
+    title: "Theo dõi phản hồi",
+    description:
+      "Xem lại CV đã gửi và nơi nhận để theo dõi phản hồi hoặc chuẩn bị cho buổi phỏng vấn.",
+  },
 ];
 
 export default function OfficialHomePage() {
@@ -91,6 +137,14 @@ export default function OfficialHomePage() {
                   <p>
                     Tự động hóa quy trình ứng tuyền việc làm từ tìm kiếm thông tin, chuẩn bị hồ sơ, nộp hồ sơ với hệ thống tác tử thông minh
                   </p>
+                  <div className={styles.heroActions}>
+                    <a
+                      href="#cach-hoat-dong"
+                      className={`${styles.button} ${styles.secondaryButton}`}
+                    >
+                      Cách hoạt động
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -161,6 +215,56 @@ export default function OfficialHomePage() {
             </section>
           </div>
         </section>
+
+        <div>
+          <section
+            id="cach-hoat-dong"
+            aria-labelledby="workflow-title"
+            className={styles.section}
+          >
+            <WorkflowCarousel>
+              {steps.map(({ iconPath, title, description }, index) => {
+                const dotsId = `workflow-dots-${index + 1}`;
+                return (
+                  <li key={title}>
+                    <span className={styles.stepNumber} aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                    <div className={styles.stepIcon} aria-hidden="true">
+                      <svg viewBox="0 0 48 48" width="128" height="128">
+                        <defs>
+                          <pattern
+                            id={dotsId}
+                            width="1.6"
+                            height="1.6"
+                            patternUnits="userSpaceOnUse"
+                          >
+                            <rect
+                              width="0.85"
+                              height="0.85"
+                              rx="0.18"
+                              fill="currentColor"
+                              opacity="0.7"
+                            />
+                          </pattern>
+                        </defs>
+                        <path
+                          d={iconPath}
+                          fill={`url(#${dotsId})`}
+                          fillRule="evenodd"
+                        />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{description}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </WorkflowCarousel>
+          </section>
+        </div>
       </main>
     </div>
   );
