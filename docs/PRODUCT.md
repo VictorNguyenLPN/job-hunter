@@ -2,7 +2,7 @@
 
 ## Audience and goal
 
-Job Hunter helps final-year students and recent graduates turn experience spread across multiple documents into a CV tailored to a job description. Users can verify AI-generated claims and choose where to apply. Vietnamese is the default user-facing language. Keep source excerpts in their original language so users can verify them.
+Job Hunter helps anyone who wants to automate parts of their job search. Users can find postings that match their criteria and turn confirmed experience from multiple documents into a CV tailored to a job description. Users can verify AI-generated claims and choose where to apply. Vietnamese is the default user-facing language. Keep source excerpts in their original language so users can verify them.
 
 ## Application workflow
 

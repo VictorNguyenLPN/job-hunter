@@ -15,23 +15,37 @@ Vietnamese is the default product language. Project documentation is written in 
 
 See the [tech stack reference](docs/ARCHITECTURE.md#tech-stack).
 
+## Workspace
+
+| Directory                        | Purpose                                                                | Production host   |
+| -------------------------------- | ---------------------------------------------------------------------- | ----------------- |
+| [`apps/official`](apps/official) | Public website that introduces Job Hunter and links to the application | `example.com`     |
+| [`apps/web`](apps/web)           | Next.js application and its server routes                              | `app.example.com` |
+| [`assets/brand`](assets/brand)   | Shared theme and appearance defaults                                   | Both              |
+
 ## Run locally
 
 Use Node.js 24 LTS and the pnpm version in `package.json`.
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm dev
 ```
 
-Open [localhost:3000](http://localhost:3000). The initial page runs without a database or API keys.
+Run `pnpm dev` for the application at [localhost:3000](http://localhost:3000) and `pnpm dev:official` for the official website at [localhost:3001](http://localhost:3001). To use the **Mở ứng dụng** link locally, run both commands in separate terminals. The initial pages run without a database or API keys.
+
+## Verify and build
 
 ```sh
 pnpm lint
 pnpm format:check
 pnpm test
 pnpm build
-pnpm start
 ```
 
-Stop the development server before starting the production build on the same port. Set `APP_ORIGIN` to the public origin at build time for a deployed site's link previews. GitHub Actions runs the checks and starts the production build on PRs and pushes to `main`.
+`pnpm build` builds both apps. Use `pnpm --filter @job-hunter/web build` or `pnpm --filter @job-hunter/official build` to build one app. Stop the development servers before using `pnpm start` and `pnpm start:official` to preview their production builds on the same ports. GitHub Actions runs the checks and smoke-tests both builds on pull requests and pushes to `main`.
+
+Set the public origins at build time for production. `APP_ORIGIN` sets the link from the official website and the base URL for the app's metadata. `OFFICIAL_ORIGIN` sets the base URL for the official website's metadata. For local overrides, put the values in the `.env.local` file of the app that reads them.
+
+```sh
+APP_ORIGIN=https://app.example.com OFFICIAL_ORIGIN=https://example.com pnpm build
+```

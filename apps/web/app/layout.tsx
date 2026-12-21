@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { defaultAppearance } from "../assets/brand/appearance";
+import { defaultAppearance } from "../../../assets/brand/appearance";
+import "../../../assets/brand/globals.css";
 import { RestoreAppearance } from "./restore-appearance";
-import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN ?? "http://localhost:3000"),
   title: "Job Hunter",
-  description: "Tạo CV theo từng vị trí ứng tuyển",
+  description: "AI Agent đi tìm việc thay cho bạn",
   icons: {
     icon: "/brand/favicon.svg",
     apple: "/brand/apple-touch-icon.png",

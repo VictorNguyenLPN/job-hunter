@@ -7,6 +7,12 @@ export const appearanceOptions = {
   language: [{ id: "vi", label: "Tiếng Việt" }],
   font: [
     {
+      id: "geist",
+      label: "Geist Sans",
+      cssVariable: "--font-geist",
+      available: true,
+    },
+    {
       id: "chatgpt-web",
       label: "Font hệ thống (ChatGPT web)",
       cssVariable: "--font-chatgpt-web",
@@ -31,7 +37,7 @@ export const defaultAppearance = {
   theme: "light",
   palette: "job-hunter",
   language: "vi",
-  font: "chatgpt-web",
+  font: "geist",
 } as const satisfies Appearance;
 
 const storageKey = "job-hunter:appearance:v1";

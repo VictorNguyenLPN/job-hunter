@@ -8,13 +8,16 @@ The approved mark depicts a running ninja releasing a CV tilted 45° at hand hei
 
 | Use | File on light surfaces | File on dark surfaces |
 | --- | --- | --- |
-| Header, footer, and sign-in header | [Horizontal logo](../public/brand/logo.svg) | [Horizontal logo](../public/brand/logo-dark.svg) |
-| Collapsed navigation and compact spaces | [Ninja mark](../public/brand/mark.svg) | [Ninja mark](../public/brand/mark-dark.svg) |
-| Browser tab | [Favicon](../public/brand/favicon.svg) | Same asset |
-| Apple home-screen shortcut | [Apple touch icon](../public/brand/apple-touch-icon.png) | Same asset |
-| Shared links | [Social image](../public/brand/social-card.png) | Same asset |
+| Header, footer, and sign-in header | [Horizontal logo](../apps/web/public/brand/logo.svg) | [Horizontal logo](../apps/web/public/brand/logo-dark.svg) |
+| Standalone lettering | [Job Hunter wordmark](../apps/web/public/brand/wordmark.svg) | [Job Hunter wordmark](../apps/web/public/brand/wordmark-dark.svg) |
+| Collapsed navigation and compact spaces | [Ninja mark](../apps/web/public/brand/mark.svg) | [Ninja mark](../apps/web/public/brand/mark-dark.svg) |
+| Browser tab | [Favicon](../apps/web/public/brand/favicon.svg) | Same asset |
+| Apple home-screen shortcut | [Apple touch icon](../apps/web/public/brand/apple-touch-icon.png) | Same asset |
+| Shared links | [Social image](../apps/web/public/brand/social-card.png) | Same asset |
 
-Use the horizontal logo in shared navigation at **210 px wide on desktop** and **184 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
+Use the horizontal logo in shared navigation at **224 px wide on desktop** and **196 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
+
+The planned header design uses the standalone wordmark on desktop and the ninja mark on mobile.
 
 ## Color and theme
 
@@ -41,7 +44,7 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 - Compose each task on one workspace surface. Group related content with headings, whitespace, and thin dividers. Use a single distinct surface for an independent object such as the CV sheet.
 - Center the workspace in a container up to **1264 px** wide. Use horizontal gutters of 16 px on phones, 24 px from 768 px, and 48 px from 1024 px. Use 4, 8, 12, 16, 24, 32, and 48 px as the spacing scale. Use the shared 10 px radius on controls and panels.
 - Start with one column. At 1024 px and above, a document workspace can use a main content column and a 280–320 px side column for context and actions. Keep the same content and keyboard reading order when the columns stack.
-- Use the **ChatGPT web system font stack** for interface text. The device supplies its native face. OpenAI Sans is an optional brand typeface that requires the original webfont files with permission for Job Hunter to serve them. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [ChatGPT web typography inspection](https://font-inspector.com/fonts-used-by/chatgpt) · [OpenAI brand guidelines](https://openai.com/brand/)
+- Use **Geist Sans** for interface text. Both apps serve the same variable font from the Geist 1.8.0 release, with Vietnamese glyphs and weights 100 through 900. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [Geist release](https://github.com/vercel/geist-font/releases/tag/1.8.0) · [Font license](../assets/brand/fonts/geist/OFL.txt)
 
 | Text role | Size / line height | Weight |
 | --- | --- | --- |
@@ -79,13 +82,13 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 | Theme | `light` | Add an option with a display label and its light or dark color scheme. |
 | Palette | `job-hunter` | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. |
 | Language | `vi` | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting. |
-| Font | `chatgpt-web` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
+| Font | `geist` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
 
 ## Next.js setup
 
-1. Import `assets/brand/theme.css` from the global stylesheet, after the framework imports. Keep the shadcn/ui utility mappings and remove generated declarations for tokens supplied by the brand stylesheet. Map the app's sans-serif font to `--brand-font-sans`. Use `loadAppearance`, `saveAppearance`, and `applyAppearance` at the app root to restore the user's choice and set the palette, language, and dark class consistently. [shadcn/ui theming](https://ui.shadcn.com/docs/theming)
-2. Reference files under `public/brand/` with the URL prefix `/brand/`. Select the light or dark logo through the same theme state that controls the app shell. [Next.js public folder](https://nextjs.org/docs/app/api-reference/file-conventions/public-folder)
-3. Set `metadata.icons.icon` to `/brand/favicon.svg` and `metadata.icons.apple` to `/brand/apple-touch-icon.png`. Use `/brand/social-card.png` (1200 × 630) for `openGraph.images` and `twitter.images`, with `metadataBase` set to the deployment origin. [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
+1. Import [the shared global stylesheet](../assets/brand/globals.css) from each app's root layout. It loads the brand tokens after Tailwind and maps the sans-serif font to `--brand-font-sans`. Use `loadAppearance`, `saveAppearance`, and `applyAppearance` at the product app root to restore the user's choice and set the palette, language, and dark class consistently. [shadcn/ui theming](https://ui.shadcn.com/docs/theming)
+2. Use `apps/web/public/brand/` as the source for brand images. The product app serves them under `/brand/`. The official site imports the same files into its own build. Select the logo variant using the current theme. [Next.js public folder](https://nextjs.org/docs/app/api-reference/file-conventions/public-folder)
+3. Use the shared favicon, Apple touch icon, and 1200 × 630 social image in both apps' metadata. Set each app's `metadataBase` to its own public origin. [Next.js metadata](https://nextjs.org/docs/app/api-reference/functions/generate-metadata)
 
 ## Frontend review
 

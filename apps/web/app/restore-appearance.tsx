@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect } from "react";
-import { applyAppearance, loadAppearance } from "../assets/brand/appearance";
+import {
+  applyAppearance,
+  loadAppearance,
+} from "../../../assets/brand/appearance";
 
 export function RestoreAppearance() {
   useEffect(() => {
