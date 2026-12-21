@@ -9,7 +9,8 @@ import socialCard from "../../web/public/brand/social-card.png";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.OFFICIAL_ORIGIN ?? "http://localhost:3001"),
   title: "Job Hunter",
-  description: "Tạo CV theo từng vị trí ứng tuyển",
+  description:
+    "AI Agent tìm việc, soạn CV cho từng vị trí và nộp hồ sơ thay bạn sau khi bạn duyệt CV và nơi nhận.",
   alternates: { canonical: "/" },
   icons: { icon: favicon.src, apple: appleIcon.src },
   openGraph: {
