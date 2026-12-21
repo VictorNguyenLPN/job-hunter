@@ -1,4 +1,5 @@
 import {
+  ArrowUp,
   ArrowUpRight,
   Building2,
   Compass,
@@ -16,6 +17,7 @@ import {
 import Image from "next/image";
 import markDark from "../../web/public/brand/mark-dark.svg";
 import wordmarkDark from "../../web/public/brand/wordmark-dark.svg";
+import { footerSocialIcons } from "./footer-social-icons";
 import heroArtwork from "./hero-cv.webp";
 import { WorkflowCarousel } from "./landing-interactions";
 import styles from "./landing.module.css";
@@ -266,6 +268,105 @@ export default function OfficialHomePage() {
           </section>
         </div>
       </main>
+
+      <footer className={styles.footer}>
+        <div className={`${styles.container} ${styles.footerInner}`}>
+          <div className={styles.footerTop}>
+            <div>
+              <a
+                href="#dau-trang"
+                aria-label="Job Hunter"
+                className={styles.footerBrand}
+              >
+                <Image src={markDark} alt="" />
+              </a>
+              <p className={styles.footerDescription}>
+                Tự động hóa quy trình ứng tuyền việc làm từ tìm kiếm thông tin, chuẩn bị hồ sơ, nộp hồ sơ với hệ thống tác tử thông minh
+              </p>
+            </div>
+
+            <nav
+              aria-label="Điều hướng cuối trang"
+              className={styles.footerNav}
+            >
+              <div className={styles.footerLinks}>
+                <h2 className={styles.footerHeading}>Khám phá</h2>
+                <a href="#gioi-thieu">Giới thiệu</a>
+                <a href="#cach-hoat-dong">Cách hoạt động</a>
+                <span role="link" aria-disabled="true">
+                  CV mẫu
+                </span>
+              </div>
+              <div className={styles.footerLinks}>
+                <h2 className={styles.footerHeading}>Hỗ trợ</h2>
+                <span role="link" aria-disabled="true">
+                  Câu hỏi thường gặp
+                </span>
+                <span role="link" aria-disabled="true">
+                  Liên hệ
+                </span>
+              </div>
+              <div className={styles.footerLinks}>
+                <h2 className={styles.footerHeading}>Chính sách</h2>
+                <span role="link" aria-disabled="true">
+                  Quyền riêng tư
+                </span>
+                <span role="link" aria-disabled="true">
+                  Điều khoản
+                </span>
+              </div>
+            </nav>
+
+            <section
+              className={styles.footerNewsletter}
+              aria-labelledby="footer-newsletter"
+            >
+              <h2 id="footer-newsletter" className={styles.footerHeading}>
+                Bản tin
+              </h2>
+              <p>Nhận tin về tính năng mới của Job Hunter.</p>
+              <label htmlFor="footer-email">Email</label>
+              <div className={styles.footerSignup}>
+                <input id="footer-email" type="email" disabled />
+                <button type="button" className={styles.button} disabled>
+                  Đăng ký
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <div className={styles.footerBottom}>
+            <div
+              role="group"
+              aria-label="Mạng xã hội"
+              className={styles.footerSocials}
+            >
+              {footerSocialIcons.map(({ label, path }) => (
+                <span
+                  key={label}
+                  role="link"
+                  aria-label={label}
+                  aria-disabled="true"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d={path} />
+                  </svg>
+                </span>
+              ))}
+            </div>
+            <small>© 2026 Job Hunter</small>
+            <a href="#dau-trang" className={styles.backToTop}>
+              Về đầu trang <ArrowUp aria-hidden="true" size={16} />
+            </a>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
