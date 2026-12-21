@@ -1,6 +1,10 @@
 # Team workflow
 
-Track work in Trello. **Backlog → Ready → In progress → In review → Done.** Record blockers and who can resolve them on the card. Use GitHub for code, pull requests, and CI results.
+**Backlog → Ready → In Progress → In Review → Done → CD**
+
+Track work in Trello and record blockers and who can resolve them on each card. Use GitHub for code, pull requests, and CI results.
+
+**Trello board** — Paste the Job Hunter board URL here.
 
 ## Roles
 
@@ -13,13 +17,13 @@ Track work in Trello. **Backlog → Ready → In progress → In review → Done
 | Step | What to do | Move forward when |
 | --- | --- | --- |
 | **1. Define the scope** | Use the [product specification](docs/PRODUCT.md) to identify user flows and acceptance criteria. Update the spec and affected cards when scope changes. | Each planned outcome has a criterion the team can verify. |
-| **2. Split and assign** | Create one [Trello card](#trello-card) per verifiable outcome. Assign an owner and name a reviewer. | The owner can start. Move the card to **Ready**. |
-| **3. Start a branch** | On `main`, run `git pull --ff-only`, then create a branch such as `feat/cv-approval` or `codex/cv-approval`. Give the agent the card and relevant spec section. If the card is inaccessible to the agent, provide its contents in the task brief. | Move the card to **In progress**. |
+| **2. Split and assign** | Create one [Trello card](#trello-card) in **Backlog** per verifiable outcome. Assign an owner, name a reviewer, and choose one [difficulty label](#difficulty-labels-and-performance-points). | The card has acceptance criteria and the owner can start. Move it to **Ready**. |
+| **3. Start a branch** | On `main`, run `git pull --ff-only`, then create a branch such as `feat/cv-approval` or `codex/cv-approval`. Give the agent the card and relevant spec section. If the card is inaccessible to the agent, provide its contents in the task brief. | Move the card to **In Progress**. |
 | **4. Implement and test** | Implement the change. Exercise the normal flow, a relevant failure case, and any affected existing behavior. Record commands and results. Use the [commit format](#commit-messages). | Each criterion has evidence or a stated gap. |
-| **5. Open a PR and run CI** | Push the branch and open a PR to `main` with the Trello card URL, a summary, and test evidence. Attach the PR URL to the card. CI runs configured checks on PR updates. [Trello card attachments](https://support.atlassian.com/trello/docs/adding-attachments-to-cards/) | Request review and move the card to **In review** when the PR is ready. |
+| **5. Open a PR and run CI** | Push the branch and open a PR to `main` with the Trello card URL, a summary, and test evidence. Attach the PR URL to the card. CI runs configured checks on PR updates. [Trello card attachments](https://support.atlassian.com/trello/docs/adding-attachments-to-cards/) | Request review and move the card to **In Review** when the PR is ready. |
 | **6. Review and fix** | A teammate checks the diff against the card and reproduces important behavior. Fix blockers and failed checks on the same branch, then request another review. | Criteria are verified, a teammate approves, and required checks pass. |
-| **7. Merge** | A maintainer merges into `main`. The card owner verifies that the merged change completes the card. | The owner moves the card to **Done** in Trello. |
-| **8. Deploy and verify** | Deploy a reviewed `main` commit to staging. Check that the app opens and the changed flow works. For a production release, get manager approval to promote that version, then verify it in the target environment. Record the commit and result. If verification fails, stop promotion and restore the last working release if needed. | The release works in its target environment. |
+| **7. Merge** | A maintainer merges into `main`. The card owner verifies that CI on `main` passes and the merged change meets the card's criteria. | The owner moves the task card to **Done**. |
+| **8. Deploy and verify** | Use a release card in **CD** to link the included PRs and record the deployed commit or image. Deploy to staging and check that the app opens and the changed flow works. For a production release, get manager approval to promote the same version. If verification fails, stop promotion and restore the last working release if needed. | Record the verification result and mark the **CD** card complete once the release works in its target environment. |
 
 `git pull` updates your local branch. `git push` publishes your changes. A **pull request (PR)** asks to review and merge them. **CI** runs checks. **CD** delivers a reviewed build and can deploy it automatically.
 
@@ -64,9 +68,26 @@ Document build and test commands and run them in CI. Require configured checks a
 - **Outcome and spec** — describe one change and link its product criterion.
 - **Acceptance checklist** — state what should happen and how to verify it.
 - **Owner and reviewer** — assign the card owner and name the teammate who reviews the PR.
+- **Difficulty** — apply one of the [difficulty labels](#difficulty-labels-and-performance-points) before moving the card to **Ready**.
 - **Dependencies and links** — record blockers and attach the PR URL when available.
 
 **Example.** Require approval again after a CV edit ([P05](docs/PRODUCT.md#acceptance-criteria)). Edit an approved CV, verify both download formats are blocked, then reapprove it and verify both contain the edited content.
+
+## Difficulty labels and performance points
+
+The manager and card owner agree on one label based on the work and verification required. Revisit the label if the scope changes.
+
+| Trello label | Difficulty | Points per completed task |
+| --- | --- | ---: |
+| `P0` | Low effort. A focused change with a straightforward check. | 1 |
+| `P1` | Medium effort. A bounded change with several steps or cases to verify. | 2 |
+| `P2` | High effort. Requires coordination across components or substantial verification. | 3 |
+
+For each reporting period, report each person's completed task count and weighted total. Credit each accepted task once to its assigned owner, in the period when it was completed. For CD work, award points to deployment tasks with their own acceptance criteria after verification in the target environment.
+
+**Weighted total** = `completed P0 tasks + 2 × completed P1 tasks + 3 × completed P2 tasks`.
+
+Two `P0`, one `P1`, and one `P2` count as **4 tasks and 7 points**.
 
 ## Shared agent skills
 
