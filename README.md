@@ -14,3 +14,24 @@ Vietnamese is the default product language. Project documentation is written in 
 ## Tech Stack
 
 See the [tech stack reference](docs/ARCHITECTURE.md#tech-stack).
+
+## Run locally
+
+Use Node.js 24 LTS and the pnpm version in `package.json`.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open [localhost:3000](http://localhost:3000). The initial page runs without a database or API keys.
+
+```sh
+pnpm lint
+pnpm format:check
+pnpm test
+pnpm build
+pnpm start
+```
+
+Stop the development server before starting the production build on the same port. Set `APP_ORIGIN` to the public origin at build time for a deployed site's link previews. GitHub Actions runs the checks and starts the production build on PRs and pushes to `main`.

@@ -1,0 +1,43 @@
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import { defaultAppearance } from "../assets/brand/appearance";
+import { RestoreAppearance } from "./restore-appearance";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_ORIGIN ?? "http://localhost:3000"),
+  title: "Job Hunter",
+  description: "Tạo CV theo từng vị trí ứng tuyển",
+  icons: {
+    icon: "/brand/favicon.svg",
+    apple: "/brand/apple-touch-icon.png",
+  },
+  openGraph: {
+    images: [
+      {
+        url: "/brand/social-card.png",
+        width: 1200,
+        height: 630,
+        alt: "Job Hunter",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/brand/social-card.png"],
+  },
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html
+      lang={defaultAppearance.language}
+      data-palette={defaultAppearance.palette}
+    >
+      <body className="bg-background font-sans text-foreground antialiased">
+        <RestoreAppearance />
+        {children}
+      </body>
+    </html>
+  );
+}
