@@ -546,6 +546,11 @@
   cursor: pointer;
 }
 
+.workflowControls button:enabled {
+  border-color: var(--control-line);
+  color: var(--quiet);
+}
+
 .workflowControls button:enabled:hover {
   background: var(--panel);
 }
@@ -558,7 +563,7 @@
 .steps {
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: calc((100% - 2.25rem) / 3.5);
+  grid-auto-columns: max(17.5rem, (100% - 2.25rem) / 3.5);
   gap: 0.75rem;
   padding: 0;
   overflow-x: auto;
@@ -1216,10 +1221,6 @@
     border-block-start: var(--card-border);
   }
 
-  .steps {
-    grid-auto-columns: calc((100% - 1.5rem) / 2.5);
-  }
-
   .workflowStatement {
     --tile-columns: 6;
   }
@@ -1231,6 +1232,46 @@
   .footerNewsletter {
     grid-column: 1 / -1;
     max-inline-size: 24rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .heroMetrics > div {
+    container-type: inline-size;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroMetrics dd {
+    font-size: min(8rem, 48cqi);
+  }
+}
+
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .heroVisual::after {
+    background: linear-gradient(to right, #000b, #0009 75%, transparent);
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 600px) and (pointer: fine) {
+  .landing::before {
+    min-block-size: 0;
+  }
+
+  .heroPanel {
+    min-block-size: min(75svh, 30rem);
+    padding-block: 1rem;
+  }
+
+  .heroCopy {
+    gap: clamp(1rem, 4svh, 1.75rem);
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(2.5rem, 10svh, 3.75rem);
+  }
+
+  .heroActions {
+    margin-top: 0.75rem;
   }
 }
 
@@ -1336,11 +1377,6 @@
 
   .steps {
     grid-auto-columns: 100%;
-  }
-
-  .workflowControls button:enabled {
-    border-color: var(--control-line);
-    color: var(--quiet);
   }
 
   .workflowStatementCopy {
