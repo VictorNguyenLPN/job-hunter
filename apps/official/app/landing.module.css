@@ -1271,7 +1271,7 @@
   }
 
   .heroPanel {
-    min-block-size: min(70svh, 30rem);
+    min-block-size: clamp(22rem, 58svh, 30rem);
   }
 
   .heroCopy h1 {
@@ -1289,8 +1289,6 @@
   }
 
   .workflowStatement {
-    --tile-columns: 4;
-
     grid-template-areas:
       "title"
       "tiles"
@@ -1310,6 +1308,89 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
+
+  .footerNav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 47.99rem),
+  (max-width: 63.99rem) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  .landing::before {
+    min-block-size: 0;
+  }
+
+  .heroVisual::after {
+    background: linear-gradient(to right, #000b, #0009);
+  }
+
+  .heroMetrics > div {
+    align-content: space-between;
+    gap: 0.5rem;
+    padding: 1rem;
+  }
+
+  .heroMetrics dd {
+    font-size: clamp(3rem, 13vw, 4rem);
+  }
+
+  .steps {
+    grid-auto-columns: 100%;
+  }
+
+  .workflowControls button:enabled {
+    border-color: var(--control-line);
+    color: var(--quiet);
+  }
+
+  .workflowStatementCopy {
+    line-height: 1.5;
+  }
+
+  .applicationCasesGrid {
+    --grid-arm: 7%;
+
+    min-block-size: 0;
+  }
+
+  .applicationCasesCta {
+    padding-block: 1.25rem;
+  }
+
+  .footerLinks a[href] {
+    min-block-size: 2.75rem;
+  }
+
+  .footerNewsletter:has(:disabled) {
+    display: none;
+  }
+}
+
+@media (max-width: 63.99rem) and (max-height: 500px) and (orientation: landscape) and (pointer: coarse) {
+  .heroPanel {
+    min-block-size: min(75svh, 20rem);
+    padding-block: 1rem;
+  }
+
+  .heroCopy {
+    gap: 0.75rem;
+  }
+
+  .heroCopy h1 {
+    font-size: clamp(2rem, 6vw, 3rem);
+  }
+
+  .heroCopy h1 span {
+    display: inline;
+  }
+
+  .heroActions {
+    margin-top: 0.75rem;
+  }
+
+  .workflowStatement {
+    --tile-columns: 8;
+  }
 }
 
 @media (max-width: 34.99rem) {
@@ -1319,19 +1400,6 @@
 
   .footerSocials {
     gap: 0.75rem;
-  }
-
-  .heroMetrics {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .heroMetrics > div + div {
-    border-inline-start: 0;
-    border-block-start: var(--card-border);
-  }
-
-  .steps {
-    grid-auto-columns: calc(100% - 2rem);
   }
 
   .steps li {
@@ -1357,6 +1425,17 @@
 
   .steps h3 {
     text-wrap: wrap;
+  }
+}
+
+@media (width < 375px) {
+  .heroMetrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .heroMetrics > div + div {
+    border-inline-start: 0;
+    border-block-start: var(--card-border);
   }
 }
 
