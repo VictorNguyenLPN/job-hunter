@@ -34,7 +34,7 @@
   <path d="M97 59 L135 56.7 l-3 4.6Z"/>
   <path d="M278 86 L341 84.1 l-3 3.8Z"/>
 </g>
-<g fill="#D8EBDD" fill-rule="evenodd" transform="translate(116 80.5) scale(.88) skewX(-9)">
+<g fill="#FFFFFF" fill-rule="evenodd" transform="translate(116 80.5) scale(.88) skewX(-9)">
   <path d="M18-46H41L37-38H34V-16C34-5 27 1 16 1 8 1 2-3 0-10L8-14C9-9 12-7 16-7 22-7 25-10 25-16V-38H14Z"/>
   <path transform="translate(38)" d="M17-35C27-35 34-28 34-17S27 1 17 1 0-6 0-17 7-35 17-35ZM17-27C12-27 9-23 9-17S12-7 17-7 25-11 25-17 22-27 17-27Z"/>
   <path transform="translate(77)" d="M0-43 9-46V-30C12-33 16-35 21-35 30-35 36-28 36-17S30 1 21 1C15 1 11-1 8-5L6 0H0ZM18-27C13-27 9-23 9-17S13-7 18-7 27-11 27-17 23-27 18-27Z"/>

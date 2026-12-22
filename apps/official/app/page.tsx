@@ -23,6 +23,7 @@ import { WorkflowCarousel } from "./landing-interactions";
 import styles from "./landing.module.css";
 
 const appUrl = new URL(process.env.APP_ORIGIN ?? "http://localhost:3000");
+const tryAgentUrl = "https://app.jobhunter.io.vn/";
 
 const exampleOrganizations = [
   { name: "Mộc Labs", icon: Hexagon },
@@ -94,6 +95,49 @@ const steps = [
   },
 ];
 
+const applicationCases = [
+  {
+    title: "Phát triển phần mềm",
+    description:
+      "Chọn dự án dùng công nghệ mà vị trí yêu cầu. Nêu tính năng bạn phụ trách và kết quả của phần việc đó, chẳng hạn thời gian tải giảm sau khi bạn tối ưu một trang.",
+  },
+  {
+    title: "Phân tích dữ liệu",
+    description:
+      "Nếu tin tuyển dụng yêu cầu SQL, chọn dự án cho thấy bạn đã truy vấn và xử lý dữ liệu ra sao. Nêu phát hiện từ phân tích và quyết định mà kết quả đó hỗ trợ.",
+  },
+  {
+    title: "Thiết kế sản phẩm",
+    description:
+      "Chọn dự án có bài toán gần với nhiệm vụ trong tin tuyển dụng. Dùng ghi chú dự án để xác nhận phần bạn phụ trách, từ phỏng vấn người dùng đến thử nghiệm mẫu thiết kế.",
+  },
+  {
+    title: "Marketing",
+    description:
+      "Chọn chiến dịch phù hợp với kênh mà công ty cần. Ghi rõ phần bạn thực hiện, chỉ số dùng để đánh giá và kết quả bạn có số liệu xác nhận.",
+  },
+  {
+    title: "Vận hành",
+    description:
+      "Nêu một quy trình bạn từng cải thiện. Mô tả vấn đề ban đầu, cách bạn xử lý và kết quả có thể kiểm tra, chẳng hạn thời gian xử lý yêu cầu sau thay đổi.",
+  },
+  {
+    title: "Kinh doanh",
+    description:
+      "Nêu nhóm khách hàng hoặc kênh bán hàng bạn từng phụ trách. Nếu đưa doanh số hay tỷ lệ chốt đơn vào CV, ghi rõ kỳ đo và phần đóng góp của bạn.",
+  },
+  {
+    title: "Chăm sóc khách hàng",
+    description:
+      "Nêu loại yêu cầu bạn từng xử lý qua kênh mà vị trí cần, như email hoặc chat. Chọn một tình huống cụ thể để cho thấy cách bạn giải quyết và kết quả đạt được.",
+  },
+  {
+    title: "Tài chính và kế toán",
+    description:
+      "Chọn ví dụ sát với công việc, như lập báo cáo hoặc đối soát số liệu. Làm rõ phần bạn phụ trách và cách bạn phát hiện, xử lý chênh lệch.",
+  },
+];
+
 export default function OfficialHomePage() {
   return (
     <div className={styles.landing} id="dau-trang">
@@ -143,7 +187,7 @@ export default function OfficialHomePage() {
                   </p>
                   <div className={styles.heroActions}>
                     <a
-                      href="#cv-mau"
+                      href={tryAgentUrl}
                       className={`${styles.button} ${styles.primaryButton}`}
                     >
                       Trải nghiệm ngay{" "}
@@ -274,6 +318,67 @@ export default function OfficialHomePage() {
                 );
               })}
             </WorkflowCarousel>
+
+            <div className={styles.workflowStatement}>
+              <h3>CV cho từng vị trí, từ kinh nghiệm bạn đã xác nhận.</h3>
+              <div className={styles.workflowStatementCopy}>
+                <p>
+                  <strong>Job Hunter</strong> đối chiếu yêu cầu tuyển dụng với
+                  kinh nghiệm bạn đã xác nhận. Nếu vị trí cần kỹ năng phân tích
+                  dữ liệu, bạn có thể xem dự án nào thể hiện kỹ năng đó. Mỗi ý
+                  trong CV đều dựa trên dữ kiện bạn có thể kiểm tra.
+                </p>
+                <p>
+                  Bạn xem lại CV và nơi nhận, chỉnh những chỗ chưa đúng rồi
+                  duyệt. Sau đó, bạn tải bản đã duyệt để tự nộp. Nếu đổi nội
+                  dung hoặc nơi nhận, bạn cần duyệt lại trước khi tải.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section
+            className={`${styles.section} ${styles.applicationCases}`}
+            aria-labelledby="application-cases-title"
+          >
+            <div>
+              <span className={styles.sectionLabel}>Theo vai trò</span>
+              <h2 id="application-cases-title">
+                Bạn nên đưa gì vào CV để tăng tỉ lệ chấp nhận?
+              </h2>
+            </div>
+
+            <div>
+              {applicationCases.map(({ title, description }, index) => (
+                <details
+                  key={title}
+                  name="application-cases"
+                  open={index === 0}
+                >
+                  <summary>{title}</summary>
+                  <p>{description}</p>
+                </details>
+              ))}
+            </div>
+            <div className={styles.applicationCasesGrid}>
+              <div
+                className={styles.applicationCasesGridLines}
+                aria-hidden="true"
+              />
+              <div className={styles.applicationCasesCta}>
+                <h3>Agent tìm việc</h3>
+                <p>
+                  Tự thu thập tin tuyển dụng, chỉnh CV và nộp hồ sơ sau khi bạn
+                  duyệt.
+                </p>
+                <a
+                  href={tryAgentUrl}
+                  className={`${styles.button} ${styles.primaryButton}`}
+                >
+                  Trải nghiệm ngay <ArrowUpRight size={17} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </section>
         </div>
       </main>

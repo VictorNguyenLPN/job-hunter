@@ -6,6 +6,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "Fixel Text";
+  src: url("./fonts/fixel/FixelText-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
 .landing {
   --gutter: clamp(1rem, 2.8vw, 2.5rem);
   --surface: #000000;
@@ -13,6 +21,8 @@
   --ink: #f3f8f1;
   --quiet: #acb9af;
   --line: #28342c;
+  --card-border-color: rgba(92, 92, 92, 0.6);
+  --card-border: 0.1px solid var(--card-border-color);
   --mint: #79f3ca;
   --paper: #eff4eb;
   --paper-ink: #18261e;
@@ -222,9 +232,9 @@
   padding-block: clamp(1rem, 3.5vw, 3rem);
   /* padding-inline: var(--gutter); */
   overflow: hidden;
-  border-bottom: 0.1px solid rgb(10, 10, 10);
+  /* border-bottom: 0.1px solid rgb(10, 10, 10);
   border-right: 0.1px solid rgb(10, 10, 10);
-  border-radius: var(--radius);
+  border-radius: var(--radius); */
   background: var(--surface);
 }
 
@@ -418,7 +428,7 @@
 .heroMetrics {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border: 1px solid var(--line);
+  border: var(--card-border);
   border-radius: var(--radius);
 }
 
@@ -430,7 +440,7 @@
 }
 
 .heroMetrics > div + div {
-  border-inline-start: 1px solid var(--line);
+  border-inline-start: var(--card-border);
 }
 
 .heroMetrics dd {
@@ -467,7 +477,7 @@
 }
 
 .sectionIntro,
-.faq {
+.applicationCases {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
@@ -479,7 +489,8 @@
 }
 
 .sectionIntro h2,
-.faq h2,
+.applicationCases h2,
+.applicationCasesCta h3,
 .appSection h2 {
   max-width: 17ch;
   font-size: clamp(1.875rem, 3.5vw, 3rem);
@@ -508,6 +519,17 @@
   justify-content: space-between;
 }
 
+.sectionLabel {
+  display: block;
+  margin-block-end: 0.5rem;
+  color: var(--mint);
+  font:
+    400 0.875rem/1.25rem "Fixel Text",
+    var(--font-geist);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
 .workflowControls {
   display: flex;
   gap: 0.5rem;
@@ -518,15 +540,14 @@
   inline-size: 2.75rem;
   block-size: 2.75rem;
   place-items: center;
-  border: 1px solid var(--control-line);
+  border: 1px solid var(--card-border-color);
   border-radius: 50%;
-  color: var(--ink);
+  color: var(--card-border-color);
   cursor: pointer;
 }
 
 .workflowControls button:enabled:hover {
   background: var(--panel);
-  color: var(--mint);
 }
 
 .workflowControls button:disabled {
@@ -551,7 +572,7 @@
   display: flex;
   flex-direction: column;
   padding: clamp(1rem, 1.9vw, 1.5rem);
-  border: 1px solid var(--line);
+  border: var(--card-border);
   border-radius: var(--radius);
   scroll-snap-align: start;
 }
@@ -582,6 +603,89 @@
   font-size: 0.9375rem;
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+.workflowStatement {
+  --tile-columns: 8;
+  --tile-color: #070a08;
+  --statement-gutter: clamp(1.25rem, 3vw, 2.5rem);
+
+  display: grid;
+  grid-template-areas:
+    "title title"
+    "tiles tiles"
+    ". copy";
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: clamp(3rem, 7vw, 6rem);
+  padding-block-end: var(--statement-gutter);
+  background: var(--surface);
+}
+
+.workflowStatement::before {
+  --tile-fill: linear-gradient(var(--tile-color), var(--tile-color));
+  --column-step: calc(100% / (var(--tile-columns) - 1));
+
+  grid-area: tiles;
+  inline-size: 100%;
+  aspect-ratio: var(--tile-columns) / 2;
+  background-image:
+    var(--tile-fill), var(--tile-fill), var(--tile-fill), var(--tile-fill),
+    var(--tile-fill), var(--tile-fill);
+  background-position:
+    0 100%,
+    var(--column-step) 0,
+    calc(2 * var(--column-step)) 100%,
+    calc(100% - 3 * var(--column-step)) 100%,
+    calc(100% - var(--column-step)) 0,
+    calc(100% - var(--column-step)) 100%;
+  background-repeat: no-repeat;
+  background-size: calc(100% / var(--tile-columns)) 50%;
+  content: "";
+}
+
+.workflowStatement::after {
+  grid-row: copy-start / copy-end;
+  grid-column: 1 / -1;
+  align-self: start;
+  justify-self: end;
+  inline-size: calc(100% / var(--tile-columns));
+  aspect-ratio: 1;
+  margin-inline-end: calc(200% / var(--tile-columns));
+  background: var(--tile-color);
+  content: "";
+}
+
+.workflowStatement h3 {
+  grid-area: title;
+  max-inline-size: 32ch;
+  margin-block-end: 1.25rem;
+  /* margin-inline: var(--statement-gutter); */
+  font-size: clamp(1.75rem, 4.2vw, 3.25rem);
+  font-weight: 450;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.workflowStatementCopy {
+  z-index: 1;
+  display: grid;
+  grid-area: copy;
+  align-self: start;
+  gap: 1rem;
+  max-inline-size: 40rem;
+  margin-block-start: 1.25rem;
+  /* margin-inline-start: var(--statement-gutter); */
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.25;
+  letter-spacing: 0.5;
+  text-wrap: pretty;
+}
+
+.workflowStatementCopy strong {
+  color: var(--mint);
+  font-weight: 500;
 }
 
 .example {
@@ -788,16 +892,12 @@
   font-family: ui-monospace, monospace;
 }
 
-.faq details,
+.applicationCases details + details,
 .stackDetails {
   border-block-start: 1px solid var(--line);
 }
 
-.faq details:last-child {
-  border-block-end: 1px solid var(--line);
-}
-
-.faq summary,
+.applicationCases summary,
 .stackDetails summary {
   display: flex;
   min-height: 3rem;
@@ -807,39 +907,118 @@
   padding-block: 0.875rem;
   list-style: none;
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 400;
 }
 
-.faq summary::-webkit-details-marker,
+.applicationCases summary {
+  justify-content: flex-start;
+  gap: 0.75rem;
+  padding-block: 1.125rem;
+  color: #8a8a8a;
+}
+
+.applicationCases summary:hover {
+  color: #a6a6a6;
+}
+
+.applicationCases summary::-webkit-details-marker,
 .stackDetails summary::-webkit-details-marker {
   display: none;
 }
 
-.faq summary svg,
+.applicationCases summary::before {
+  flex: none;
+  inline-size: 0.875rem;
+  block-size: 0.875rem;
+  background: currentColor;
+  clip-path: polygon(30% 20%, 75% 50%, 30% 80%);
+  content: "";
+}
+
 .stackDetails summary svg {
   flex: none;
   color: var(--mint);
 }
 
-.faq summary:hover,
+.applicationCases details[open] summary {
+  color: #ffffff;
+}
+
 .stackDetails summary:hover {
   color: var(--mint);
 }
 
-.faq details[open] summary svg {
-  transform: rotate(45deg);
+.applicationCases details[open] summary::before {
+  transform: rotate(90deg);
 }
 
 .stackDetails[open] summary svg {
   transform: rotate(180deg);
 }
 
-.faq details p {
+.applicationCases details p {
   max-width: 55ch;
-  padding: 0 1.25rem 1rem 0;
+  padding: 0 0 1.25rem 1.625rem;
   color: var(--quiet);
   font-size: 0.9375rem;
   line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.applicationCasesGrid {
+  --grid-arm: 10%;
+
+  position: relative;
+  display: grid;
+  grid-column: 1 / -1;
+  place-items: center;
+  box-sizing: content-box;
+  min-block-size: calc(
+    clamp(20rem, 37vw, 36rem) - 2 * clamp(0.75rem, 2.5vw, 2.5rem)
+  );
+  margin-block-start: clamp(1.5rem, 4vw, 3rem);
+  padding: var(--grid-arm);
+}
+
+.applicationCasesGridLines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.applicationCasesGridLines::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: var(--grid-arm);
+  border-inline: var(--card-border);
+  content: "";
+}
+
+.applicationCasesGridLines::after {
+  position: absolute;
+  inset: 0;
+  margin-block: var(--grid-arm);
+  border-block: var(--card-border);
+  content: "";
+}
+
+.applicationCasesCta {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(0.75rem, 3vw, 2rem);
+  text-align: center;
+}
+
+.applicationCasesCta p {
+  color: var(--quiet);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+
+.applicationCasesCta .button {
+  margin-block-start: 0.75rem;
 }
 
 .appSection {
@@ -869,7 +1048,7 @@
 
   grid-area: 5 / 1;
   margin-block-start: 3rem;
-  background: color-mix(in srgb, var(--panel) 96%, var(--mint));
+  background: linear-gradient(to top, #030705 58%, var(--panel));
 }
 
 .footerInner {
@@ -994,7 +1173,6 @@
   align-items: center;
   gap: 0.5rem;
   padding-block-start: 0.5rem;
-  border-block-start: 1px solid var(--line);
   color: var(--quiet);
 }
 
@@ -1035,11 +1213,15 @@
   }
 
   .heroMetrics > div:nth-child(n + 3) {
-    border-block-start: 1px solid var(--line);
+    border-block-start: var(--card-border);
   }
 
   .steps {
     grid-auto-columns: calc((100% - 1.5rem) / 2.5);
+  }
+
+  .workflowStatement {
+    --tile-columns: 6;
   }
 
   .footerTop {
@@ -1097,13 +1279,23 @@
   }
 
   .sectionIntro,
-  .faq,
+  .applicationCases,
   .exampleBody {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .sectionIntro p {
     padding-top: 0;
+  }
+
+  .workflowStatement {
+    --tile-columns: 4;
+
+    grid-template-areas:
+      "title"
+      "tiles"
+      "copy";
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .exportDetails {
@@ -1135,7 +1327,7 @@
 
   .heroMetrics > div + div {
     border-inline-start: 0;
-    border-block-start: 1px solid var(--line);
+    border-block-start: var(--card-border);
   }
 
   .steps {

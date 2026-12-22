@@ -46,7 +46,10 @@ export function WorkflowCarousel({ children }: { children: ReactNode }) {
   return (
     <>
       <div className={`${styles.sectionIntro} ${styles.workflowIntro}`}>
-        <h2 id="workflow-title">Quy trình ứng tuyển được xây dựng</h2>
+        <div>
+          <span className={styles.sectionLabel}>Quy trình</span>
+          <h2 id="workflow-title">Từ hồ sơ đến lúc ứng tuyển</h2>
+        </div>
         <div className={styles.workflowControls}>
           <button
             type="button"
