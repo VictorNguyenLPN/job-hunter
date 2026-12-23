@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 import { defaultAppearance, loadAppearance } from "../assets/brand/appearance";
 
 describe("loadAppearance", () => {
-  it("keeps the saved theme when other preferences are obsolete or unavailable", () => {
+  it("keeps the saved theme when other preferences are obsolete", () => {
     const appearance = loadAppearance({
       getItem: () =>
         JSON.stringify({
           theme: "dark",
           palette: "obsolete",
-          font: "openai-sans",
+          font: "obsolete-font",
         }),
       setItem: () => {},
     });
@@ -23,5 +23,14 @@ describe("loadAppearance", () => {
     });
 
     expect(appearance).toEqual(defaultAppearance);
+  });
+
+  it("defaults to OpenAI Sans and keeps a saved Geist preference", () => {
+    const storage = { getItem: () => null, setItem: () => {} };
+
+    expect(loadAppearance(storage).font).toBe("openai-sans");
+    expect(
+      loadAppearance({ ...storage, getItem: () => '{"font":"geist"}' }).font,
+    ).toBe("geist");
   });
 });
