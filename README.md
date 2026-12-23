@@ -31,7 +31,40 @@ Use Node.js 24 LTS and the pnpm version in `package.json`.
 pnpm install --frozen-lockfile
 ```
 
-Run `pnpm dev` for the application at [localhost:3000](http://localhost:3000) and `pnpm dev:official` for the official website at [localhost:3001](http://localhost:3001). To use the **Mở ứng dụng** link locally, run both commands in separate terminals. The initial pages run without a database or API keys.
+Run `pnpm dev` for the application at [localhost:3000](http://localhost:3000) and `pnpm dev:official` for the official website at [localhost:3001](http://localhost:3001). To use the **Mở ứng dụng** link locally, run both commands in separate terminals.
+
+### Local accounts
+
+Copy `apps/web/.env.example` to `apps/web/.env.local`. Set `DATABASE_URL` to your PostgreSQL database, generate a unique `BETTER_AUTH_SECRET` with `openssl rand -hex 32`, and set `APP_ORIGIN` to the exact web application origin. Apply the schema migration before signing in.
+
+```sh
+pnpm --filter @job-hunter/web db:migrate
+```
+
+Users create an email and password account at `/sign-up`, then sign in at `/sign-in`. Passwords must be at least 15 characters. The current flow uses email as the sign-in identifier and leaves email verification disabled.
+
+An operator with database access can also create an account. Run the following in Bash and enter the password at the prompt.
+
+```bash
+IFS= read -r -s -p 'Password: ' account_password
+printf '\n'
+printf '%s' "$account_password" | pnpm --filter @job-hunter/web auth:create-account user@example.com "Example User"
+unset account_password
+```
+
+Use the same database URL, secret, and application origin in the production web app's environment. Point the application at a migrated database before starting it.
+
+### Product frontend
+
+Sign in at `/sign-in` to open the workspace at `/`. At `/profile`, save your profile before uploading PDF, UTF-8 TXT, or Markdown sources up to 5 MB each. You can download the profile as JSON, rename or download source files, and delete them. Deleting a profile also deletes its source documents. Analysis and CV downloads use demo data and browser state.
+
+Add workspace screens under `apps/web/app/(workspace)/` and account screens under `apps/web/app/(auth)/`. Use `@/components/ui` for shared controls, `PageHeading` for screen titles, and the existing semantic brand tokens. The shadcn/ui configuration is in `apps/web/components.json`.
+
+Call `requireUser()` from `apps/web/lib/auth.ts` in each workspace page. Next.js can reuse the workspace layout during navigation. Profile and document queries use the authenticated account ID as the owner and apply it to every lookup and mutation.
+
+Open Settings from the account menu or visit `/settings`. The sidebar groups Account, Usage, Billing, and Trash under the account heading, and Appearance and Developer under the application heading. Appearance and agent preferences are stored in the browser. Usage and billing show synthetic subscription data.
+
+The account's Help menu links to the guide and demo policy. Its contact form opens a draft in the user's email app. Set `NEXT_PUBLIC_SUPPORT_EMAIL` at build time to prefill the support address. Otherwise the user can enter a recipient in the form.
 
 ## Verify and build
 
@@ -43,6 +76,8 @@ pnpm build
 ```
 
 `pnpm build` builds both apps. Use `pnpm --filter @job-hunter/web build` or `pnpm --filter @job-hunter/official build` to build one app. Stop the development servers before using `pnpm start` and `pnpm start:official` to preview their production builds on the same ports. GitHub Actions runs the checks and smoke-tests both builds on pull requests and pushes to `main`.
+
+To run the two-account ownership test locally, start the web app with an isolated, migrated PostgreSQL database. Export the same `DATABASE_URL` and `BETTER_AUTH_SECRET` for the test process, then run `PROFILE_TEST_ORIGIN=http://localhost:3000 pnpm test tests/profile-ownership.test.ts`. This test provisions synthetic accounts and is also run in CI.
 
 Set the public origins at build time for production. `APP_ORIGIN` sets the link from the official website and the base URL for the app's metadata. `OFFICIAL_ORIGIN` sets the base URL for the official website's metadata. For local overrides, put the values in the `.env.local` file of the app that reads them.
 
