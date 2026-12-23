@@ -1,0 +1,30 @@
+import type { ReactNode } from "react";
+import { WorkspaceSidebar } from "@/components/workspace-sidebar";
+import { requireUser } from "@/lib/auth";
+
+export default async function WorkspaceLayout({
+  children,
+}: {
+  children: ReactNode;
+}) {
+  const user = await requireUser();
+
+  return (
+    <div className="grid min-h-svh grid-cols-[auto_minmax(0,1fr)] items-start">
+      <a
+        href="#workspace-main"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-4 focus:z-30 focus:rounded-lg focus:bg-background focus:p-3"
+      >
+        Đến nội dung chính
+      </a>
+      <WorkspaceSidebar user={user} />
+      <main
+        tabIndex={-1}
+        id="workspace-main"
+        className="mx-auto w-full min-w-0 max-w-(--brand-content-max) space-y-8 px-4 py-6 md:px-6 md:py-10 lg:px-12"
+      >
+        {children}
+      </main>
+    </div>
+  );
+}
