@@ -15,6 +15,17 @@ jobs:
     timeout-minutes: 10
     env:
       NEXT_TELEMETRY_DISABLED: "1"
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env:
+          POSTGRES_DB: job_hunter_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d job_hunter_test"
+          --health-interval 5s --health-timeout 5s --health-retries 5
     steps:
       - name: Check out code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -37,15 +48,25 @@ jobs:
       - name: Build the application and official website
         run: pnpm build
       - name: Smoke-test both production servers
+        env:
+          APP_ORIGIN: http://127.0.0.1:3000
+          DATABASE_URL: postgresql://postgres@127.0.0.1:${{ job.services.postgres.ports[5432] }}/job_hunter_test
         run: |
+          export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+          pnpm --filter @job-hunter/web db:migrate
           pnpm start --hostname 127.0.0.1 &
           web_pid=$!
           pnpm start:official --hostname 127.0.0.1 &
           official_pid=$!
           trap 'kill "$web_pid" "$official_pid" 2>/dev/null || true' EXIT
 
-          curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
-            http://127.0.0.1:3000/ --output /dev/null
+          web_redirect=$(curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
+            --output /dev/null --write-out '%{redirect_url}' http://127.0.0.1:3000/)
+          if [[ "$web_redirect" != 'http://127.0.0.1:3000/sign-in' ]]; then
+            echo "The workspace did not redirect to sign-in."
+            exit 1
+          fi
+          curl --fail --silent --show-error "$web_redirect" --output /dev/null
           curl --fail --silent --show-error http://127.0.0.1:3000/brand/favicon.svg \
             --output /dev/null
           official_html=$(curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
@@ -54,3 +75,4 @@ jobs:
             echo "The official website is missing its link to the web application."
             exit 1
           fi
+          PROFILE_TEST_ORIGIN="$APP_ORIGIN" pnpm test tests/profile-ownership.test.ts

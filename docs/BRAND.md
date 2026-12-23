@@ -8,8 +8,8 @@ The approved mark depicts a running ninja releasing a CV tilted 45° at hand hei
 
 | Use | File on light surfaces | File on dark surfaces |
 | --- | --- | --- |
-| Header, footer, and sign-in header | [Horizontal logo](../apps/web/public/brand/logo.svg) | [Horizontal logo](../apps/web/public/brand/logo-dark.svg) |
-| Standalone lettering | [Job Hunter wordmark](../apps/web/public/brand/wordmark.svg) | [Job Hunter wordmark](../apps/web/public/brand/wordmark-dark.svg) |
+| Header and footer | [Horizontal logo](../apps/web/public/brand/logo.svg) | [Horizontal logo](../apps/web/public/brand/logo-dark.svg) |
+| Standalone lettering and account screens | [Job Hunter wordmark](../apps/web/public/brand/wordmark.svg) | [Job Hunter wordmark](../apps/web/public/brand/wordmark-dark.svg) |
 | Collapsed navigation and compact spaces | [Ninja mark](../apps/web/public/brand/mark.svg) | [Ninja mark](../apps/web/public/brand/mark-dark.svg) |
 | Browser tab | [Favicon](../apps/web/public/brand/favicon.svg) | Same asset |
 | Apple home-screen shortcut | [Apple touch icon](../apps/web/public/brand/apple-touch-icon.png) | Same asset |
@@ -17,7 +17,7 @@ The approved mark depicts a running ninja releasing a CV tilted 45° at hand hei
 
 Use the horizontal logo in shared navigation at **224 px wide on desktop** and **196 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
 
-The planned header design uses the standalone wordmark on desktop and the ninja mark on mobile.
+The workspace sidebar sits flush against the left edge. When expanded, show the wordmark and place the collapse button to its right. When collapsed, use the ninja mark as the expand button and show its expand icon on hover and keyboard focus.
 
 ## Color and theme
 
@@ -44,15 +44,15 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 - Compose each task on one workspace surface. Group related content with headings, whitespace, and thin dividers. Use a single distinct surface for an independent object such as the CV sheet.
 - Center the workspace in a container up to **1264 px** wide. Use horizontal gutters of 16 px on phones, 24 px from 768 px, and 48 px from 1024 px. Use 4, 8, 12, 16, 24, 32, and 48 px as the spacing scale. Use the shared 10 px radius on controls and panels.
 - Start with one column. At 1024 px and above, a document workspace can use a main content column and a 280–320 px side column for context and actions. Keep the same content and keyboard reading order when the columns stack.
-- Use **Geist Sans** for interface text. Both apps serve the same variable font from the Geist 1.8.0 release, with Vietnamese glyphs and weights 100 through 900. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [Geist release](https://github.com/vercel/geist-font/releases/tag/1.8.0) · [Font license](../assets/brand/fonts/geist/OFL.txt)
+- The product app defaults to **OpenAI Sans** from the device's installed fonts. It uses **Geist Sans** when OpenAI Sans is unavailable. The official website uses Geist for its base interface font. Both builds serve Geist 1.8.0 with Vietnamese glyphs and weights 100 through 900. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [Geist release](https://github.com/vercel/geist-font/releases/tag/1.8.0) · [Font license](../assets/brand/fonts/geist/OFL.txt)
 
 | Text role | Size / line height | Weight |
 | --- | --- | --- |
-| Page heading | 28/36 px on mobile, 36/44 px on desktop | 700 |
-| Section heading | 20/28 px | 600 |
-| Body and form fields | 16/24 px | 400 |
-| Navigation, controls, and field labels | 14/20 px | 600 |
-| Supporting metadata | 12/16 px | 400–500 |
+| Page heading | 28/36 px on mobile, 36/44 px on desktop | 650 |
+| Section heading | 20/28 px | 550 |
+| Body and form fields | 16/24 px | 350 |
+| Navigation, controls, and field labels | 14/20 px | 550 |
+| Supporting metadata | 12/16 px | 350–450 |
 
 ## Components, states, and copy
 
@@ -67,7 +67,7 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 
 | Flow | Content and action |
 | --- | --- |
-| Sign-in | Put the horizontal logo above a single form. Keep field labels, recovery, and validation near the input and sign-in action. |
+| Sign-in and sign-up | Put the Job Hunter wordmark above a single form. Keep field labels, recovery, and validation near the input and primary action. |
 | Profile and evidence | Present facts in rows with confirmation status. Open the matching excerpt from the fact and keep confirmation and corrections close to the evidence. |
 | Job search | Keep role and location filters near the results. Show the posting source and original link, and give users access to the pasted job description flow. |
 | CV review and download | Show the CV and its application destination together. On desktop, place the CV to the left and the destination, approval, and downloads to the right. Stack the context and actions after the CV on narrow screens. |
@@ -82,7 +82,7 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 | Theme | `light` | Add an option with a display label and its light or dark color scheme. |
 | Palette | `job-hunter` | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. |
 | Language | `vi` | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting. |
-| Font | `geist` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
+| Font | `openai-sans` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
 
 ## Next.js setup
 
