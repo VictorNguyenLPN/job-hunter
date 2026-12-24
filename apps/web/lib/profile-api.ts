@@ -1,4 +1,5 @@
 import "server-only";
+import { createHash } from "node:crypto";
 import { readOoxmlPackage } from "@docx-editor.dev/core/store";
 import { z, type ZodType } from "zod";
 import { getSession } from "./auth";
@@ -142,6 +143,10 @@ export function isDocumentId(id: string) {
   return z.uuid().safeParse(id).success;
 }
 
+export function documentVersion(content: Buffer) {
+  return '"' + createHash("sha256").update(content).digest("base64url") + '"';
+}
+
 function validateContent(filename: string, content: Buffer) {
   const format = documentFormat(filename);
   if (format === "pdf") {
@@ -190,6 +195,17 @@ function validateContent(filename: string, content: Buffer) {
       "Tệp TXT hoặc Markdown phải dùng văn bản UTF-8.",
     );
   }
+}
+
+export async function readDocumentEdit(request: Request, filename: string) {
+  if (request.headers.get("content-type") !== "application/octet-stream") {
+    throw new ProfileRequestError(415, "Định dạng dữ liệu không hợp lệ.");
+  }
+  const content = Buffer.from(
+    await boundedBody(request, documentLimitBytes).arrayBuffer(),
+  );
+  validateContent(filename, content);
+  return content;
 }
 
 export async function readSourceFile(request: Request) {

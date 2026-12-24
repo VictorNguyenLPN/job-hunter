@@ -121,3 +121,20 @@ export async function downloadDocument(ownerId: string, id: string) {
     .where(ownedDocument(ownerId, id));
   return record;
 }
+
+export async function updateDocumentContent(
+  ownerId: string,
+  id: string,
+  previous: Buffer,
+  content: Buffer,
+) {
+  // Check the bytes in the same statement that writes them, even across tabs.
+  const [saved] = await getDatabase()
+    .update(sourceDocument)
+    .set({ content })
+    .where(
+      and(ownedDocument(ownerId, id), eq(sourceDocument.content, previous)),
+    )
+    .returning({ id: sourceDocument.id });
+  return saved;
+}
