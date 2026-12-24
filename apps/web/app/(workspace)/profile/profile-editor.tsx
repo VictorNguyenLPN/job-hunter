@@ -1,6 +1,8 @@
 "use client";
 
-import { Download } from "lucide-react";
+import { Download, Pencil, Trash2 } from "lucide-react";
+import { TextPreview } from "@/components/ui/text-preview";
+import { IconButton } from "@/components/ui/icon-button";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -22,11 +24,12 @@ export function ProfileEditor({
 }) {
   const [name, setName] = useState(profile?.name ?? accountName);
   const [summary, setSummary] = useState(profile?.summary ?? "");
+  const [editing, setEditing] = useState(!profile);
   const { pending, feedback, mutate } = useProfileMutation();
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    await mutate(
+    const saved = await mutate(
       "/api/profile",
       {
         method: "PUT",
@@ -35,6 +38,7 @@ export function ProfileEditor({
       },
       "Đã lưu hồ sơ.",
     );
+    if (saved) setEditing(false);
   }
 
   async function remove() {
@@ -49,66 +53,109 @@ export function ProfileEditor({
     ) {
       setName(accountName);
       setSummary("");
+      setEditing(true);
     }
   }
 
   return (
-    <section className="max-w-3xl space-y-4" aria-labelledby="profile-details">
-      <h2 id="profile-details" className="text-xl font-semibold">
-        Thông tin cá nhân
-      </h2>
-      <form className="space-y-4" method="post" onSubmit={save}>
-        <div className="space-y-2">
-          <Label htmlFor="profile-name">Họ và tên</Label>
-          <Input
-            id="profile-name"
-            name="name"
-            autoComplete="name"
-            value={name}
-            onChange={(event) => setName(event.target.value)}
-            maxLength={profileNameLimit}
-            required
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="profile-summary">Giới thiệu</Label>
-          <Textarea
-            id="profile-summary"
-            name="summary"
-            value={summary}
-            onChange={(event) => setSummary(event.target.value)}
-            maxLength={profileSummaryLimit}
-          />
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Button type="submit" disabled={pending}>
-            Lưu hồ sơ
-          </Button>
-          {profile && (
-            <>
-              <Button asChild variant="outline">
-                <a href="/api/profile/download" download>
-                  <Download aria-hidden="true" /> Tải hồ sơ
-                </a>
-              </Button>
-              <Button
-                variant="ghost"
-                className="text-destructive"
-                disabled={pending}
-                onClick={remove}
+    <section className="space-y-4" aria-labelledby="profile-details">
+      <div className="flex items-center justify-between gap-2 max-[360px]:-mr-2">
+        <h2
+          id="profile-details"
+          className="text-xl font-semibold whitespace-nowrap max-[360px]:text-lg"
+        >
+          Thông tin cá nhân
+        </h2>
+        {profile && !editing && (
+          <div className="flex shrink-0 items-center">
+            <IconButton
+              icon={Pencil}
+              label="Chỉnh sửa hồ sơ"
+              onClick={() => setEditing(true)}
+            />
+            <Button asChild variant="ghost" size="icon">
+              <a
+                href="/api/profile/download"
+                download
+                aria-label="Tải hồ sơ"
+                title="Tải hồ sơ"
               >
-                Xóa hồ sơ
-              </Button>
-            </>
+                <Download aria-hidden="true" />
+              </a>
+            </Button>
+            <IconButton
+              icon={Trash2}
+              label="Xóa hồ sơ"
+              className="text-destructive"
+              disabled={pending}
+              onClick={remove}
+            />
+          </div>
+        )}
+      </div>
+      {profile && !editing ? (
+        <div>
+          <p className="font-medium wrap-anywhere">{profile.name}</p>
+          {profile.summary && (
+            <TextPreview>
+              <span className="text-muted-foreground min-w-0 flex-1 text-sm wrap-anywhere group-not-open:truncate group-open:whitespace-pre-wrap">
+                {profile.summary}
+              </span>
+            </TextPreview>
           )}
         </div>
-        {pending && (
-          <p role="status" className="text-muted-foreground text-sm">
-            Đang xử lý hồ sơ…
-          </p>
-        )}
-        <MutationFeedback feedback={feedback} />
-      </form>
+      ) : (
+        <form className="space-y-4" method="post" onSubmit={save}>
+          <div className="space-y-2">
+            <Label htmlFor="profile-name">Họ và tên</Label>
+            <Input
+              id="profile-name"
+              name="name"
+              autoComplete="name"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              maxLength={profileNameLimit}
+              required
+            />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="profile-summary">Giới thiệu</Label>
+            <Textarea
+              id="profile-summary"
+              rows={2}
+              className="min-h-20"
+              name="summary"
+              value={summary}
+              onChange={(event) => setSummary(event.target.value)}
+              maxLength={profileSummaryLimit}
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit" disabled={pending}>
+              Lưu hồ sơ
+            </Button>
+            {profile && (
+              <Button
+                variant="ghost"
+                disabled={pending}
+                onClick={() => {
+                  setName(profile.name);
+                  setSummary(profile.summary);
+                  setEditing(false);
+                }}
+              >
+                Hủy
+              </Button>
+            )}
+          </div>
+          {pending && (
+            <p role="status" className="text-muted-foreground text-sm">
+              Đang xử lý hồ sơ…
+            </p>
+          )}
+        </form>
+      )}
+      <MutationFeedback feedback={feedback} />
     </section>
   );
 }

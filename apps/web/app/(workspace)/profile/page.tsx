@@ -16,13 +16,9 @@ export default async function ProfilePage() {
     readProfile(user.id),
     listDocuments(user.id),
   ]);
-
   return (
-    <>
-      <PageHeading
-        title="Hồ sơ"
-        description="Cập nhật thông tin cá nhân và quản lý tài liệu nguồn của bạn."
-      />
+    <div className="max-w-3xl space-y-5 md:space-y-8">
+      <PageHeading title="Hồ sơ" />
       <ProfileEditor key={user.id} profile={profile} accountName={user.name} />
       <SourceDocuments documents={documents} hasProfile={Boolean(profile)} />
       <section aria-labelledby="facts-heading" className="space-y-4">
@@ -67,6 +63,6 @@ export default async function ProfilePage() {
           ))}
         </div>
       </section>
-    </>
+    </div>
   );
 }
