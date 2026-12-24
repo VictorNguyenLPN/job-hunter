@@ -11,7 +11,7 @@ Start with [job-hunter-implement](../.agents/skills/job-hunter-implement/SKILL.m
 | API, access control, and uploads | `api-design-principles` and the OWASP checklists for access to profiles, files, and CV exports. [API Design Principles](https://github.com/wshobson/agents/blob/main/plugins/backend-development/skills/api-design-principles/SKILL.md) · [Authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html) · [File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html) |
 | Schema, queries, and migrations | `supabase-postgres-best-practices` and the Drizzle documentation for the pinned version. [Postgres skill](https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md) · [Drizzle](https://orm.drizzle.team/docs/get-started-postgresql) |
 | Gemini integration and prompt changes | `gemini-api-dev` for the SDK and response schemas. Use the product's labeled fixtures to check evidence, dates, roles, and figures after prompt or model changes. [Gemini API skill](https://github.com/google-gemini/gemini-skills/blob/main/skills/gemini-api-dev/SKILL.md) · [Product evaluation](PRODUCT.md#product-evaluation) |
-| Browser verification | `playwright-cli` for UI checks on the profile, job search, approval, and both CV download formats. [Playwright CLI](https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md) |
+| Browser verification | `playwright-cli` for UI checks on the profile, bulk link import, batch approval, all three CV download formats, submission, and tracking. [Playwright CLI](https://github.com/microsoft/playwright-cli/blob/main/skills/playwright-cli/SKILL.md) |
 
 ## Concise code, responses, and docs
 

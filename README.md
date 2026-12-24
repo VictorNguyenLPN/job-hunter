@@ -1,13 +1,13 @@
 # Job Hunter
 
-Job Hunter helps final-year students and recent graduates turn notes, documents, and projects into a profile backed by evidence. Users search for jobs in Vietnam, tailor a CV to the job description, and approve the final version before downloading it in Markdown or LaTeX and submitting it themselves.
+Job Hunter helps applicants turn notes, documents, and projects into a profile backed by evidence. The v1 workflow discovers openings in Vietnam, prepares a tailored CV for each job, submits approved applications through supported channels, and tracks responses. See [the current workspace](#product-frontend) for the features available locally.
 
 Vietnamese is the default product language. Project documentation is written in English.
 
 ## Getting started
 
 1. Use the [contribution guide](CONTRIBUTING.md) for assigning work in Trello, implementation, review, and release.
-2. Read the [product specification](docs/PRODUCT.md) for scope, user flows, and acceptance criteria.
+2. Read the [v1 product specification](docs/PRODUCT.md) for scope, agent roles, and acceptance criteria. See the [system diagrams](docs/PRODUCT.md#system-design-and-diagrams) and [proposed data model](docs/PRODUCT.md#proposed-postgresql-data-model) for the design.
 3. Open the repository root in Codex or Antigravity. Both use [AGENTS.md](AGENTS.md) and the [skill guide](docs/SKILLS.md).
 4. Use the [frontend design standard](docs/BRAND.md) for the identity, theme tokens, layout, and interaction patterns.
 
@@ -56,7 +56,7 @@ Use the same database URL, secret, and application origin in the production web 
 
 ### Product frontend
 
-Sign in at `/sign-in` to open the workspace at `/`. At `/profile`, save your profile before uploading PDF, UTF-8 TXT, or Markdown sources up to 5 MB each. You can download the profile as JSON, rename or download source files, and delete them. Deleting a profile also deletes its source documents. Analysis and CV downloads use demo data and browser state.
+Sign in at `/sign-in` to open the workspace at `/`. At `/profile`, save your profile before uploading PDF, UTF-8 TXT, or Markdown sources up to 5 MB each. You can download the profile as JSON, rename or download source files, and delete them. Deleting a profile also deletes its source documents. The current job search, fact review, and CV screens use sample data. CV approval and download controls demonstrate the workflow in browser state.
 
 Add workspace screens under `apps/web/app/(workspace)/` and account screens under `apps/web/app/(auth)/`. Use `@/components/ui` for shared controls, `PageHeading` for screen titles, and the existing semantic brand tokens. The shadcn/ui configuration is in `apps/web/components.json`.
 
