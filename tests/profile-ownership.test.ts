@@ -96,6 +96,23 @@ test.skipIf(!origin)(
 
     expect((await request("/api/profile")).status).toBe(401);
     expect((await request("/api/profile", alice)).status).toBe(404);
+    const invalid = new FormData();
+    invalid.set("file", new File(["Not a PDF"], "invalid.pdf"));
+    expect(
+      (
+        await request("/api/profile/documents", alice, {
+          method: "POST",
+          body: invalid,
+        })
+      ).status,
+    ).toBe(415);
+    expect((await request("/api/profile", alice)).status).toBe(404);
+    const firstContent = "Ghi chú nguồn của Alice\n";
+    const first = await upload(alice, "Ghi chú.txt", firstContent);
+    expect(await (await request("/api/profile", alice)).json()).toEqual({
+      name: "alice",
+      summary: "",
+    });
     expect(
       (await request("/api/profile", alice, json("PUT", aliceProfile))).status,
     ).toBe(200);
@@ -132,8 +149,6 @@ test.skipIf(!origin)(
     );
     expect(await profileFile.json()).toEqual(bobProfile);
 
-    const firstContent = "Ghi chú nguồn của Alice\n";
-    const first = await upload(alice, "Ghi chú.txt", firstContent);
     const second = await upload(
       alice,
       "README.md",

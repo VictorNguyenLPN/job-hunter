@@ -55,7 +55,8 @@ export function profileAttachment(
     /[!'()*]/g,
     (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
   );
-  const extension = /\.(?:pdf|txt|md|json)$/i.exec(filename)?.[0] ?? "";
+  const extension =
+    /\.(?:pdf|txt|md|json)$/i.exec(filename)?.[0] ?? "";
   return new Response(body, {
     headers: {
       ...privateHeaders,
