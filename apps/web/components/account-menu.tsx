@@ -8,7 +8,7 @@ import {
   CircleHelp,
   LogOut,
   Mail,
-  UserRound,
+  Palette,
   Settings,
   Shield,
 } from "lucide-react";
@@ -186,8 +186,8 @@ export function AccountMenu({
                   </Link>
                 </DropdownMenu.Item>
                 <DropdownMenu.Item asChild className={actionClass}>
-                  <Link href="/profile" onNavigate={onNavigate}>
-                    <UserRound aria-hidden="true" /> Hồ sơ
+                  <Link href="/settings/appearance" onNavigate={onNavigate}>
+                    <Palette aria-hidden="true" /> Giao diện
                   </Link>
                 </DropdownMenu.Item>
                 {isDesktop ? (
