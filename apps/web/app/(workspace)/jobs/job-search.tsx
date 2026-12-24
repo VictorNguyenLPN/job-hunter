@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  BriefcaseBusiness,
   Globe,
   Search,
   Settings2,
@@ -26,6 +25,7 @@ import { demoJobs } from "@/lib/demo-data";
 import { agentOptions, loadAgentPreferences } from "@/lib/agent-preferences";
 import { matchesDiscovery } from "@/lib/automation-settings";
 import { createApplication, searchText } from "@/lib/demo-workflow";
+import { jobIcons } from "./job-icons";
 
 const sources = [
   ["TopCV", "2 trang · 1 tin mới"],
@@ -213,7 +213,7 @@ export function JobSearch() {
                 <DemoRow
                   key={job.id}
                   id={job.id}
-                  icon={BriefcaseBusiness}
+                  icon={jobIcons[job.category] ?? jobIcons.other}
                   title={job.title}
                   subtitle={job.company + " · " + job.location}
                   status={

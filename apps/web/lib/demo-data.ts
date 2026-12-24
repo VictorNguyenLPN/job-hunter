@@ -1,4 +1,5 @@
 import type { AgentPreferences } from "./agent-preferences";
+import type { JobCategory } from "./job-categories";
 
 export const demoCandidate = {
   id: "demo-candidate",
@@ -48,6 +49,7 @@ export const demoFacts: Fact[] = [
 
 export type Job = {
   id: string;
+  category: JobCategory;
   title: string;
   company: string;
   location: string;
@@ -70,6 +72,7 @@ export type Job = {
 export const demoJobs: Job[] = [
   {
     id: "frontend-intern",
+    category: "frontend",
     arrangement: "Tại văn phòng",
     level: "Thực tập",
     title: "Thực tập sinh Frontend",
@@ -89,6 +92,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "web-intern",
+    category: "web",
     arrangement: "Kết hợp",
     level: "Thực tập",
     title: "Thực tập sinh phát triển web",
@@ -109,6 +113,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "junior-ui",
+    category: "frontend",
     arrangement: "Tại văn phòng",
     level: "Junior",
     title: "Lập trình viên giao diện Junior",
@@ -128,6 +133,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "react-intern",
+    category: "frontend",
     arrangement: "Tại văn phòng",
     level: "Thực tập",
     title: "Thực tập sinh React",
@@ -147,6 +153,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "ui-engineer",
+    category: "frontend",
     arrangement: "Từ xa",
     level: "Senior",
     title: "Kỹ sư giao diện",
@@ -165,6 +172,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "web-developer",
+    category: "web",
     arrangement: "Kết hợp",
     level: "Junior",
     title: "Lập trình viên web",
@@ -183,6 +191,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "react-remote",
+    category: "frontend",
     title: "Thực tập sinh React từ xa",
     company: "Mây Studio",
     location: "Hà Nội",
@@ -202,6 +211,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "react-hybrid",
+    category: "frontend",
     title: "Thực tập sinh React",
     company: "Nắng Lab",
     location: "Hà Nội",
@@ -221,6 +231,7 @@ export const demoJobs: Job[] = [
   },
   {
     id: "frontend-graduate",
+    category: "frontend",
     title: "Lập trình viên Frontend",
     company: "Hoa Digital",
     location: "Đà Nẵng",

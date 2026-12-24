@@ -20,6 +20,7 @@ import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { loadAgentPreferences } from "@/lib/agent-preferences";
+import { categoryForTitle } from "@/lib/job-categories";
 import {
   channels,
   createApplication,
@@ -69,7 +70,8 @@ export function JobImport() {
       );
       return;
     }
-    if (!read("title") || !read("company") || !read("description")) {
+    const title = read("title");
+    if (!title || !read("company") || !read("description")) {
       setNotice("Nhập vị trí, công ty và mô tả công việc.");
       return;
     }
@@ -78,7 +80,8 @@ export function JobImport() {
     const row = createApplication(
       {
         id,
-        title: read("title"),
+        title,
+        category: categoryForTitle(title),
         company: read("company"),
         location: read("location") || "Chưa rõ",
         description: read("description"),
