@@ -9,7 +9,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
         <BrandLink variant="wordmark" />
         <ThemeToggle />
       </header>
-      <div className="mx-auto flex w-full max-w-[25rem] flex-col gap-6 pt-10 pb-10 sm:justify-center sm:pt-8 sm:pb-20">
+      <div className="workspace-panel mx-auto my-(--workspace-gap) flex w-full max-w-[25rem] flex-col gap-(--cell-padding) self-start p-(--panel-padding) sm:self-center [&_h1]:text-center">
         {children}
       </div>
     </main>

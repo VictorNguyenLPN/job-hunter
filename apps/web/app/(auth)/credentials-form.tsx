@@ -21,7 +21,7 @@ import {
 } from "@/lib/auth-fields.mts";
 
 const fieldIcon =
-  "text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2";
+  "text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) size-4 -translate-y-1/2";
 const emailSchema = z.email();
 const emailRequiredMessage = "Nhập địa chỉ email.";
 const emailFormatMessage = "Nhập email đúng định dạng, ví dụ ban@example.com.";
@@ -40,7 +40,7 @@ function PasswordField({
   const showRequirements = signingUp && !confirmation;
 
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-(--field-gap)">
       <Label htmlFor={id}>
         {confirmation ? "Nhập lại mật khẩu" : "Mật khẩu"}
       </Label>
@@ -51,7 +51,7 @@ function PasswordField({
           name={id}
           type={showPassword ? "text" : "password"}
           autoComplete={signingUp ? "new-password" : "current-password"}
-          className="h-12 pr-12 pl-10"
+          className="h-(--control-height) pr-[calc(var(--icon-button-size)+0.25rem)] pl-[calc(var(--control-padding)+1.75rem)]"
           aria-describedby={
             showRequirements ? "password-requirements" : undefined
           }
@@ -159,13 +159,13 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
 
   return (
     <form
-      className="space-y-4"
+      className="space-y-(--cell-padding)"
       method="post"
       aria-busy={pending}
       onSubmit={submit}
     >
       {signingUp && (
-        <div className="space-y-1.5">
+        <div className="space-y-(--field-gap)">
           <Label htmlFor="name">Họ và tên</Label>
           <div className="relative">
             <UserRound aria-hidden="true" className={fieldIcon} />
@@ -173,14 +173,14 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
               id="name"
               name="name"
               autoComplete="name"
-              className="h-12 pl-10"
+              className="h-(--control-height) pl-[calc(var(--control-padding)+1.75rem)]"
               maxLength={accountNameLimit}
               required
             />
           </div>
         </div>
       )}
-      <div className="space-y-1.5">
+      <div className="space-y-(--field-gap)">
         <Label htmlFor="email">Email</Label>
         <div className="relative">
           <Mail aria-hidden="true" className={fieldIcon} />
@@ -193,7 +193,7 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             autoCapitalize="none"
             spellCheck={false}
             placeholder="ban@example.com"
-            className="h-12 pl-10"
+            className="h-(--control-height) pl-[calc(var(--control-padding)+1.75rem)]"
             aria-invalid={Boolean(emailError)}
             aria-describedby={emailError ? "email-error" : undefined}
             onChange={() => setEmailError("")}
@@ -232,7 +232,11 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           {error}
         </p>
       )}
-      <Button type="submit" disabled={pending} className="h-12 w-full">
+      <Button
+        type="submit"
+        disabled={pending}
+        className="h-(--control-height) w-full"
+      >
         {signingUp
           ? pending
             ? "Đang đăng ký…"

@@ -13,7 +13,9 @@ export default async function WorkspaceLayout({
 
   return (
     <WorkspaceFrame sidebar={<WorkspaceSidebar user={user} />}>
-      <DemoWorkspace>{children}</DemoWorkspace>
+      <DemoWorkspace>
+        {children}
+      </DemoWorkspace>
     </WorkspaceFrame>
   );
 }

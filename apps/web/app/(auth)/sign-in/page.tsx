@@ -30,7 +30,7 @@ export default async function SignInPage({
         Chưa có tài khoản?{" "}
         <Link
           href="/sign-up"
-          className="text-foreground inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+          className="text-foreground inline-flex min-h-(--control-height) items-center font-semibold underline underline-offset-4"
         >
           Đăng ký
         </Link>
