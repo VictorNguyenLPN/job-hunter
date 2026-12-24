@@ -94,7 +94,7 @@ export function CvActions({
   return (
     <section
       aria-labelledby="destination-heading"
-      className="bg-muted space-y-4 rounded-lg p-4 break-words sm:p-6"
+      className="workspace-panel space-y-(--cell-padding) p-(--panel-padding) break-words"
     >
       <div className="flex items-center justify-between gap-2">
         <h2 id="destination-heading" className="text-xl font-semibold">
@@ -131,7 +131,7 @@ export function CvActions({
           {draft.channel === "Gmail" && " · Từ " + demoCandidate.email}
         </p>
       </div>
-      <div className="border-border space-y-3 border-t pt-4 text-sm">
+      <div className="border-border space-y-(--row-padding) border-t pt-(--cell-padding) text-sm">
         {draft.channel === "Gmail" && (
           <p className="flex items-start gap-2 font-medium">
             <Mail
@@ -155,7 +155,7 @@ export function CvActions({
           CV bản {draft.revision} (PDF)
         </p>
       </div>
-      <div className="border-border flex flex-wrap items-center justify-between gap-2 border-t pt-4">
+      <div className="border-border flex flex-wrap items-center justify-between gap-2 border-t pt-(--cell-padding)">
         <span role="status">
           <StatusLabel
             tone={
@@ -305,7 +305,7 @@ export function History({ row }: { row: Application }) {
     >
       <ol className="divide-border border-border divide-y border-y">
         {row.history.map((event, index) => (
-          <li key={index} className="py-3">
+          <li key={index} className="py-(--row-padding)">
             {event}
           </li>
         ))}
@@ -335,7 +335,7 @@ export function History({ row }: { row: Application }) {
         </div>
       )}
       {ambiguous && (
-        <div className="bg-muted space-y-3 rounded-lg p-4">
+        <div className="bg-muted space-y-(--row-padding) rounded-lg p-(--cell-padding)">
           <StatusLabel tone="warning">Cần xem lại</StatusLabel>
           <p>{ambiguous}</p>
           <p className="text-muted-foreground">

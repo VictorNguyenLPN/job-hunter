@@ -74,7 +74,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
     <form
       ref={form}
       tabIndex={-1}
-      className="space-y-4 scroll-mt-4"
+      className="workspace-panel space-y-(--cell-padding) scroll-mt-4 p-(--panel-padding)"
       onSubmit={save}
     >
       <h2 className="text-xl font-semibold">Chỉnh sửa bản {draft.revision}</h2>
@@ -82,7 +82,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
         Khi lưu thay đổi, bạn cần duyệt lại trước khi gửi hoặc tải CV.
       </p>
       {manual && (
-        <div className="space-y-2">
+        <div className="space-y-(--field-gap)">
           <Label htmlFor="cv-evidence">Bằng chứng cho yêu cầu công việc</Label>
           <Select
             id="cv-evidence"
@@ -103,7 +103,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
           </Select>
         </div>
       )}
-      <div className="space-y-2">
+      <div className="space-y-(--field-gap)">
         <Label htmlFor="cv-text">Nội dung CV</Label>
         <Textarea
           id="cv-text"
@@ -130,7 +130,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
           Viết lại từ hồ sơ mẫu
         </Button>
         {proposal && (
-          <div className="bg-muted space-y-3 rounded-lg p-4">
+          <div className="bg-muted space-y-(--row-padding) rounded-lg p-(--cell-padding)">
             <h3 className="text-sm font-medium">
               Đề xuất từ thông tin đã xác nhận
             </h3>
@@ -154,7 +154,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
           </div>
         )}
       </div>
-      <div className="space-y-2">
+      <div className="space-y-(--field-gap)">
         <Label htmlFor="channel">Kênh nộp</Label>
         <Select
           id="channel"
@@ -166,7 +166,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
           ))}
         </Select>
       </div>
-      <div className="space-y-2">
+      <div className="space-y-(--field-gap)">
         <Label htmlFor="destination">
           {channel === "Gmail" ? "Email người nhận" : "Liên kết nhận hồ sơ"}
         </Label>
@@ -180,7 +180,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
         />
       </div>
       {channel === "Gmail" && (
-        <div className="space-y-2">
+        <div className="space-y-(--field-gap)">
           <Label htmlFor="subject">Tiêu đề email</Label>
           <Input
             id="subject"
@@ -191,7 +191,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
           />
         </div>
       )}
-      <div className="space-y-2">
+      <div className="space-y-(--field-gap)">
         <Label htmlFor="message">Lời nhắn</Label>
         <Textarea
           name="message"
@@ -202,7 +202,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
         />
       </div>
       {job.question && (
-        <div className="space-y-2">
+        <div className="space-y-(--field-gap)">
           <Label htmlFor="answer">{job.question}</Label>
           <Input
             name="answer"
@@ -240,16 +240,16 @@ function Changes({ before, after }: { before: Draft; after: Draft }) {
   const changed = fields.filter(([field]) => before[field] !== after[field]);
   return (
     <Disclosure title={"So sánh với bản " + before.revision} icon={GitCompare}>
-      <div className="space-y-4 pb-4 text-sm break-words">
+      <div className="space-y-(--cell-padding) pb-(--cell-padding) text-sm break-words">
         {!changed.length && <p>Đã cập nhật bằng chứng cho bản này.</p>}
         {changed.map(([field, label]) => (
-          <section key={field} className="space-y-2">
+          <section key={field} className="space-y-(--field-gap)">
             <h3 className="font-medium">{label}</h3>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-(--row-padding) sm:grid-cols-2">
               {[before, after].map((item) => (
                 <div
                   key={item.revision}
-                  className="bg-muted space-y-2 rounded-lg p-3"
+                  className="bg-muted space-y-(--field-gap) rounded-lg p-(--row-padding)"
                 >
                   <p className="text-muted-foreground text-xs">
                     Bản {item.revision}
@@ -303,12 +303,12 @@ export function CvReview({ jobId }: { jobId?: string }) {
       <div className="print:hidden">
         <PageHeading
           title="Duyệt CV"
-          action={
-            <div className="flex min-w-0 items-center gap-2 max-sm:flex-1">
+          toolbar={
+            <div className="flex min-w-0 items-center gap-2">
               <Select
                 aria-label="Đơn ứng tuyển"
                 title={job.company + " · " + job.title}
-                className="sm:w-56"
+                className="@2xl:w-56"
                 id="opening"
                 value={job.id}
                 onChange={(event) => {
@@ -331,7 +331,7 @@ export function CvReview({ jobId }: { jobId?: string }) {
                 asChild
                 variant="ghost"
                 size="icon"
-                className="hidden sm:inline-flex"
+                className="hidden @2xl:inline-flex"
               >
                 <Link href="/" title="Về tổng quan" aria-label="Về tổng quan">
                   <ArrowLeft aria-hidden="true" />
@@ -341,17 +341,17 @@ export function CvReview({ jobId }: { jobId?: string }) {
           }
         />
       </div>
-      <div className="grid items-start gap-4 md:gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-8 xl:grid-cols-[minmax(0,1fr)_20rem] print:block">
+      <div className="grid items-start gap-(--cell-padding) md:gap-(--section-gap) lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-(--workspace-gap) xl:grid-cols-[minmax(0,1fr)_20rem] print:block">
         <div className="min-w-0">
           <article
-            className="border-border bg-card text-card-foreground space-y-4 rounded-lg border p-4 break-words sm:space-y-6 sm:p-6 lg:p-8 print:border-0 print:bg-white print:p-0 print:text-black"
+            className="workspace-panel cv-document space-y-4 p-4 break-words sm:space-y-6 sm:p-6 lg:p-8 print:border-0 print:bg-white print:p-0 print:text-black print:shadow-none"
             aria-labelledby="preview-heading"
           >
             <header className="border-border space-y-2 border-b pb-4">
               <div className="flex items-baseline justify-between gap-2">
                 <h2
                   id="preview-heading"
-                  className="text-2xl font-semibold tracking-tight sm:text-3xl"
+                  className="text-2xl font-[600] tracking-tight sm:text-3xl"
                 >
                   {demoCandidate.name}
                 </h2>
@@ -365,14 +365,14 @@ export function CvReview({ jobId }: { jobId?: string }) {
               </p>
             </header>
             <section className="space-y-2">
-              <h3 className="text-xl font-semibold">Kinh nghiệm và học vấn</h3>
+              <h3 className="text-xl font-[600]">Kinh nghiệm và học vấn</h3>
               <p className="text-sm/6 whitespace-pre-wrap">
                 {draft.cv || "Chưa có thông tin phù hợp."}
               </p>
             </section>
           </article>
         </div>
-        <div className="min-w-0 space-y-4 lg:row-span-2 print:hidden">
+        <div className="min-w-0 space-y-(--cell-padding) lg:row-span-2 print:hidden">
           {editing && row.status !== "sent" ? (
             <CvEditor row={row} onClose={() => setEditing(false)} />
           ) : (
@@ -393,7 +393,7 @@ export function CvReview({ jobId }: { jobId?: string }) {
             </Button>
           )}
         </div>
-        <div className="border-border divide-border divide-y border-y print:hidden">
+        <div className="workspace-panel workspace-rows print:hidden">
           <Disclosure
             icon={Link2}
             title={"Bằng chứng (" + draft.evidence.length + ")"}
@@ -406,7 +406,7 @@ export function CvReview({ jobId }: { jobId?: string }) {
                 <Link
                   key={item.id}
                   href={"/profile#" + item.id}
-                  className="flex min-h-11 items-center text-sm underline underline-offset-4"
+                  className="flex min-h-(--control-height) items-center text-sm underline underline-offset-4"
                 >
                   {item.source} · {item.location}
                 </Link>
@@ -431,7 +431,7 @@ export function CvReview({ jobId }: { jobId?: string }) {
                 href={job.url}
                 rel="noreferrer"
                 target="_blank"
-                className="inline-flex min-h-11 items-center underline underline-offset-4"
+                className="inline-flex min-h-(--control-height) items-center underline underline-offset-4"
               >
                 Tin gốc trên {job.source}
               </a>
