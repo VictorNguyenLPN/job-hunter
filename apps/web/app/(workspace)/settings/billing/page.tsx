@@ -12,23 +12,26 @@ export default async function BillingSettingsPage() {
   await requireUser();
 
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading title="Thanh toán" />
-      <section aria-labelledby="plans-heading" className="space-y-4">
+      <section
+        aria-labelledby="plans-heading"
+        className="space-y-(--cell-padding)"
+      >
         <h2 id="plans-heading" className="text-xl font-semibold">
           Gói đăng ký
         </h2>
-        <ul className="divide-border border-border divide-y border-y">
+        <ul className="workspace-panel workspace-rows">
           {Object.entries(subscriptionPlans).map(([id, { label, color }]) => (
             <li
               key={id}
-              className="flex min-h-12 flex-wrap items-center gap-3 py-2.5"
+              className="flex min-h-[calc(var(--control-height)+0.25rem)] flex-wrap items-center gap-3 py-(--row-padding)"
             >
               <span
                 aria-hidden="true"
                 className={cn("ml-1 size-2.5 rotate-45 rounded-[1px]", color)}
               />
-              <span className="flex-1 font-semibold">{label}</span>
+              <span className="setting-heading flex-1 text-sm">{label}</span>
               {id === demoCandidate.subscription.plan && (
                 <StatusLabel tone="success">Đang sử dụng</StatusLabel>
               )}
@@ -41,12 +44,12 @@ export default async function BillingSettingsPage() {
       </section>
       <section
         aria-labelledby="invoices-heading"
-        className="border-border space-y-3 border-t pt-6"
+        className="space-y-(--cell-padding)"
       >
         <h2 id="invoices-heading" className="text-xl font-semibold">
           Hóa đơn
         </h2>
-        <p className="bg-muted text-muted-foreground rounded-lg p-4 text-sm">
+        <p className="workspace-panel text-muted-foreground p-(--panel-padding) text-sm">
           Chưa có hóa đơn.
         </p>
       </section>

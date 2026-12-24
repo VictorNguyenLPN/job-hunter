@@ -9,9 +9,9 @@ export default async function TrashSettingsPage() {
   await requireUser();
 
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading title="Thùng rác" />
-      <div className="border-border grid justify-items-center gap-3 rounded-lg border px-4 py-10 text-center">
+      <div className="workspace-panel grid justify-items-center gap-(--row-padding) px-(--panel-padding) py-[calc(var(--section-gap)+1rem)] text-center">
         <Trash2 aria-hidden="true" className="text-muted-foreground size-6" />
         <p className="text-muted-foreground text-sm">Chưa có mục đã xóa.</p>
       </div>
