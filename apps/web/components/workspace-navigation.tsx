@@ -67,7 +67,7 @@ export function WorkspaceNavigation({
       {sections.map(({ heading, links }) => (
         <div key={links[0].href}>
           {heading && (
-            <h2 className="text-muted-foreground sidebar-expanded:block hidden px-3 pb-1 text-xs font-semibold">
+            <h2 className="text-muted-foreground sidebar-expanded:visible invisible truncate pr-3 pb-1 pl-3.5 text-xs font-medium">
               {heading}
             </h2>
           )}
@@ -83,10 +83,10 @@ export function WorkspaceNavigation({
                     onNavigate={onNavigate}
                     title={compact ? label : undefined}
                     className={cn(
-                      "sidebar-expanded:justify-start sidebar-expanded:px-3 flex min-h-9 items-center justify-center gap-3 rounded-lg text-sm font-medium",
+                      "flex min-h-11 items-center gap-3 rounded-lg pr-3 pl-3.5 text-sm font-medium",
                       active
                         ? "bg-accent text-accent-foreground"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        : "hover:bg-muted",
                     )}
                   >
                     <Icon aria-hidden="true" className="size-5 shrink-0" />

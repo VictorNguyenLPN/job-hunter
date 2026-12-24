@@ -39,7 +39,7 @@ export function SubscriptionIndicator({
             backgroundImage: `conic-gradient(var(--muted-foreground) ${percent}%, var(--border) 0)`,
           }}
         >
-          <span className="bg-card group-hover:bg-muted group-data-[state=open]:bg-muted grid size-full place-items-center rounded-full">
+          <span className="bg-sidebar group-hover:bg-muted group-data-[state=open]:bg-muted grid size-full place-items-center rounded-full">
             <span className={cn("size-2 rotate-45 rounded-[1px]", color)} />
           </span>
         </span>
@@ -68,12 +68,12 @@ export function SubscriptionIndicator({
             <dd className="tabular-nums">{limit - credits}</dd>
           </div>
         </dl>
-        <div className="border-border border-t pt-1">
+        <div className="border-border border-t pt-2.5">
           <Popover.Close asChild>
             <Link
               href="/settings/usage"
               onNavigate={onNavigate}
-              className="hover:text-accent-foreground flex min-h-11 items-center justify-between gap-2 rounded-sm text-sm font-semibold"
+              className="hover:text-accent-foreground flex min-h-11 items-center justify-between gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline"
             >
               Xem mức sử dụng{" "}
               <ArrowRight aria-hidden="true" className="size-4 shrink-0" />

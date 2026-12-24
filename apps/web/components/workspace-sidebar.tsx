@@ -50,7 +50,7 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
     <div
       data-sidebar-mobile-expanded={mobileExpanded}
       data-sidebar-desktop-expanded={desktopExpanded}
-      className="sticky top-0 z-20 w-16 md:data-[sidebar-desktop-expanded=true]:w-64"
+      className="sticky top-0 z-20 w-16 md:w-auto"
     >
       {overlayOpen && (
         <div
@@ -63,7 +63,7 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
       <aside
         id="workspace-sidebar"
         aria-label="Thanh bên"
-        className="border-border bg-card sidebar-expanded:w-72 sidebar-expanded:pr-3 relative flex h-svh w-full flex-col gap-2 overflow-y-auto border px-2 py-3"
+        className="border-border bg-sidebar sidebar-expanded:w-72 relative flex h-svh w-16 flex-col gap-2 overflow-y-auto border-r px-2 py-3"
         onKeyDown={(event) => {
           if (
             event.key === "Escape" &&
@@ -82,15 +82,13 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
           }
         }}
       >
-        <div
-          className={`sidebar-expanded:justify-between sidebar-expanded:gap-2 flex items-center justify-center ${expanded ? "pl-3" : " pl-0"}`}
-        >
+        <div className="sidebar-expanded:justify-between sidebar-expanded:gap-2 sidebar-expanded:pl-3 flex items-center justify-center">
           <div className="sidebar-expanded:block hidden min-w-0 flex-1">
             {settings ? (
               <Link
                 href="/"
                 onNavigate={handleNavigate}
-                className="hover:text-accent-foreground flex min-h-11 min-w-0 flex-1 items-center gap-2 text-sm font-semibold"
+                className="hover:text-accent-foreground flex min-h-11 min-w-0 flex-1 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
               >
                 <ArrowLeft
                   aria-hidden="true"

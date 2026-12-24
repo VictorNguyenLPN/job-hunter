@@ -68,11 +68,15 @@ function AccountIdentity({
           hideWhenCollapsed && "sidebar-expanded:block hidden",
         )}
       >
-        <span className="block truncate text-sm font-semibold">
+        <span
+          className="block truncate text-sm font-semibold"
+          title={user.name}
+        >
           {user.name}
         </span>
         <span
           id={emailId}
+          title={user.email}
           className="text-muted-foreground block truncate text-xs"
         >
           {user.email}
@@ -136,7 +140,7 @@ export function AccountMenu({
           aria-label={label}
           aria-describedby={emailId}
           title={expanded ? undefined : label}
-          className="hover:bg-muted data-[state=open]:bg-muted sidebar-expanded:justify-start sidebar-expanded:px-3 flex min-h-11 w-full cursor-pointer items-center justify-center gap-3 rounded-lg"
+          className="hover:bg-muted data-[state=open]:bg-muted flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-2"
         >
           <AccountIdentity user={user} hideWhenCollapsed emailId={emailId} />
         </DropdownMenu.Trigger>
