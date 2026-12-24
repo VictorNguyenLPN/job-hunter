@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { defaultAppearance } from "../../../assets/brand/appearance";
+import {
+  defaultAppearance,
+  initialAppearanceScript,
+} from "../../../assets/brand/appearance";
 import "./globals.css";
 import { RestoreAppearance } from "./restore-appearance";
 
@@ -33,7 +36,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html
       lang={defaultAppearance.language}
       data-palette={defaultAppearance.palette}
+      data-palette-mode={defaultAppearance.paletteMode}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: initialAppearanceScript() }}
+        />
+      </head>
       <body className="bg-background font-sans font-normal text-foreground antialiased">
         <RestoreAppearance />
         {children}

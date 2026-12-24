@@ -2,10 +2,23 @@ export const appearanceOptions = {
   theme: [
     { id: "light", label: "Sáng", scheme: "light" },
     { id: "dark", label: "Tối", scheme: "dark" },
+    { id: "system", label: "Theo hệ thống", scheme: "system" },
   ],
   palette: [
     { id: "default", label: "Mặc định" },
     { id: "job-hunter", label: "Job Hunter" },
+    { id: "ocean", label: "Xanh biển" },
+    { id: "sage", label: "Xanh lá" },
+    { id: "lavender", label: "Tím nhạt" },
+    { id: "rose", label: "Hồng" },
+    { id: "amber", label: "Vàng hổ phách" },
+    { id: "teal", label: "Xanh ngọc" },
+    { id: "indigo", label: "Chàm" },
+    { id: "custom", label: "Màu tùy chỉnh" },
+  ],
+  paletteMode: [
+    { id: "normal", label: "Đơn giản" },
+    { id: "full", label: "Đầy đủ" },
   ],
   language: [{ id: "vi", label: "Tiếng Việt" }],
   font: [
@@ -30,72 +43,141 @@ export const appearanceOptions = {
   ],
 } as const;
 
-type Setting = keyof typeof appearanceOptions;
+type AppearanceOptions = typeof appearanceOptions;
+export type AppearanceSetting = keyof AppearanceOptions;
 
 export type Appearance = {
-  [Key in Setting]: (typeof appearanceOptions)[Key][number]["id"];
-};
+  [Key in AppearanceSetting]: AppearanceOptions[Key][number]["id"];
+} & { customColor?: string };
 
 export const defaultAppearance = {
   theme: "light",
   palette: "default",
+  paletteMode: "full",
   language: "vi",
   font: "openai-sans",
 } as const satisfies Appearance;
 
-const storageKey = "job-hunter:appearance:v1";
+export const appearanceStorageKey = "job-hunter:appearance:v1";
 type AppearanceStorage = Pick<Storage, "getItem" | "setItem">;
+export const darkModeQuery = "(prefers-color-scheme: dark)";
 
-export function normalizeAppearance(value?: unknown): Appearance {
-  const saved = value && typeof value === "object"
-    ? (value as Partial<Record<Setting, unknown>>)
-    : {};
-  const settings = Object.keys(appearanceOptions) as Setting[];
+// Keep the browser's first paint and React updates on the same validation rules.
+function appearanceRuntime(
+  appearanceOptions: AppearanceOptions,
+  defaultAppearance: Appearance,
+  storageKey: string,
+  darkModeQuery: string,
+) {
+  function normalizeAppearance(value?: unknown): Appearance {
+    const preferences =
+      value && typeof value === "object"
+        ? (value as Partial<Record<keyof Appearance, unknown>>)
+        : {};
+    const saved = preferences;
+    const settings = Object.keys(appearanceOptions) as AppearanceSetting[];
 
-  return Object.fromEntries(
-    settings.map((key) => [
-      key,
-      appearanceOptions[key].find(
-        (option) =>
-          option.id === saved[key] && (!("available" in option) || option.available),
-      )?.id ?? defaultAppearance[key],
-    ]),
-  ) as Appearance;
-}
-
-export function loadAppearance(storage?: AppearanceStorage): Appearance {
-  try {
-    const saved = (storage ?? globalThis.localStorage)?.getItem(storageKey);
-    return normalizeAppearance(JSON.parse(saved ?? "null"));
-  } catch {
-    return normalizeAppearance();
+    const appearance = Object.fromEntries(
+      settings.map((key) => [
+        key,
+        appearanceOptions[key].find(
+          (option) =>
+            option.id === saved[key] &&
+            (!("available" in option) || option.available),
+        )?.id ?? defaultAppearance[key],
+      ]),
+    ) as Appearance;
+    if (
+      typeof saved.customColor === "string" &&
+      /^#[0-9a-f]{6}$/i.test(saved.customColor)
+    ) {
+      appearance.customColor = saved.customColor.toLowerCase();
+    } else if (appearance.palette === "custom") {
+      appearance.palette = defaultAppearance.palette;
+    }
+    return appearance;
   }
+
+  function loadAppearance(storage?: AppearanceStorage): Appearance {
+    try {
+      const saved = (storage ?? globalThis.localStorage)?.getItem(storageKey);
+      return normalizeAppearance(JSON.parse(saved ?? "null"));
+    } catch {
+      return normalizeAppearance();
+    }
+  }
+
+  function applyTheme(
+    root: HTMLElement,
+    theme: Appearance["theme"],
+    systemDark: boolean,
+  ) {
+    root.dataset.theme = theme;
+    root.classList.toggle(
+      "dark",
+      theme === "system" ? systemDark : theme === "dark",
+    );
+  }
+
+  function applyAppearance(root: HTMLElement, value: unknown): void {
+    const appearance = normalizeAppearance(value);
+    const font = appearanceOptions.font.find(
+      (option) => option.id === appearance.font && option.available,
+    );
+
+    applyTheme(
+      root,
+      appearance.theme,
+      globalThis.matchMedia?.(darkModeQuery).matches ?? false,
+    );
+    root.dataset.palette = appearance.palette;
+    root.dataset.paletteMode = appearance.paletteMode;
+    root.style.setProperty("--custom-color", appearance.customColor ?? "");
+    root.dataset.font = appearance.font;
+    root.lang = appearance.language;
+
+    if (font) {
+      root.style.setProperty("--brand-font-sans", `var(${font.cssVariable})`);
+    } else {
+      root.style.removeProperty("--brand-font-sans");
+    }
+  }
+
+  return { normalizeAppearance, loadAppearance, applyTheme, applyAppearance };
 }
 
-export function saveAppearance(value: unknown, storage?: AppearanceStorage): Appearance {
+const appearanceConfig = [
+  appearanceOptions,
+  defaultAppearance,
+  appearanceStorageKey,
+  darkModeQuery,
+] as const;
+export const {
+  normalizeAppearance,
+  loadAppearance,
+  applyTheme,
+  applyAppearance,
+} = appearanceRuntime(...appearanceConfig);
+
+export function initialAppearanceScript(): string {
+  return `{
+    const runtime = (${appearanceRuntime})(...${JSON.stringify(appearanceConfig)});
+    runtime.applyAppearance(document.documentElement, runtime.loadAppearance());
+  }`;
+}
+
+export function saveAppearance(
+  value: unknown,
+  storage?: AppearanceStorage,
+): Appearance {
   const appearance = normalizeAppearance(value);
   try {
-    (storage ?? globalThis.localStorage)?.setItem(storageKey, JSON.stringify(appearance));
+    (storage ?? globalThis.localStorage)?.setItem(
+      appearanceStorageKey,
+      JSON.stringify(appearance),
+    );
   } catch {
     // The current session can still apply the choice when storage is unavailable.
   }
   return appearance;
-}
-
-export function applyAppearance(root: HTMLElement, value: unknown): void {
-  const appearance = normalizeAppearance(value);
-  const theme = appearanceOptions.theme.find((option) => option.id === appearance.theme);
-  const font = appearanceOptions.font.find(
-    (option) => option.id === appearance.font && option.available,
-  );
-
-  root.classList.toggle("dark", theme?.scheme === "dark");
-  root.dataset.palette = appearance.palette;
-  root.lang = appearance.language;
-
-  if (font) {
-    root.style.setProperty("--brand-font-sans", `var(${font.cssVariable})`);
-  } else {
-    root.style.removeProperty("--brand-font-sans");
-  }
 }

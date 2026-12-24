@@ -8,7 +8,6 @@ import {
 } from "@/lib/workspace-appearance";
 import {
   appearanceOptions,
-  defaultAppearance,
   loadAppearance,
   normalizeAppearance,
   type Appearance,
@@ -22,11 +21,9 @@ const fields = [
 ] as const;
 
 export function AppearanceSettings() {
-  const [appearance, setAppearance] = useState<Appearance>(defaultAppearance);
+  const [appearance, setAppearance] = useState(loadAppearance);
 
   useEffect(() => {
-    setAppearance(loadAppearance());
-
     function syncAppearance(event: Event) {
       setAppearance(
         normalizeAppearance((event as CustomEvent<unknown>).detail),
