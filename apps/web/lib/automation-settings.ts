@@ -1,3 +1,7 @@
+import type { AgentPreferences } from "./agent-preferences";
+import type { Job } from "./demo-data";
+import { searchText } from "./demo-workflow";
+
 export const arrangements = ["Tất cả", "Tại văn phòng", "Từ xa", "Kết hợp"];
 export const levels = [
   "Tất cả",
@@ -74,4 +78,28 @@ export function loadAutomationSettings(key: string): AutomationSettings {
   } catch {
     return initialSettings;
   }
+}
+
+export function matchesDiscovery(
+  job: Job,
+  settings: AutomationSettings,
+  search: AgentPreferences["search"],
+) {
+  if (settings.paused || (job.search && job.search !== search)) return false;
+  if (settings.level !== "Tất cả" && settings.level !== job.level) return false;
+  if (
+    settings.arrangement !== "Tất cả" &&
+    settings.arrangement !== job.arrangement
+  )
+    return false;
+
+  if (!searchText(job.title).includes(searchText(settings.role))) return false;
+  if (!searchText(job.location).includes(searchText(settings.location)))
+    return false;
+  const listing = searchText(
+    [job.title, job.company, job.description].join(" "),
+  );
+  return !settings.exclusions
+    .split(",")
+    .some((term) => term.trim() && listing.includes(searchText(term)));
 }

@@ -23,6 +23,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { demoJobs } from "@/lib/demo-data";
+import { agentOptions, loadAgentPreferences } from "@/lib/agent-preferences";
+import { matchesDiscovery } from "@/lib/automation-settings";
 import { createApplication, searchText } from "@/lib/demo-workflow";
 
 const sources = [
@@ -44,26 +46,16 @@ function Discovery() {
     settings.location || "Mọi địa điểm",
   ].join(" · ");
   function scan() {
+    const { search } = loadAgentPreferences();
+    const provider = agentOptions.search.find((option) => option.id === search);
     const found = demoJobs.filter(
       (job) =>
-        !rows.some((row) => row.job.id === job.id) &&
-        searchText(job.title).includes(searchText(settings.role)) &&
-        searchText(job.location).includes(searchText(settings.location)) &&
-        (settings.level === "Tất cả" || job.type === settings.level) &&
-        (settings.arrangement === "Tất cả" ||
-          settings.arrangement === "Tại văn phòng") &&
-        !settings.exclusions
-          .split(",")
-          .some(
-            (term) =>
-              term.trim() && searchText(job.title).includes(searchText(term)),
-          ),
+        !rows.some((row) => row.job.id === job.id || row.job.url === job.url) &&
+        matchesDiscovery(job, settings, search),
     );
     setRows([...found.map((job) => createApplication(job, facts)), ...rows]);
     setResult(
-      "Đã quét các nguồn mẫu. Có " +
-        found.length +
-        " tin mới. Threads chưa hoàn tất.",
+      `${provider?.label} · ${found.length} tin mới. Threads chưa hoàn tất.`,
     );
   }
   return (
@@ -223,7 +215,7 @@ export function JobSearch() {
                   subtitle={job.company + " · " + job.location}
                   status={
                     <span className="text-muted-foreground text-xs">
-                      {job.type}
+                      {job.arrangement || job.type}
                     </span>
                   }
                 >

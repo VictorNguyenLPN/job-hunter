@@ -1,3 +1,5 @@
+import type { AgentPreferences } from "./agent-preferences";
+
 export const demoCandidate = {
   id: "demo-candidate",
   name: "Minh Anh",
@@ -50,6 +52,9 @@ export type Job = {
   company: string;
   location: string;
   type: string;
+  arrangement?: string;
+  level?: string;
+  search?: AgentPreferences["search"];
   description: string;
   source: string;
   url: string;
@@ -65,6 +70,8 @@ export type Job = {
 export const demoJobs: Job[] = [
   {
     id: "frontend-intern",
+    arrangement: "Tại văn phòng",
+    level: "Thực tập",
     title: "Thực tập sinh Frontend",
     company: "Mạch Studio",
     location: "Hà Nội",
@@ -82,6 +89,8 @@ export const demoJobs: Job[] = [
   },
   {
     id: "web-intern",
+    arrangement: "Kết hợp",
+    level: "Thực tập",
     title: "Thực tập sinh phát triển web",
     company: "Nếp Digital",
     location: "TP. Hồ Chí Minh",
@@ -100,6 +109,8 @@ export const demoJobs: Job[] = [
   },
   {
     id: "junior-ui",
+    arrangement: "Tại văn phòng",
+    level: "Junior",
     title: "Lập trình viên giao diện Junior",
     company: "Tán Lab",
     location: "Đà Nẵng",
@@ -117,6 +128,8 @@ export const demoJobs: Job[] = [
   },
   {
     id: "react-intern",
+    arrangement: "Tại văn phòng",
+    level: "Thực tập",
     title: "Thực tập sinh React",
     company: "Lúa Labs",
     location: "Hà Nội",
@@ -134,6 +147,8 @@ export const demoJobs: Job[] = [
   },
   {
     id: "ui-engineer",
+    arrangement: "Từ xa",
+    level: "Senior",
     title: "Kỹ sư giao diện",
     company: "Sông Studio",
     location: "Huế",
@@ -150,6 +165,8 @@ export const demoJobs: Job[] = [
   },
   {
     id: "web-developer",
+    arrangement: "Kết hợp",
+    level: "Junior",
     title: "Lập trình viên web",
     company: "An Nhiên",
     location: "Hà Nội",
@@ -163,5 +180,61 @@ export const demoJobs: Job[] = [
     evidence: ["taskboard"],
     preferred: "Làm việc nhóm",
     description: "Thiết kế giao diện quản lý lịch làm việc bằng React.",
+  },
+  {
+    id: "react-remote",
+    title: "Thực tập sinh React từ xa",
+    company: "Mây Studio",
+    location: "Hà Nội",
+    type: "Thực tập",
+    arrangement: "Từ xa",
+    level: "Thực tập",
+    source: "Trang tuyển dụng",
+    search: "brave",
+    url: "https://example.com/jobs/108",
+    deadline: "12/01/2027",
+    channel: "Gmail",
+    destination: "jobs@may.example.com",
+    required: "React",
+    evidence: ["taskboard"],
+    preferred: "TypeScript",
+    description: "Phát triển giao diện React từ xa cho nhóm ở Hà Nội.",
+  },
+  {
+    id: "react-hybrid",
+    title: "Thực tập sinh React",
+    company: "Nắng Lab",
+    location: "Hà Nội",
+    type: "Thực tập",
+    arrangement: "Kết hợp",
+    level: "Thực tập",
+    source: "Trang tuyển dụng",
+    search: "tavily",
+    url: "https://example.com/jobs/109",
+    deadline: "15/01/2027",
+    channel: "Gmail",
+    destination: "jobs@nang.example.com",
+    required: "React",
+    evidence: ["taskboard"],
+    preferred: "TypeScript",
+    description: "Làm việc kết hợp tại Hà Nội, phát triển giao diện React.",
+  },
+  {
+    id: "frontend-graduate",
+    title: "Lập trình viên Frontend",
+    company: "Hoa Digital",
+    location: "Đà Nẵng",
+    type: "Toàn thời gian",
+    arrangement: "Kết hợp",
+    level: "Mới tốt nghiệp",
+    source: "VietnamWorks",
+    url: "https://example.com/jobs/110",
+    deadline: "20/01/2027",
+    channel: "Gmail",
+    destination: "jobs@hoa.example.com",
+    required: "React",
+    evidence: ["taskboard"],
+    preferred: "TypeScript",
+    description: "Phát triển giao diện React cho ứng dụng quản lý công việc.",
   },
 ];
