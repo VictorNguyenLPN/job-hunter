@@ -6,38 +6,56 @@ Job Hunter helps users turn their confirmed experience into a CV for a specific 
 
 The approved mark depicts a running ninja releasing a CV tilted 45° at hand height. The wordmark reads **Job Hunter**. The brand line is **Tạo CV theo từng vị trí ứng tuyển**. Use it when the product needs an introduction.
 
-| Use | File on light surfaces | File on dark surfaces |
-| --- | --- | --- |
-| Header and footer | [Horizontal logo](../apps/web/public/brand/logo.svg) | [Horizontal logo](../apps/web/public/brand/logo-dark.svg) |
-| Standalone lettering and account screens | [Job Hunter wordmark](../apps/web/public/brand/wordmark.svg) | [Job Hunter wordmark](../apps/web/public/brand/wordmark-dark.svg) |
-| Collapsed navigation and compact spaces | [Ninja mark](../apps/web/public/brand/mark.svg) | [Ninja mark](../apps/web/public/brand/mark-dark.svg) |
-| Browser tab | [Favicon](../apps/web/public/brand/favicon.svg) | Same asset |
-| Apple home-screen shortcut | [Apple touch icon](../apps/web/public/brand/apple-touch-icon.png) | Same asset |
-| Shared links | [Social image](../apps/web/public/brand/social-card.png) | Same asset |
+| Use                                      | File on light surfaces                                            | File on dark surfaces                                             |
+| ---------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| Header and footer                        | [Horizontal logo](../apps/web/public/brand/logo.svg)              | [Horizontal logo](../apps/web/public/brand/logo-dark.svg)         |
+| Standalone lettering and account screens | [Job Hunter wordmark](../apps/web/public/brand/wordmark.svg)      | [Job Hunter wordmark](../apps/web/public/brand/wordmark-dark.svg) |
+| Collapsed navigation and compact spaces  | [Ninja mark](../apps/web/public/brand/mark.svg)                   | [Ninja mark](../apps/web/public/brand/mark-dark.svg)              |
+| Browser tab                              | [Favicon](../apps/web/public/brand/favicon.svg)                   | Same asset                                                        |
+| Apple home-screen shortcut               | [Apple touch icon](../apps/web/public/brand/apple-touch-icon.png) | Same asset                                                        |
+| Shared links                             | [Social image](../apps/web/public/brand/social-card.png)          | Same asset                                                        |
 
 Use the horizontal logo in shared navigation at **224 px wide on desktop** and **196 px wide below 768 px**. Use the corresponding width token and let the image shrink if the available space is narrower. Use the **32 px mark** for collapsed navigation or compact spaces that already identify the product. Preserve the intrinsic aspect ratio and use the version suited to the surrounding surface. Give a logo link the accessible name `Job Hunter` once, through either the image alt text or the link's label.
 
-The workspace sidebar sits flush against the left edge. When expanded, show the wordmark and place the collapse button to its right. When collapsed, use the ninja mark as the expand button and show its expand icon on hover and keyboard focus.
+Below 768 px, give the workspace the full screen width. Open the sidebar from the left with the page header's menu button or a rightward swipe. Close it with the close button, Escape, a tap outside, or navigation. At 768 px and above, keep the sidebar flush against the left edge. When expanded, show the wordmark and place the collapse button to its right. When collapsed, use the ninja mark as the expand button and show its expand icon on hover and keyboard focus.
 
 ## Color and theme
 
-The interface starts with **pure white** `#FFFFFF` in light mode and **pure black** `#000000` in dark mode. Use neutral grays for surfaces, dividers, and supporting controls. Reserve color for the logo, selection, keyboard focus, and semantic status. The logo palette is **ink green** `#173C35`, **rust** `#BC542F`, and **paper** `#FFF2D9`. Use [theme.css](../assets/brand/theme.css) as the source of truth for interface colors and geometry. Apply each semantic surface and its matching foreground together.
+The product starts with the **Mặc định** palette. Use neutral grays for surfaces, dividers, selection, and keyboard focus. Keep color for the logo and semantic status. The **Job Hunter** palette uses rust accents and a black background in dark mode. The official site uses Job Hunter and sets its own landing page colors.
 
-| Token | Light | Dark | Use |
-| --- | --- | --- | --- |
-| `background` / `foreground` | `#FFFFFF` / `#111111` | `#000000` / `#F5F5F5` | Workspace and body text |
-| `card` / `card-foreground` | `#FFFFFF` / `#111111` | `#111111` / `#F5F5F5` | Distinct surfaces such as sign-in or a dialog |
-| `primary` / `primary-foreground` | `#111111` / `#FFFFFF` | `#F5F5F5` / `#111111` | Main action and active navigation indicator |
-| `secondary` / `secondary-foreground` | `#EEEEEE` / `#242424` | `#242424` / `#EEEEEE` | Supporting actions |
-| `muted` / `muted-foreground` | `#F5F5F5` / `#525252` | `#181818` / `#A3A3A3` | Quiet surfaces and supporting text |
-| `accent` / `accent-foreground` | `#F5EAE5` / `#78361F` | `#251711` / `#F2AB8D` | Selection and low-emphasis highlights |
-| `success` / `success-foreground` | `#EAF2EC` / `#285037` | `#14231A` / `#B9DDC2` | Confirmed facts and approved revisions |
-| `warning` / `warning-foreground` | `#F7EEDC` / `#664411` | `#2A2113` / `#ECCC90` | Facts to verify and revisions awaiting approval |
-| `info` / `info-foreground` | `#EEEEEE` / `#434343` | `#242424` / `#D6D6D6` | Processing and informational notices |
-| `destructive` / `destructive-foreground` | `#A12A36` / `#FFFFFF` | `#F3A3A7` / `#341418` | Error states and destructive actions |
-| `border` | `#DEDEDE` | `#333333` | Section dividers |
-| `input` | `#858585` | `#737373` | Visible control boundaries |
-| `ring` | `#8C3F24` | `#E89A76` | Keyboard focus |
+The logo palette is **ink green** `#173C35`, **rust** `#BC542F`, and **paper** `#FFF2D9`. Use [theme.css](../assets/brand/theme.css) as the source of truth for colors and geometry. Apply each semantic surface and its matching foreground together.
+
+The default palette uses these values in the product.
+
+| Token                            | Light                             | Dark                              |
+| -------------------------------- | --------------------------------- | --------------------------------- |
+| `background` / `foreground`      | `#FFFFFF` / `#181818`             | `#212121` / `#F5F5F5`             |
+| `sidebar`                        | `#F9F9F9`                         | `#181818`                         |
+| `card`                           | `#FFFFFF`                         | `#272727`                         |
+| `primary` / `primary-foreground` | `#181818` / `#FFFFFF`             | `#F5F5F5` / `#181818`             |
+| `secondary` and `accent`         | `#EAEAEA`                         | `#393939`                         |
+| `muted` / `muted-foreground`     | `#F5F5F5` / `#595959`             | `#2F2F2F` / `#B4B4B4`             |
+| `border` / `input` / `ring`      | `#E5E5E5` / `#858585` / `#606060` | `#404040` / `#808080` / `#BCBCBC` |
+
+Use the foreground color on the sidebar, cards, secondary controls, and selected items. Informational labels pair the secondary surface with muted text. Both palettes share the success, warning, and destructive colors below.
+
+The **Job Hunter** palette uses these values.
+
+| Token                                    | Light                 | Dark                  | Use                                             |
+| ---------------------------------------- | --------------------- | --------------------- | ----------------------------------------------- |
+| `background` / `foreground`              | `#FFFFFF` / `#111111` | `#000000` / `#F5F5F5` | Workspace and body text                         |
+| `card` / `card-foreground`               | `#FFFFFF` / `#111111` | `#111111` / `#F5F5F5` | Distinct surfaces such as sign-in or a dialog   |
+| `primary` / `primary-foreground`         | `#111111` / `#FFFFFF` | `#F5F5F5` / `#111111` | Main action                                     |
+| `secondary` / `secondary-foreground`     | `#EEEEEE` / `#242424` | `#242424` / `#EEEEEE` | Supporting actions                              |
+| `muted` / `muted-foreground`             | `#F5F5F5` / `#525252` | `#181818` / `#A3A3A3` | Quiet surfaces and supporting text              |
+| `accent` / `accent-foreground`           | `#F5EAE5` / `#78361F` | `#251711` / `#F2AB8D` | Selection and low-emphasis highlights           |
+| `success` / `success-foreground`         | `#EAF2EC` / `#285037` | `#14231A` / `#B9DDC2` | Confirmed facts and approved revisions          |
+| `warning` / `warning-foreground`         | `#F7EEDC` / `#664411` | `#2A2113` / `#ECCC90` | Facts to verify and revisions awaiting approval |
+| `info` / `info-foreground`               | `#EEEEEE` / `#434343` | `#242424` / `#D6D6D6` | Processing and informational notices            |
+| `destructive` / `destructive-foreground` | `#A12A36` / `#FFFFFF` | `#F3A3A7` / `#341418` | Error states and destructive actions            |
+| `border`                                 | `#DEDEDE`             | `#333333`             | Section dividers                                |
+| `input`                                  | `#858585`             | `#737373`             | Visible control boundaries                      |
+| `ring`                                   | `#8C3F24`             | `#E89A76`             | Keyboard focus                                  |
 
 ## Layout and typography
 
@@ -46,13 +64,13 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 - Start with one column. At 1024 px and above, a document workspace can use a main content column and a 280–320 px side column for context and actions. Keep the same content and keyboard reading order when the columns stack.
 - The product app defaults to **OpenAI Sans** from the device's installed fonts. It uses **Geist Sans** when OpenAI Sans is unavailable. The official website uses Geist for its base interface font. Both builds serve Geist 1.8.0 with Vietnamese glyphs and weights 100 through 900. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [Geist release](https://github.com/vercel/geist-font/releases/tag/1.8.0) · [Font license](../assets/brand/fonts/geist/OFL.txt)
 
-| Text role | Size / line height | Weight |
-| --- | --- | --- |
-| Page heading | 28/36 px on mobile, 36/44 px on desktop | 650 |
-| Section heading | 20/28 px | 550 |
-| Body and form fields | 16/24 px | 350 |
-| Navigation, controls, and field labels | 14/20 px | 550 |
-| Supporting metadata | 12/16 px | 350–450 |
+| Text role                              | Size / line height                          | Weight  |
+| -------------------------------------- | ------------------------------------------- | ------- |
+| Page heading                           | 24/32 px below 768 px, 30/36 px from 768 px | 600     |
+| Section heading                        | 20/28 px                                    | 600     |
+| Body and form fields                   | 16/24 px                                    | 400     |
+| Navigation, controls, and field labels | 14/20 px                                    | 500     |
+| Supporting metadata                    | 12/16 px                                    | 400–500 |
 
 ## Components, states, and copy
 
@@ -65,27 +83,27 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 
 ## Screen patterns
 
-| Flow | Content and action |
-| --- | --- |
-| Sign-in and sign-up | Put the Job Hunter wordmark above a single form. Keep field labels, recovery, and validation near the input and primary action. |
-| Profile and evidence | Present facts in rows with confirmation status. Open the matching excerpt from the fact and keep confirmation and corrections close to the evidence. |
-| Job search | Keep role and location filters near the results. Show the source and original link. Provide `Nhập liên kết` for multiple URLs and `Dán mô tả công việc` for incomplete listings. Show the outcome of each link separately. |
-| Application table | Show one row per opening. Keep preparation, submission, and recruitment status distinct. On narrow screens, keep the role, current action, and status visible. Show the selected destinations before batch approval. |
-| CV review and download | Show the CV, recipient, message, answers, and attachments together. On desktop, place the CV to the left and the destination, approval, and downloads to the right. Stack the context and actions after the CV on narrow screens. |
-| CV revision and submission | Show the revision and approval status. Use `Duyệt và nộp` to authorize sending the reviewed package. Offer PDF, Markdown, and LaTeX downloads after approval. Changes to the content or destination return the UI to `Chờ duyệt`. |
-| Submission and tracking | Show `Đã gửi` after channel acceptance and `Đã nhận hồ sơ` after employer acknowledgment. Use `Cần thao tác` for a manual step and `Chưa xác định kết quả` for an interrupted send. Link the response that supports each recruitment status. |
-| Automation settings | Show sending and tracking permissions separately. Display `Tự động nộp không cần duyệt` as off and disabled, with a short explanation that v1 requires approval. |
+| Flow                       | Content and action                                                                                                                                                                                                                           |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sign-in and sign-up        | Put the Job Hunter wordmark above a single form. Keep field labels, recovery, and validation near the input and primary action.                                                                                                              |
+| Profile and evidence       | Present facts in rows with confirmation status. Open the matching excerpt from the fact and keep confirmation and corrections close to the evidence.                                                                                         |
+| Job search                 | Keep role and location filters near the results. Show the source and original link. Provide `Nhập liên kết` for multiple URLs and `Dán mô tả công việc` for incomplete listings. Show the outcome of each link separately.                   |
+| Application table          | Show one row per opening. Keep preparation, submission, and recruitment status distinct. On narrow screens, keep the role, current action, and status visible. Show the selected destinations before batch approval.                         |
+| CV review and download     | Show the CV, recipient, message, answers, and attachments together. On desktop, place the CV to the left and the destination, approval, and downloads to the right. Stack the context and actions after the CV on narrow screens.            |
+| CV revision and submission | Show the revision and approval status. Use `Duyệt và nộp` to authorize sending the reviewed package. Offer PDF, Markdown, and LaTeX downloads after approval. Changes to the content or destination return the UI to `Chờ duyệt`.            |
+| Submission and tracking    | Show `Đã gửi` after channel acceptance and `Đã nhận hồ sơ` after employer acknowledgment. Use `Cần thao tác` for a manual step and `Chưa xác định kết quả` for an interrupted send. Link the response that supports each recruitment status. |
+| Automation settings        | Show sending and tracking permissions separately. Display `Tự động nộp không cần duyệt` as off and disabled, with a short explanation that v1 requires approval.                                                                             |
 
 ## Appearance preferences
 
 [appearance.ts](../assets/brand/appearance.ts) defines the option lists and defaults for theme, palette, language, and font. Render controls from those lists even when a list contains one option. Persist stable IDs together under `job-hunter:appearance:v1` in browser storage. On read, resolve each saved ID against the available options so a removed or disabled option resets only its own setting.
 
-| Preference | Default | How to extend |
-| --- | --- | --- |
-| Theme | `light` | Add an option with a display label and its light or dark color scheme. |
-| Palette | `job-hunter` | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. |
-| Language | `vi` | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting. |
-| Font | `openai-sans` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
+| Preference | Default       | How to extend                                                                                                                                                                             |
+| ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme      | `light`       | Add an option with a display label and its light or dark color scheme.                                                                                                                    |
+| Palette    | `default`     | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. Keep saved `job-hunter` selections.                                           |
+| Language   | `vi`          | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting.                                                                    |
+| Font       | `openai-sans` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
 
 ## Next.js setup
 
