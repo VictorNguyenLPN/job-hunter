@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { demoCandidate } from "@/lib/demo-data";
 import { subscriptionPlans } from "@/lib/subscription-plans";
 import { AccountActivity } from "./account-activity";
+import { ConnectedServices } from "./connected-services";
 
 export const metadata: Metadata = { title: "Tài khoản" };
 
@@ -47,6 +48,7 @@ export default async function AccountSettingsPage() {
         </div>
         <AccountActivity now={Date.now()} />
       </div>
+      <ConnectedServices />
       <section
         aria-labelledby="settings-heading"
         className="space-y-(--cell-padding)"
