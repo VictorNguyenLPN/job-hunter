@@ -236,16 +236,18 @@ export function CvActions({
           ) : (
             <Button
               variant="outline"
-              onClick={() =>
+              onClick={() => {
+                const sentAt = Date.now();
                 update(job.id, (current) => ({
                   ...current,
                   status: "sent",
+                  sentAt,
                   history: [
                     ...current.history,
                     "Đã ghi nhận nộp thủ công · " + draft.channel,
                   ],
-                }))
-              }
+                }));
+              }}
             >
               Ghi nhận đã nộp
             </Button>

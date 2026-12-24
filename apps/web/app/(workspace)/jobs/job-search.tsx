@@ -53,7 +53,10 @@ function Discovery() {
         !rows.some((row) => row.job.id === job.id || row.job.url === job.url) &&
         matchesDiscovery(job, settings, search),
     );
-    setRows([...found.map((job) => createApplication(job, facts)), ...rows]);
+    setRows([
+      ...found.map((job) => createApplication(job, facts)),
+      ...rows,
+    ]);
     setResult(
       `${provider?.label} · ${found.length} tin mới. Threads chưa hoàn tất.`,
     );

@@ -16,6 +16,7 @@ import {
 import {
   createApplication,
   deliver,
+  syncDemoResponse,
   updateEvidence,
   type Application,
 } from "@/lib/demo-workflow";
@@ -26,6 +27,7 @@ const initialRows = (): Application[] => {
   rows[2] = {
     ...sent,
     status: "sent",
+    sentAt: Date.UTC(2026, 11, 22),
     updated: "22/12/2026",
     history: [
       ...sent.history,
@@ -93,10 +95,26 @@ export function DemoWorkspace({
   const [facts, setFacts] = useState(demoFacts);
   const [settings, setSettings] = useState(initialSettings);
   const sending = settings.connected && settings.sending;
+  const tracking = settings.connected && settings.tracking;
 
   useEffect(() => {
     setSettings(loadAutomationSettings(storageKey));
   }, [storageKey]);
+
+  useEffect(() => {
+    if (
+      !tracking ||
+      !rows.some(
+        (row) =>
+          row.status === "sent" &&
+          row.draft.channel === "Gmail" &&
+          !row.response,
+      )
+    )
+      return;
+    const now = Date.now();
+    setRows((current) => current.map((row) => syncDemoResponse(row, now)));
+  }, [rows, tracking]);
 
   useEffect(() => {
     const timers = rows
@@ -104,10 +122,11 @@ export function DemoWorkspace({
       .map((row) => {
         const delay = Math.max(0, (row.queuedAt ?? 0) + 15000 - Date.now());
         return window.setTimeout(() => {
+          const now = Date.now();
           setRows((current) =>
             current.map((item) =>
               item === row
-                ? deliver(item, row.draft.revision, facts, sending)
+                ? deliver(item, row.draft.revision, facts, sending, now)
                 : item,
             ),
           );

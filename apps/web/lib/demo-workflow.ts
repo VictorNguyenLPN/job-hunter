@@ -39,6 +39,7 @@ export type Application = {
   dismissed: boolean;
   updated: string;
   queuedAt?: number;
+  sentAt?: number;
   history: string[];
   response?: { status: string; text: string; time: string };
   ambiguous?: string;
@@ -217,6 +218,7 @@ export function deliver(
   revision: number,
   facts: Fact[],
   sending: boolean,
+  now = Date.now(),
 ): Application {
   if (row.status !== "queued" || row.draft.revision !== revision) return row;
   if (blocker(row, facts)) return revise(row, {});
@@ -225,6 +227,7 @@ export function deliver(
     ...row,
     status,
     queuedAt: undefined,
+    sentAt: sending ? now : undefined,
     history: [
       ...row.history,
       submission[status] + " · Gmail · Bản " + revision,
@@ -239,5 +242,26 @@ export function cancel(row: Application): Application {
     status: "waiting",
     queuedAt: undefined,
     history: [...row.history, "Đã hủy gửi · Chờ duyệt"],
+  };
+}
+
+export function syncDemoResponse(row: Application, now: number): Application {
+  if (row.status !== "sent" || row.draft.channel !== "Gmail" || row.response) {
+    return row;
+  }
+  const time = new Date(now).toLocaleDateString("vi-VN", {
+    timeZone: "Asia/Ho_Chi_Minh",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+  return {
+    ...row,
+    response: {
+      status: "Đã nhận hồ sơ",
+      text: row.job.company + " đã nhận được hồ sơ của bạn.",
+      time,
+    },
+    history: [...row.history, "Đã nhận hồ sơ · " + time],
   };
 }
