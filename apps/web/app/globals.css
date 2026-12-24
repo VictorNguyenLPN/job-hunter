@@ -346,6 +346,57 @@ html:has(.mobile-sidebar[open]) {
     @apply border-border bg-card text-card-foreground rounded-lg border shadow-sm;
   }
 
+  .skeleton {
+    --skeleton-color: color-mix(in srgb, var(--foreground) 10%, var(--card));
+    background-color: var(--skeleton-color);
+  }
+
+  :root[data-font]:not([data-font="openai-sans"])
+    [data-loading]
+    [data-description="font"] {
+    display: none;
+  }
+
+  .skeleton-text {
+    color: transparent;
+    background: linear-gradient(var(--skeleton-color), var(--skeleton-color))
+      center / 100% 0.65em no-repeat;
+    box-decoration-break: clone;
+  }
+
+  .skeleton-calendar {
+    --calendar-gap: 2px;
+    height: calc(
+      (100cqw + var(--calendar-gap)) * 7 / var(--weeks) - var(--calendar-gap)
+    );
+    mask-image:
+      linear-gradient(
+        to right,
+        black calc(100% - var(--calendar-gap)),
+        transparent 0
+      ),
+      linear-gradient(
+        to bottom,
+        black calc(100% - var(--calendar-gap)),
+        transparent 0
+      );
+    mask-size: calc((100% + var(--calendar-gap)) / var(--weeks))
+      calc((100% + var(--calendar-gap)) / 7);
+    mask-composite: intersect;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes skeleton-pulse {
+      50% {
+        opacity: 0.55;
+      }
+    }
+
+    :root[data-motion-priority="effects"]:not([data-motion="none"]) .skeleton {
+      animation: skeleton-pulse 1.8s ease-in-out infinite;
+    }
+  }
+
   .workspace-rows {
     @apply divide-border divide-y px-(--panel-padding);
   }
