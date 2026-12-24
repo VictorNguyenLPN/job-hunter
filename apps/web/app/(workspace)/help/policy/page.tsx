@@ -24,7 +24,9 @@ export default async function HelpPolicyPage() {
             Khi bạn xóa hồ sơ, các tài liệu nguồn đi kèm cũng bị xóa.
           </p>
           <p className="text-muted-foreground text-sm">
-            Việc làm, kết quả phân tích, CV và số dư credit sử dụng dữ liệu mẫu.
+            Việc làm, thông tin hồ sơ mẫu, CV và lịch sử ứng tuyển chỉ tồn tại
+            trong phiên này. Tải lại trang sẽ đặt lại dữ liệu mẫu. Việc gửi và
+            nhận phản hồi đều được mô phỏng.
           </p>
         </section>
         <section

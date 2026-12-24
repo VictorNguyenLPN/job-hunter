@@ -18,14 +18,28 @@ const steps = [
     label: "Mở việc làm",
     title: "Tìm việc phù hợp",
     description:
-      "Lọc việc làm mẫu theo vị trí và địa điểm hoặc thử dán mô tả công việc.",
+      "Lọc việc làm, nhập nhiều liên kết hoặc thêm mô tả. Mỗi việc làm có một đơn riêng trong Tổng quan.",
   },
   {
     href: "/cv",
     label: "Mở CV",
     title: "Kiểm tra và duyệt CV",
     description:
-      "Kiểm tra nội dung cùng nơi ứng tuyển. Duyệt CV mẫu để thử các tùy chọn xuất tệp.",
+      "Kiểm tra bằng chứng, lời nhắn và nơi nhận. Duyệt hồ sơ để tải CV và thử quy trình nộp.",
+  },
+  {
+    href: "/",
+    label: "Mở tổng quan",
+    title: "Theo dõi đơn ứng tuyển",
+    description:
+      "Chọn nhiều đơn để duyệt cùng lúc. Mở từng đơn để xem lịch sử và kiểm tra phản hồi.",
+  },
+  {
+    href: "/settings/automation",
+    label: "Mở cài đặt",
+    title: "Quản lý quyền",
+    description:
+      "Chọn tiêu chí tìm việc, tạm dừng tìm kiếm hoặc thay đổi quyền gửi và theo dõi.",
   },
 ];
 
