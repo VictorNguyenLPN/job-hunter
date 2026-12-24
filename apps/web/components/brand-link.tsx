@@ -10,7 +10,7 @@ export function BrandLink({
 }) {
   const dimensions =
     variant === "wordmark"
-      ? { width: 330, height: 54 }
+      ? { width: 310, height: 54 }
       : { width: 424, height: 104 };
 
   return (
