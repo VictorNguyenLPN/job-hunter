@@ -2,6 +2,7 @@ import { requireUser } from "@/lib/auth";
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/page-heading";
 import { JobSearch } from "./job-search";
+import { JobImport } from "./job-import";
 
 export const metadata: Metadata = { title: "Việc làm" };
 
@@ -10,10 +11,7 @@ export default async function JobsPage() {
 
   return (
     <>
-      <PageHeading
-        title="Việc làm"
-        description="Lọc danh sách mẫu theo vị trí và địa điểm, hoặc dán mô tả công việc."
-      />
+      <PageHeading title="Việc làm" action={<JobImport />} />
       <JobSearch />
     </>
   );

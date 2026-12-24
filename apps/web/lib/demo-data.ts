@@ -165,5 +165,3 @@ export const demoJobs: Job[] = [
     description: "Thiết kế giao diện quản lý lịch làm việc bằng React.",
   },
 ];
-
-export const demoCv = { revision: 1, job: demoJobs[0], evidence: demoFacts[0] };
