@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { cn } from "@/lib/utils";
 
 export function SettingsSelect({
   id,
@@ -14,11 +15,14 @@ export function SettingsSelect({
   description?: string;
 }) {
   return (
-    <div className="border-border grid gap-3 border-b py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] sm:items-center">
+    <div className="settings-field">
       <div className="min-w-0 space-y-1">
         <Label htmlFor={id}>{label}</Label>
         {description && (
-          <p id={`${id}-description`} className="text-muted-foreground text-sm">
+          <p
+            id={`${id}-description`}
+            className="text-muted-foreground text-sm text-pretty"
+          >
             {description}
           </p>
         )}
@@ -26,7 +30,7 @@ export function SettingsSelect({
       <Select
         id={id}
         aria-describedby={description ? `${id}-description` : undefined}
-        className={className}
+        className={cn("bg-muted/30 border-input/90", className)}
         {...props}
       />
     </div>

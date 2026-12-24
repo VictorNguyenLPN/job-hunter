@@ -16,9 +16,9 @@ export function Dialog({
     <dialog
       ref={dialogRef}
       aria-labelledby={titleId}
-      className="bg-card text-card-foreground border-border backdrop:bg-foreground/30 fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-lg border p-4 sm:p-6"
+      className="workspace-panel backdrop:bg-foreground/30 fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto p-(--panel-padding)"
     >
-      <div className="mb-4 flex items-center justify-between gap-2">
+      <div className="border-border mb-(--cell-padding) flex items-center justify-between gap-2 border-b pb-(--row-padding)">
         <h2 id={titleId} className="text-xl font-semibold">
           {title}
         </h2>

@@ -3,9 +3,52 @@
 :root {
   --font-openai-sans: "OpenAI Sans", var(--font-geist);
   --brand-font-sans: var(--font-openai-sans);
+  --setting-heading-weight: min(
+    var(--font-weight-semibold),
+    calc(var(--font-weight-medium) + 50)
+  );
+  --workspace-gap: 1.375rem;
+  --row-padding: 0.875rem;
+  --cell-padding: 1.125rem;
+  --section-gap: calc(var(--cell-padding) + 0.5rem);
+  --panel-padding: min(1.375rem, var(--cell-padding));
+  --nav-gap: calc(var(--cell-padding) / 2 - 0.25rem);
+  --field-gap: calc(var(--row-padding) / 2 + 0.1875rem);
+  --control-padding: calc(var(--row-padding) / 2 + 0.375rem);
+  --button-padding: calc(var(--control-padding) + 0.25rem);
+  --control-height: 3rem;
+  --icon-button-size: var(--control-height);
+  --switch-height: calc(var(--icon-button-size) - 1.25rem);
+  --preview-height: calc(4.5rem + 2 * var(--cell-padding));
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --panel-padding: var(--section-gap);
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --workspace-gap: 2.125rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  :root {
+    --icon-button-size: 2.75rem;
+  }
 }
 
 @custom-variant sidebar-expanded (&:where([data-sidebar-expanded="true"] *));
+
+@custom-variant hover {
+  @media (min-width: 48rem) and (hover: hover) {
+    &:hover {
+      @slot;
+    }
+  }
+}
 
 html:has(.mobile-sidebar[open]) {
   overflow: hidden;
@@ -35,6 +78,9 @@ html:has(.mobile-sidebar[open]) {
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-sidebar: var(--sidebar);
+  --color-sidebar-hover: var(--sidebar-hover);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-popover: var(--popover);
   --color-popover-foreground: var(--popover-foreground);
   --color-secondary: var(--secondary);
@@ -55,6 +101,94 @@ html:has(.mobile-sidebar[open]) {
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer components {
+  /* The browser keeps native form and keyboard behavior in both picker modes. */
+  [data-slot="select"] option {
+    background-color: var(--popover);
+    color: var(--popover-foreground);
+    font: inherit;
+    padding: var(--field-gap) var(--control-padding);
+  }
+
+  @supports (appearance: base-select) and selector(::picker(select)) {
+    [data-slot="select"],
+    [data-slot="select"]::picker(select) {
+      appearance: base-select;
+    }
+
+    [data-slot="select"] {
+      align-items: center;
+      gap: var(--field-gap);
+      cursor: pointer;
+    }
+
+    [data-slot="select"]::picker(select) {
+      max-height: min(22rem, 55dvh);
+      margin-block: 0.25rem;
+      padding: 0.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--popover);
+      color: var(--popover-foreground);
+      box-shadow: var(--shadow-md);
+      overflow-y: auto;
+    }
+
+    [data-slot="select"] option {
+      min-height: var(--control-height);
+      gap: var(--field-gap);
+      border-radius: calc(var(--radius) - 4px);
+      overflow-wrap: anywhere;
+      cursor: pointer;
+      @apply hover:bg-muted;
+    }
+
+    [data-slot="select"] option:checked {
+      background: var(--accent);
+      color: var(--accent-foreground);
+      font-weight: var(--font-weight-medium);
+    }
+
+    [data-slot="select"] option:focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: -2px;
+    }
+  }
+
+  #workspace-sidebar {
+    --accent: var(--sidebar-accent);
+    --accent-foreground: var(--sidebar-accent-foreground);
+    --ring: var(--sidebar-ring);
+  }
+
+  .workspace-panel {
+    @apply border-border bg-card text-card-foreground rounded-lg border shadow-sm;
+  }
+
+  .workspace-rows {
+    @apply divide-border divide-y px-(--panel-padding);
+  }
+
+  .cv-document {
+    --text-sm: 0.875rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+    --text-3xl: 1.875rem;
+    font: 400 1rem/1.5 var(--font-openai-sans);
+  }
+
+  .settings-field {
+    @apply grid gap-(--row-padding) py-(--cell-padding) @md:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] @md:items-center;
+  }
+}
+
+@layer utilities {
+  .settings-field [data-slot="label"],
+  .setting-heading {
+    font-weight: var(--setting-heading-weight);
+  }
 }
 
 @layer base {
