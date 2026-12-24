@@ -14,5 +14,8 @@ export const POST = withProfileSession(async (ownerId, request) => {
   const document = await addDocument(ownerId, filename, content);
   return document
     ? profileJson(document, 201)
-    : profileJson({ error: "Lưu hồ sơ trước khi tải tài liệu lên." }, 409);
+    : profileJson(
+        { error: "Không tìm thấy tài khoản. Vui lòng đăng nhập lại." },
+        401,
+      );
 });

@@ -1,7 +1,9 @@
 "use client";
 
 import {
-  FileText,
+  Link2,
+  StickyNote,
+  Upload,
   Pencil,
   Plus,
   Trash2,
@@ -20,6 +22,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { jobUrl } from "@/lib/demo-workflow";
 import type { Fact } from "@/lib/demo-data";
+import { fileIcon } from "./file-icon";
 
 function EvidenceForm({
   fact,
@@ -52,14 +55,14 @@ function EvidenceForm({
     if (!fact) event.currentTarget.reset();
   }
   return (
-    <form onSubmit={submit} className="space-y-3">
+    <form onSubmit={submit} className="space-y-(--row-padding)">
       {!fact && (
-        <div className="space-y-2">
+        <div className="space-y-(--field-gap)">
           <Label htmlFor="source-url">Liên kết bài viết hoặc kho mã</Label>
           <Input id="source-url" name="url" type="url" placeholder="https://" />
         </div>
       )}
-      <div className="space-y-2">
+      <div className="space-y-(--field-gap)">
         <Label htmlFor={"excerpt-" + id}>Trích dẫn hoặc ghi chú</Label>
         <Textarea
           required
@@ -69,7 +72,7 @@ function EvidenceForm({
           maxLength={3000}
         />
       </div>
-      <div className="space-y-2">
+      <div className="space-y-(--field-gap)">
         <Label htmlFor={"title-" + id}>
           {fact?.question || "Thông tin đưa vào CV"}
         </Label>
@@ -93,7 +96,7 @@ function EvidenceForm({
   );
 }
 
-export function FactReview() {
+export function FactReview({ onUpload }: { onUpload: () => void }) {
   const { facts, setFacts } = useDemo();
   const [editing, setEditing] = useState<string>();
   const [selected, setSelected] = useState<string[]>([]);
@@ -117,7 +120,7 @@ export function FactReview() {
   }
   return (
     <section
-      className="border-border space-y-3 border-t pt-6"
+      className="space-y-(--cell-padding)"
       aria-labelledby="facts-heading"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -134,12 +137,22 @@ export function FactReview() {
           )}
           <IconButton
             icon={Plus}
-            label="Thêm ghi chú hoặc liên kết"
+            label="Thêm tệp, ghi chú hoặc liên kết"
             onClick={() => dialog.current?.showModal()}
           />
         </div>
       </div>
-      <Dialog dialogRef={dialog} title="Thêm ghi chú hoặc liên kết">
+      <Dialog dialogRef={dialog} title="Thêm nguồn">
+        <Button
+          variant="outline"
+          className="mb-(--cell-padding) w-full"
+          onClick={() => {
+            dialog.current?.close();
+            onUpload();
+          }}
+        >
+          <Upload aria-hidden="true" /> Tải tệp lên
+        </Button>
         <EvidenceForm save={save} />
       </Dialog>
       {notice && (
@@ -168,112 +181,122 @@ export function FactReview() {
           </Button>
         </div>
       )}
-      <div className="divide-border border-border divide-y border-y">
-        {facts.map((fact) => (
-          <DemoRow
-            key={fact.id}
-            id={fact.id}
-            icon={FileText}
-            title={fact.title}
-            subtitle={fact.source}
-            status={
-              <StatusLabel tone={fact.confirmed ? "success" : "warning"}>
-                {fact.confirmed ? "Đã xác nhận" : "Cần xác minh"}
-              </StatusLabel>
-            }
-          >
-            <p className="text-muted-foreground text-xs break-words">
-              {fact.source} · {fact.location}
-            </p>
-            <blockquote className="border-accent-foreground text-muted-foreground border-l-2 pl-3 text-sm/6 whitespace-pre-wrap break-words">
-              {fact.excerpt}
-            </blockquote>
-            {editing === fact.id ? (
-              <>
-                <EvidenceForm fact={fact} save={save} />
-                <Button variant="ghost" onClick={() => setEditing(undefined)}>
-                  Hủy chỉnh sửa
-                </Button>
-              </>
-            ) : (
-              <>
-                {fact.question && (
-                  <p className="text-sm font-medium">{fact.question}</p>
-                )}
-                {!fact.confirmed && !fact.question && (
-                  <label className="flex min-h-11 cursor-pointer items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
-                      className="accent-primary size-4"
-                      checked={selected.includes(fact.id)}
-                      onChange={(event) =>
-                        setSelected(
-                          event.target.checked
-                            ? [...selected, fact.id]
-                            : selected.filter((id) => id !== fact.id),
-                        )
-                      }
-                    />
-                    Chọn để xác nhận cùng lúc
-                  </label>
-                )}
-                <div className="flex flex-wrap gap-2">
+      <div className="workspace-panel workspace-rows">
+        {facts.map((fact) => {
+          const { icon, color } = jobUrl(fact.source)
+            ? { icon: Link2, color: "text-muted-foreground" }
+            : fact.source === "Ghi chú"
+              ? { icon: StickyNote, color: "text-muted-foreground" }
+              : fileIcon(fact.source);
+          return (
+            <DemoRow
+              key={fact.id}
+              id={fact.id}
+              icon={icon}
+              iconClassName={color}
+              title={fact.title}
+              subtitle={fact.source}
+              status={
+                <StatusLabel tone={fact.confirmed ? "success" : "warning"}>
+                  {fact.confirmed ? "Đã xác nhận" : "Cần xác minh"}
+                </StatusLabel>
+              }
+            >
+              <p className="text-muted-foreground text-xs break-words">
+                {fact.source} · {fact.location}
+              </p>
+              <blockquote className="border-accent-foreground text-muted-foreground border-l-2 pl-3 text-sm/6 whitespace-pre-wrap break-words">
+                {fact.excerpt}
+              </blockquote>
+              {editing === fact.id ? (
+                <>
+                  <EvidenceForm fact={fact} save={save} />
+                  <Button variant="ghost" onClick={() => setEditing(undefined)}>
+                    Hủy chỉnh sửa
+                  </Button>
+                </>
+              ) : (
+                <>
+                  {fact.question && (
+                    <p className="text-sm font-medium">{fact.question}</p>
+                  )}
                   {!fact.confirmed && !fact.question && (
-                    <Button
-                      onClick={() => {
-                        save({ ...fact, confirmed: true });
-                        setSelected(selected.filter((id) => id !== fact.id));
-                      }}
-                    >
-                      Xác nhận
-                    </Button>
+                    <label className="flex min-h-(--control-height) cursor-pointer items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        className="accent-primary size-4"
+                        checked={selected.includes(fact.id)}
+                        onChange={(event) =>
+                          setSelected(
+                            event.target.checked
+                              ? [...selected, fact.id]
+                              : selected.filter((id) => id !== fact.id),
+                          )
+                        }
+                      />
+                      Chọn để xác nhận cùng lúc
+                    </label>
                   )}
-                  {fact.question ? (
-                    <Button onClick={() => setEditing(fact.id)}>Trả lời</Button>
-                  ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {!fact.confirmed && !fact.question && (
+                      <Button
+                        onClick={() => {
+                          save({ ...fact, confirmed: true });
+                          setSelected(selected.filter((id) => id !== fact.id));
+                        }}
+                      >
+                        Xác nhận
+                      </Button>
+                    )}
+                    {fact.question ? (
+                      <Button onClick={() => setEditing(fact.id)}>
+                        Trả lời
+                      </Button>
+                    ) : (
+                      <IconButton
+                        icon={Pencil}
+                        label="Chỉnh sửa"
+                        onClick={() => setEditing(fact.id)}
+                      />
+                    )}
+                    {fact.confirmed && (
+                      <IconButton
+                        icon={Undo2}
+                        label="Bỏ xác nhận"
+                        onClick={() => {
+                          setFacts(
+                            facts.map((f) =>
+                              f.id === fact.id ? { ...f, confirmed: false } : f,
+                            ),
+                          );
+                          setNotice(
+                            "Đã bỏ xác nhận. Kiểm tra lại các CV liên quan.",
+                          );
+                        }}
+                      />
+                    )}
                     <IconButton
-                      icon={Pencil}
-                      label="Chỉnh sửa"
-                      onClick={() => setEditing(fact.id)}
-                    />
-                  )}
-                  {fact.confirmed && (
-                    <IconButton
-                      icon={Undo2}
-                      label="Bỏ xác nhận"
+                      icon={Trash2}
+                      label="Xóa thông tin"
+                      className="text-destructive"
                       onClick={() => {
-                        setFacts(
-                          facts.map((f) =>
-                            f.id === fact.id ? { ...f, confirmed: false } : f,
-                          ),
-                        );
-                        setNotice(
-                          "Đã bỏ xác nhận. Kiểm tra lại các CV liên quan.",
-                        );
-                      }}
-                    />
-                  )}
-                  <IconButton
-                    icon={Trash2}
-                    label="Xóa thông tin"
-                    className="text-destructive"
-                    onClick={() => {
-                      if (
-                        !window.confirm(
-                          "Xóa thông tin mẫu này? CV liên quan sẽ cần kiểm tra lại.",
+                        if (
+                          !window.confirm(
+                            "Xóa thông tin mẫu này? CV liên quan sẽ cần kiểm tra lại.",
+                          )
                         )
-                      )
-                        return;
-                      setFacts(facts.filter((f) => f.id !== fact.id));
-                      setSelected(selected.filter((id) => id !== fact.id));
-                      setNotice("Đã xóa thông tin mẫu.");
-                    }}
-                  />
-                </div>
-              </>
-            )}
-          </DemoRow>
-        ))}
+                          return;
+                        setFacts(facts.filter((f) => f.id !== fact.id));
+                        setSelected(selected.filter((id) => id !== fact.id));
+                        setNotice("Đã xóa thông tin mẫu.");
+                      }}
+                    />
+                  </div>
+                </>
+              )}
+            </DemoRow>
+          );
+        })}
       </div>
     </section>
   );

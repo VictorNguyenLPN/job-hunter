@@ -1,6 +1,7 @@
 import "server-only";
 import { and, desc, eq } from "drizzle-orm";
 import { getDatabase } from "./db";
+import { user } from "./db/auth-schema.mts";
 import { profile, sourceDocument } from "./db/profile-schema.mts";
 import type { Profile } from "./profile-fields";
 
@@ -60,7 +61,18 @@ export async function addDocument(
       .from(profile)
       .where(eq(profile.ownerId, ownerId))
       .for("key share");
-    if (!parent) return undefined;
+    if (!parent) {
+      // First upload creates the owner's profile without replacing concurrent edits.
+      const [account] = await tx
+        .select({ name: user.name })
+        .from(user)
+        .where(eq(user.id, ownerId));
+      if (!account) return undefined;
+      await tx
+        .insert(profile)
+        .values({ ownerId, name: account.name, summary: "" })
+        .onConflictDoNothing({ target: profile.ownerId });
+    }
 
     const [record] = await tx
       .insert(sourceDocument)

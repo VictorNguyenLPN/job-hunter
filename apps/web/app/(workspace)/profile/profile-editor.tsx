@@ -58,11 +58,14 @@ export function ProfileEditor({
   }
 
   return (
-    <section className="space-y-4" aria-labelledby="profile-details">
+    <section
+      className="space-y-(--cell-padding)"
+      aria-labelledby="profile-details"
+    >
       <div className="flex items-center justify-between gap-2 max-[360px]:-mr-2">
         <h2
           id="profile-details"
-          className="text-xl font-semibold whitespace-nowrap max-[360px]:text-lg"
+          className="text-xl font-semibold max-[360px]:text-lg"
         >
           Thông tin cá nhân
         </h2>
@@ -94,7 +97,7 @@ export function ProfileEditor({
         )}
       </div>
       {profile && !editing ? (
-        <div>
+        <div className="workspace-panel p-(--panel-padding)">
           <p className="font-medium wrap-anywhere">{profile.name}</p>
           {profile.summary && (
             <TextPreview>
@@ -105,8 +108,12 @@ export function ProfileEditor({
           )}
         </div>
       ) : (
-        <form className="space-y-4" method="post" onSubmit={save}>
-          <div className="space-y-2">
+        <form
+          className="workspace-panel space-y-(--cell-padding) p-(--panel-padding)"
+          method="post"
+          onSubmit={save}
+        >
+          <div className="space-y-(--field-gap)">
             <Label htmlFor="profile-name">Họ và tên</Label>
             <Input
               id="profile-name"
@@ -118,12 +125,12 @@ export function ProfileEditor({
               required
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-(--field-gap)">
             <Label htmlFor="profile-summary">Giới thiệu</Label>
             <Textarea
               id="profile-summary"
               rows={2}
-              className="min-h-20"
+              className="min-h-[calc(var(--control-height)+2.25rem)]"
               name="summary"
               value={summary}
               onChange={(event) => setSummary(event.target.value)}

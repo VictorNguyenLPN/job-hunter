@@ -3,8 +3,7 @@ import { PageHeading } from "@/components/page-heading";
 import { requireUser } from "@/lib/auth";
 import { listDocuments, readProfile } from "@/lib/profile-data";
 import { ProfileEditor } from "./profile-editor";
-import { SourceDocuments } from "./source-documents";
-import { FactReview } from "./fact-review";
+import { ProfileSources } from "./source-documents";
 
 export const metadata: Metadata = { title: "Hồ sơ" };
 
@@ -15,11 +14,10 @@ export default async function ProfilePage() {
     listDocuments(user.id),
   ]);
   return (
-    <div className="max-w-3xl space-y-5 md:space-y-8">
+    <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading title="Hồ sơ" />
       <ProfileEditor key={user.id} profile={profile} accountName={user.name} />
-      <SourceDocuments documents={documents} hasProfile={Boolean(profile)} />
-      <FactReview />
+      <ProfileSources documents={documents} hasProfile={Boolean(profile)} />
     </div>
   );
 }
