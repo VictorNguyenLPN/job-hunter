@@ -16,9 +16,7 @@ export default async function SignInPage({
 
   return (
     <>
-      <h1 className="text-[1.75rem]/9 font-bold tracking-tight md:text-4xl/11">
-        Đăng nhập
-      </h1>
+      <h1>Đăng nhập</h1>
       {from === "sign-up" && (
         <p
           className="bg-muted text-muted-foreground rounded-lg px-3 py-2 text-sm"
