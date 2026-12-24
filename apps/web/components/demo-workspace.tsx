@@ -1,0 +1,150 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
+import { demoFacts, demoJobs, type Fact } from "@/lib/demo-data";
+import {
+  createApplication,
+  deliver,
+  updateEvidence,
+  type Application,
+} from "@/lib/demo-workflow";
+
+const initialSettings = {
+  role: "React",
+  location: "Hà Nội",
+  arrangement: "Tất cả",
+  level: "Thực tập",
+  exclusions: "",
+  paused: false,
+  connected: true,
+  sending: true,
+  tracking: true,
+};
+
+const initialRows = (): Application[] => {
+  const rows = demoJobs.slice(0, 3).map((job) => createApplication(job));
+  const sent = rows[2];
+  rows[2] = {
+    ...sent,
+    status: "sent",
+    updated: "22/12/2026",
+    history: [
+      ...sent.history,
+      "Đã duyệt bản 1 · 22/12/2026",
+      "Đã gửi · Gmail · 22/12/2026",
+    ],
+    response: {
+      status: "Đã nhận hồ sơ",
+      text: "Tán Lab đã nhận được hồ sơ của bạn. Chúng tôi sẽ liên hệ sau khi xem xét.",
+      time: "23/12/2026",
+    },
+    ambiguous: "Bạn có thể trao đổi với chúng tôi vào chiều thứ Sáu không?",
+  };
+  const unknown = createApplication(demoJobs[4]);
+  const failed = createApplication(demoJobs[5]);
+  return [
+    ...rows,
+    {
+      ...unknown,
+      status: "unknown",
+      history: [
+        ...unknown.history,
+        "Đã duyệt bản 1",
+        "Mất kết nối khi gửi qua Gmail · Chưa xác định kết quả",
+      ],
+    },
+    {
+      ...failed,
+      status: "failed",
+      history: [
+        ...failed.history,
+        "Đã duyệt bản 1",
+        "Gmail từ chối địa chỉ nhận trước khi gửi",
+      ],
+    },
+  ];
+};
+
+type Workspace = {
+  rows: Application[];
+  facts: Fact[];
+  settings: typeof initialSettings;
+  update: (id: string, change: (row: Application) => Application) => void;
+  setRows: (rows: Application[]) => void;
+  setFacts: (facts: Fact[]) => void;
+  setSettings: (settings: typeof initialSettings) => void;
+};
+const DemoContext = createContext<Workspace | null>(null);
+
+export function useDemo() {
+  const state = useContext(DemoContext);
+  if (!state) throw new Error("Missing demo workspace");
+  return state;
+}
+
+export function DemoWorkspace({ children }: { children: ReactNode }) {
+  const [rows, setRows] = useState(initialRows);
+  const [facts, setFacts] = useState(demoFacts);
+  const [settings, setSettings] = useState(initialSettings);
+  const sending = settings.connected && settings.sending;
+
+  useEffect(() => {
+    const timers = rows
+      .filter((row) => row.status === "queued")
+      .map((row) => {
+        const delay = Math.max(0, (row.queuedAt ?? 0) + 15000 - Date.now());
+        return window.setTimeout(() => {
+          setRows((current) =>
+            current.map((item) =>
+              item === row
+                ? deliver(item, row.draft.revision, facts, sending)
+                : item,
+            ),
+          );
+        }, delay);
+      });
+    return () => timers.forEach((timer) => window.clearTimeout(timer));
+  }, [rows, facts, sending]);
+
+  function update(id: string, change: (row: Application) => Application) {
+    setRows((current) =>
+      current.map((row) => (row.job.id === id ? change(row) : row)),
+    );
+  }
+
+  function changeFacts(next: Fact[]) {
+    setFacts(next);
+    setRows((current) => current.map((row) => updateEvidence(row, next)));
+  }
+
+  function changeSettings(next: typeof initialSettings) {
+    setSettings(next);
+    if (!next.connected || !next.sending) {
+      setRows((current) =>
+        current.map((row) => deliver(row, row.draft.revision, facts, false)),
+      );
+    }
+  }
+
+  return (
+    <DemoContext.Provider
+      value={{
+        rows,
+        facts,
+        settings,
+        update,
+        setRows,
+        setFacts: changeFacts,
+        setSettings: changeSettings,
+      }}
+    >
+      {children}
+    </DemoContext.Provider>
+  );
+}

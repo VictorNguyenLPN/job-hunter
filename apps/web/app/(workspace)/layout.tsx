@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { DemoWorkspace } from "@/components/demo-workspace";
 import { WorkspaceSidebar } from "@/components/workspace-sidebar";
 import { requireUser } from "@/lib/auth";
 
@@ -23,7 +24,7 @@ export default async function WorkspaceLayout({
         id="workspace-main"
         className="mx-auto w-full min-w-0 max-w-(--brand-content-max) space-y-5 px-4 pt-3 pb-6 *:mx-auto md:space-y-8 md:px-6 md:py-8 lg:px-12 print:space-y-0 print:p-0"
       >
-        {children}
+        <DemoWorkspace key={user.id}>{children}</DemoWorkspace>
       </main>
     </div>
   );
