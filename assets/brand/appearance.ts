@@ -41,6 +41,21 @@ export const appearanceOptions = {
       available: true,
     },
   ],
+  fontWeight: ([200, 250, 300, 350, 400, 450, 500, 550, 600] as const).map(
+    (value) => ({ id: `${value}` as const, label: String(value), value }),
+  ),
+  textSize: [
+    { id: "small", label: "Nhỏ", value: 0 },
+    { id: "default", label: "Mặc định", value: 1 },
+    { id: "large", label: "Lớn", value: 2 },
+    { id: "larger", label: "Rất lớn", value: 3 },
+  ],
+  density: [
+    { id: "narrow", label: "Hẹp" },
+    { id: "compact", label: "Gọn" },
+    { id: "default", label: "Tiêu chuẩn" },
+    { id: "comfortable", label: "Thoáng" },
+  ],
 } as const;
 
 type AppearanceOptions = typeof appearanceOptions;
@@ -56,6 +71,9 @@ export const defaultAppearance = {
   paletteMode: "full",
   language: "vi",
   font: "openai-sans",
+  fontWeight: "400",
+  textSize: "default",
+  density: "default",
 } as const satisfies Appearance;
 
 export const appearanceStorageKey = "job-hunter:appearance:v1";
@@ -134,6 +152,10 @@ function appearanceRuntime(
     root.dataset.paletteMode = appearance.paletteMode;
     root.style.setProperty("--custom-color", appearance.customColor ?? "");
     root.dataset.font = appearance.font;
+    root.dataset.fontWeight = appearance.fontWeight;
+    root.style.setProperty("--app-font-weight", appearance.fontWeight);
+    root.dataset.textSize = appearance.textSize;
+    root.dataset.density = appearance.density;
     root.lang = appearance.language;
 
     if (font) {

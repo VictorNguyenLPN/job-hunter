@@ -9,7 +9,7 @@ export default async function AppearanceSettingsPage() {
   await requireUser();
 
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-(--section-gap)">
       <PageHeading title="Giao diện" />
       <AppearanceSettings />
     </div>
