@@ -1,19 +1,44 @@
 "use client";
 
-import { ArrowLeft, ArrowLeftFromLine, ArrowRightFromLine } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowLeftFromLine,
+  ArrowRightFromLine,
+  Menu,
+  X,
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AccountMenu } from "@/components/account-menu";
 import { BrandLink } from "@/components/brand-link";
 import { SubscriptionIndicator } from "@/components/subscription-indicator";
 import { Button } from "@/components/ui/button";
+import { IconButton } from "@/components/ui/icon-button";
 import { WorkspaceNavigation } from "@/components/workspace-navigation";
 import type { AccountUser } from "@/lib/auth";
 import { demoCandidate } from "@/lib/demo-data";
 
 const desktopQuery = "(min-width: 48rem)";
+const sidebarId = "workspace-sidebar";
+
+export function MobileMenuButton() {
+  return (
+    <IconButton
+      icon={Menu}
+      label="Mở menu"
+      aria-haspopup="dialog"
+      aria-controls={sidebarId}
+      className="-ml-2 shrink-0 md:hidden print:hidden [&_svg]:size-5"
+      onClick={() =>
+        document
+          .querySelector<HTMLDialogElement>("dialog#" + sidebarId)
+          ?.showModal()
+      }
+    />
+  );
+}
 
 function subscribeToViewport(onChange: () => void) {
   const query = window.matchMedia(desktopQuery);
@@ -28,91 +53,87 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
   const isDesktop = useSyncExternalStore(
     subscribeToViewport,
     () => window.matchMedia(desktopQuery).matches,
-    () => false,
+    () => true,
   );
   const [desktopExpanded, setDesktopExpanded] = useState(true);
-  const [mobileExpanded, setMobileExpanded] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const expanded = isDesktop ? desktopExpanded : mobileExpanded;
-  const overlayOpen = !isDesktop && mobileExpanded;
+  const drawer = useRef<HTMLDialogElement>(null);
+  const expanded = !isDesktop || desktopExpanded;
   const toggleLabel = expanded ? "Thu gọn thanh bên" : "Mở rộng thanh bên";
 
-  function closeOverlay(restoreFocus: boolean) {
-    setMobileExpanded(false);
-    if (restoreFocus) toggleRef.current?.focus();
-  }
+  useEffect(() => {
+    const panel = drawer.current;
+    if (!panel) return;
+    let start: Touch | undefined;
+
+    function startSwipe(event: TouchEvent) {
+      const target = event.target;
+      start =
+        event.touches.length === 1 &&
+        target instanceof Element &&
+        !target.closest("dialog, input, textarea, select, [contenteditable]")
+          ? event.touches[0]
+          : undefined;
+    }
+
+    const endSwipe = (event: TouchEvent) => {
+      const origin = start;
+      start = undefined;
+      if (!origin || event.touches.length || panel.open) return;
+      const end = event.changedTouches[0];
+      if (!end || end.identifier !== origin.identifier) return;
+      const distance = end.clientX - origin.clientX;
+      if (
+        distance < 60 ||
+        distance < 2 * Math.abs(end.clientY - origin.clientY)
+      )
+        return;
+      event.preventDefault();
+      panel.showModal();
+    };
+
+    document.addEventListener("touchstart", startSwipe, { passive: true });
+    document.addEventListener("touchend", endSwipe, { passive: false });
+    return () => {
+      document.removeEventListener("touchstart", startSwipe);
+      document.removeEventListener("touchend", endSwipe);
+      panel.close();
+    };
+  }, [isDesktop]);
 
   function handleNavigate() {
-    if (overlayOpen) closeOverlay(false);
+    drawer.current?.close();
   }
 
-  return (
-    <div
-      data-sidebar-mobile-expanded={mobileExpanded}
-      data-sidebar-desktop-expanded={desktopExpanded}
-      className="sticky top-0 z-20 w-16 md:w-auto"
-    >
-      {overlayOpen && (
-        <div
-          aria-hidden="true"
-          className="bg-foreground/20 fixed inset-0"
-          onPointerDown={(event) => event.preventDefault()}
-          onClick={() => closeOverlay(true)}
-        />
-      )}
-      <aside
-        id="workspace-sidebar"
-        aria-label="Thanh bên"
-        className="border-border bg-sidebar sidebar-expanded:w-72 relative flex h-svh w-16 flex-col gap-2 overflow-y-auto border-r px-2 py-3"
-        onKeyDown={(event) => {
-          if (
-            event.key === "Escape" &&
-            !event.defaultPrevented &&
-            overlayOpen
-          ) {
-            closeOverlay(true);
-          }
-        }}
-        onBlur={(event) => {
-          if (
-            overlayOpen &&
-            !event.currentTarget.contains(event.relatedTarget)
-          ) {
-            closeOverlay(false);
-          }
-        }}
-      >
-        <div className="sidebar-expanded:justify-between sidebar-expanded:gap-2 sidebar-expanded:pl-3 flex items-center justify-center">
-          <div className="sidebar-expanded:block hidden min-w-0 flex-1">
-            {settings ? (
-              <Link
-                href="/"
-                onNavigate={handleNavigate}
-                className="hover:text-accent-foreground flex min-h-11 min-w-0 flex-1 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
-              >
-                <ArrowLeft
-                  aria-hidden="true"
-                  className="text-foreground size-4 shrink-0"
-                />
-                Về trang chủ
-              </Link>
-            ) : (
-              <BrandLink variant="wordmark" onNavigate={handleNavigate} />
-            )}
-          </div>
+  const content = (
+    <div className="flex h-full flex-col gap-2 overflow-y-auto overscroll-contain px-2 py-3">
+      <div className="sidebar-expanded:justify-between sidebar-expanded:gap-2 sidebar-expanded:pl-3 flex items-center justify-center">
+        <div className="sidebar-expanded:block hidden min-w-0 flex-1">
+          {settings ? (
+            <Link
+              href="/"
+              onNavigate={handleNavigate}
+              className="hover:text-accent-foreground flex min-h-11 min-w-0 flex-1 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+            >
+              <ArrowLeft
+                aria-hidden="true"
+                className="text-foreground size-4 shrink-0"
+              />
+              Về trang chủ
+            </Link>
+          ) : (
+            <BrandLink variant="wordmark" onNavigate={handleNavigate} />
+          )}
+        </div>
+        {isDesktop ? (
           <Button
-            ref={toggleRef}
             variant="ghost"
             size="icon"
             aria-label={toggleLabel}
-            aria-controls="workspace-sidebar"
+            aria-controls={sidebarId}
             aria-expanded={expanded}
             title={toggleLabel}
             className="group/toggle sidebar-expanded:justify-end shrink-0 hover:bg-transparent active:bg-transparent [&_svg]:size-5"
-            onClick={() => {
-              if (isDesktop) setDesktopExpanded(!expanded);
-              else setMobileExpanded(!expanded);
-            }}
+            onClick={() => setDesktopExpanded(!desktopExpanded)}
           >
             <ArrowLeftFromLine
               aria-hidden="true"
@@ -144,31 +165,57 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
               />
             </span>
           </Button>
+        ) : (
+          <IconButton icon={X} label="Đóng menu" onClick={handleNavigate} />
+        )}
+      </div>
+      <WorkspaceNavigation
+        compact={!expanded}
+        onNavigate={handleNavigate}
+        pathname={pathname}
+        settings={settings}
+      />
+      <footer className="border-border sidebar-expanded:grid-cols-[minmax(0,1fr)_auto] mt-auto grid items-center gap-1 border-t pt-2">
+        <div className="min-w-0">
+          <AccountMenu
+            user={user}
+            expanded={expanded}
+            isDesktop={isDesktop}
+            onNavigate={handleNavigate}
+          />
         </div>
-        <WorkspaceNavigation
-          compact={!expanded}
-          onNavigate={handleNavigate}
-          pathname={pathname}
-          settings={settings}
-        />
-        <footer className="border-border sidebar-expanded:grid-cols-[minmax(0,1fr)_auto] mt-auto grid items-center gap-1 border-t pt-2">
-          <div className="min-w-0">
-            <AccountMenu
-              user={user}
-              expanded={expanded}
-              isDesktop={isDesktop}
-              onNavigate={handleNavigate}
-            />
-          </div>
-          {expanded && (
-            <SubscriptionIndicator
-              {...demoCandidate.subscription}
-              isDesktop={isDesktop}
-              onNavigate={handleNavigate}
-            />
-          )}
-        </footer>
-      </aside>
+        {expanded && (
+          <SubscriptionIndicator
+            {...demoCandidate.subscription}
+            isDesktop={isDesktop}
+            onNavigate={handleNavigate}
+          />
+        )}
+      </footer>
     </div>
+  );
+
+  return isDesktop ? (
+    <aside
+      id={sidebarId}
+      aria-label="Thanh bên"
+      data-sidebar-expanded={expanded}
+      className="border-border bg-sidebar sticky top-0 z-20 hidden h-svh w-16 border-r data-[sidebar-expanded=true]:w-72 md:block print:hidden"
+    >
+      {content}
+    </aside>
+  ) : (
+    <dialog
+      ref={drawer}
+      id={sidebarId}
+      aria-label="Menu điều hướng"
+      data-sidebar-expanded="true"
+      className="mobile-sidebar bg-sidebar text-foreground backdrop:bg-foreground/30 fixed inset-y-0 left-0 m-0 h-dvh max-h-none w-72 max-w-[calc(100%-2rem)] p-0 md:hidden print:hidden"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) handleNavigate();
+      }}
+    >
+      {content}
+    </dialog>
   );
 }

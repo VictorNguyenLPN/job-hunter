@@ -5,17 +5,28 @@
   --brand-font-sans: var(--font-openai-sans);
 }
 
-/* Match the viewport before the sidebar's interactive state hydrates. */
-@custom-variant sidebar-expanded {
-  @media (width < 48rem) {
-    &:where([data-sidebar-mobile-expanded="true"] *) {
-      @slot;
-    }
+@custom-variant sidebar-expanded (&:where([data-sidebar-expanded="true"] *));
+
+html:has(.mobile-sidebar[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-sidebar {
+    translate: -100%;
+    transition:
+      translate 220ms ease-out,
+      display 220ms allow-discrete,
+      overlay 220ms allow-discrete;
   }
 
-  @media (width >= 48rem) {
-    &:where([data-sidebar-desktop-expanded="true"] *) {
-      @slot;
+  .mobile-sidebar[open] {
+    translate: 0;
+  }
+
+  @starting-style {
+    .mobile-sidebar[open] {
+      translate: -100%;
     }
   }
 }
