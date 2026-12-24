@@ -18,6 +18,7 @@
   --button-padding: calc(var(--control-padding) + 0.25rem);
   --control-height: 3rem;
   --icon-button-size: var(--control-height);
+  --row-icon-size: calc(var(--control-height) - 0.75rem);
   --switch-height: calc(var(--icon-button-size) - 1.25rem);
   --preview-height: calc(4.5rem + 2 * var(--cell-padding));
 }
@@ -155,7 +156,6 @@ html:has(.mobile-sidebar[open]) {
       outline: 2px solid var(--ring);
       outline-offset: -2px;
     }
-
   }
 
   #workspace-sidebar {
@@ -170,6 +170,10 @@ html:has(.mobile-sidebar[open]) {
 
   .workspace-rows {
     @apply divide-border divide-y px-(--panel-padding);
+  }
+
+  .row-icon {
+    @apply grid size-(--row-icon-size) shrink-0 place-items-center rounded-lg bg-current/10;
   }
 
   .cv-document {

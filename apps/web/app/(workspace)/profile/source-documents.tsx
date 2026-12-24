@@ -1,7 +1,7 @@
 "use client";
 
 import { Download, FileText, Pencil, Trash2, Upload } from "lucide-react";
-import { RowText } from "@/components/demo-row";
+import { RowLabel } from "@/components/demo-row";
 import { TextPreview } from "@/components/ui/text-preview";
 import { useRef, useState, type FormEvent } from "react";
 import { IconButton } from "@/components/ui/icon-button";
@@ -47,12 +47,10 @@ function DocumentRow({ document }: { document: SourceDocument }) {
   return (
     <li className="space-y-2 py-3">
       <div className="flex items-center gap-2">
-        <FileText
-          aria-hidden="true"
-          className="text-muted-foreground hidden size-5 shrink-0 sm:block"
-        />
         <TextPreview>
-          <RowText
+          <RowLabel
+            icon={FileText}
+            iconClassName="text-muted-foreground"
             title={document.title}
             subtitle={
               document.filename !== document.title

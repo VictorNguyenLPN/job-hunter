@@ -1,36 +1,56 @@
 import { ChevronDown, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, type ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-export function RowText({
+export function RowLabel({
+  icon: Icon,
+  iconClassName,
   title,
   subtitle,
+  status,
 }: {
+  icon: LucideIcon;
+  iconClassName: string;
   title: string;
   subtitle?: string;
+  status?: ReactNode;
 }) {
   return (
-    <span className="min-w-0 flex-1 space-y-1 wrap-anywhere">
+    <>
       <span
-        className="block text-sm font-medium group-not-open:truncate"
-        title={title}
+        className={cn("row-icon", !subtitle && "bg-transparent", iconClassName)}
       >
-        {title}
+        <Icon aria-hidden="true" className="size-5" />
       </span>
-      {subtitle && (
+      <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 wrap-anywhere sm:gap-x-3">
         <span
-          className="text-muted-foreground block text-xs group-not-open:truncate group-open:whitespace-pre-wrap"
-          title={subtitle}
+          className="col-span-2 text-sm font-medium group-not-open:truncate sm:col-span-1"
+          title={title}
         >
-          {subtitle}
+          {title}
         </span>
-      )}
-    </span>
+        {subtitle && (
+          <span
+            className="text-muted-foreground block text-xs group-not-open:truncate group-open:whitespace-pre-wrap"
+            title={subtitle}
+          >
+            {subtitle}
+          </span>
+        )}
+        {status && (
+          <span className="col-start-2 row-start-2 whitespace-nowrap sm:row-span-2 sm:row-start-1">
+            {status}
+          </span>
+        )}
+      </span>
+    </>
   );
 }
 
 export function DemoRow({
   id,
-  icon: Icon,
+  icon,
+  iconClassName = "text-muted-foreground hidden sm:grid",
   title,
   subtitle,
   status,
@@ -38,6 +58,7 @@ export function DemoRow({
 }: {
   id: string;
   icon: LucideIcon;
+  iconClassName?: string;
   title: string;
   subtitle: string;
   status: ReactNode;
@@ -57,21 +78,22 @@ export function DemoRow({
   }, [id]);
   return (
     <details id={id} ref={ref} className="group scroll-mt-4">
-      <summary className="hover:bg-muted flex min-h-16 cursor-pointer list-none items-center gap-3 py-3 sm:px-3 [&::-webkit-details-marker]:hidden">
-        <Icon
-          aria-hidden="true"
-          className="text-muted-foreground hidden size-5 shrink-0 sm:block"
+      <summary className="hover:bg-muted/60 -mx-(--row-padding) flex min-h-(--control-height) cursor-pointer list-none items-center gap-(--field-gap) rounded-lg p-(--row-padding) sm:gap-(--control-padding) [&::-webkit-details-marker]:hidden">
+        <RowLabel
+          icon={icon}
+          iconClassName={iconClassName}
+          title={title}
+          subtitle={subtitle}
+          status={status}
         />
-        <span className="flex min-w-0 flex-1 items-center gap-3">
-          <RowText title={title} subtitle={subtitle} />
-          <span className="shrink-0 whitespace-nowrap">{status}</span>
-        </span>
         <ChevronDown
           aria-hidden="true"
           className="text-muted-foreground size-4 shrink-0 group-open:rotate-180"
         />
       </summary>
-      <div className="space-y-4 pb-4 sm:pr-3 sm:pl-11">{children}</div>
+      <div className="space-y-(--cell-padding) pt-(--row-padding) pb-(--cell-padding) sm:pl-[calc(var(--row-icon-size)+var(--control-padding))]">
+        {children}
+      </div>
     </details>
   );
 }
