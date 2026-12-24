@@ -13,10 +13,7 @@ export default async function BillingSettingsPage() {
 
   return (
     <div className="max-w-3xl space-y-8">
-      <PageHeading
-        title="Thanh toán"
-        description="Xem gói hiện tại và hóa đơn của tài khoản mẫu."
-      />
+      <PageHeading title="Thanh toán" />
       <section aria-labelledby="plans-heading" className="space-y-4">
         <h2 id="plans-heading" className="text-xl font-semibold">
           Gói đăng ký
@@ -42,7 +39,10 @@ export default async function BillingSettingsPage() {
           Thay đổi gói và thanh toán chưa khả dụng trong bản mẫu.
         </p>
       </section>
-      <section aria-labelledby="invoices-heading" className="space-y-3">
+      <section
+        aria-labelledby="invoices-heading"
+        className="border-border space-y-3 border-t pt-6"
+      >
         <h2 id="invoices-heading" className="text-xl font-semibold">
           Hóa đơn
         </h2>

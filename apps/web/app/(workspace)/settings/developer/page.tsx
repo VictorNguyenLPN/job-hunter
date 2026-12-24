@@ -10,10 +10,7 @@ export default async function DeveloperSettingsPage() {
 
   return (
     <div className="max-w-3xl space-y-8">
-      <PageHeading
-        title="Nhà phát triển"
-        description="Chọn mô hình ngôn ngữ và công cụ tìm kiếm cho cấu hình agent mẫu."
-      />
+      <PageHeading title="Nhà phát triển" />
       <AgentSettings />
     </div>
   );

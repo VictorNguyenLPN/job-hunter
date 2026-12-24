@@ -14,19 +14,20 @@ export default async function AccountSettingsPage() {
 
   return (
     <div className="max-w-3xl space-y-8">
-      <PageHeading
-        title="Tài khoản"
-        description="Xem thông tin tài khoản của bạn."
-      />
+      <PageHeading title="Tài khoản" />
       <div className="border-border rounded-lg border">
         <div className="border-border flex items-center gap-3 border-b p-4 sm:p-6">
           <DefaultAvatar accountId={id} />
-          <span className="min-w-0 text-lg font-semibold">{name}</span>
+          <span className="min-w-0 text-lg font-semibold break-words">
+            {name}
+          </span>
         </div>
         <dl className="divide-border divide-y px-4 sm:px-6">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-4">
             <dt className="font-semibold">Địa chỉ email</dt>
-            <dd className="text-muted-foreground break-all">{email}</dd>
+            <dd className="text-muted-foreground min-w-0 wrap-anywhere">
+              {email}
+            </dd>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
             <dt className="font-semibold">Gói mẫu</dt>

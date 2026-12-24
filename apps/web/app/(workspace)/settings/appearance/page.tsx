@@ -10,10 +10,7 @@ export default async function AppearanceSettingsPage() {
 
   return (
     <div className="max-w-3xl space-y-8">
-      <PageHeading
-        title="Giao diện"
-        description="Tùy chỉnh cách Job Hunter hiển thị trên trình duyệt này."
-      />
+      <PageHeading title="Giao diện" />
       <AppearanceSettings />
     </div>
   );
