@@ -56,7 +56,9 @@ Use the same database URL, secret, and application origin in the production web 
 
 ### Product frontend
 
-Sign in at `/sign-in` to open the workspace at `/`. At `/profile`, save your profile before uploading PDF, UTF-8 TXT, or Markdown sources up to 5 MB each. You can download the profile as JSON, rename or download source files, and delete them. Deleting a profile also deletes its source documents. The current job search, fact review, and CV screens use sample data. CV approval and download controls demonstrate the workflow in browser state.
+Sign in at `/sign-in` to open the workspace at `/`. At `/profile`, upload PDF, PNG, DOCX, UTF-8 TXT, or Markdown sources up to 5 MB each. The first upload creates a profile with the account name and an empty summary if the applicant has no saved profile. You can download the profile as JSON, rename or download source files, and delete them. Deleting a profile also deletes its source documents. The current job search, fact review, and CV screens use sample data. CV approval and download controls demonstrate the workflow in browser state.
+
+Select a source to open `/profile/<filename>`. Files with the same name use an `id` query parameter to distinguish them. Edit Markdown, TXT, and DOCX in the browser and save with the **Lưu** button or Ctrl+S (Cmd+S on macOS). PDF and PNG are read-only. The server checks the session, ownership, and file version before saving edits.
 
 Add workspace screens under `apps/web/app/(workspace)/` and account screens under `apps/web/app/(auth)/`. Use `@/components/ui` for shared controls, `PageHeading` for screen titles, and the existing semantic brand tokens. The shadcn/ui configuration is in `apps/web/components.json`.
 
