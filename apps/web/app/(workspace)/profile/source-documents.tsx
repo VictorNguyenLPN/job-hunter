@@ -2,7 +2,7 @@
 
 import { Download, Pencil, Trash2, Upload } from "lucide-react";
 import { RowLabel } from "@/components/demo-row";
-import { TextPreview } from "@/components/ui/text-preview";
+import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { IconButton } from "@/components/ui/icon-button";
 import { Dialog } from "@/components/ui/dialog";
@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import {
   documentAccept,
   documentFormats,
+  documentHref,
   documentLimitMiB,
   documentLimitBytes,
   documentTitleLimit,
@@ -32,7 +33,13 @@ function validateFile(file: File) {
     return `Chọn tệp có tên hợp lệ. Hỗ trợ ${documentFormats}.`;
 }
 
-function DocumentRow({ document }: { document: SourceDocument }) {
+function DocumentRow({
+  document,
+  href,
+}: {
+  document: SourceDocument;
+  href: string;
+}) {
   const { pending, feedback, mutate } = useProfileMutation();
   const [editing, setEditing] = useState(false);
   const path = `${documentsPath}/${document.id}`;
@@ -62,7 +69,11 @@ function DocumentRow({ document }: { document: SourceDocument }) {
   return (
     <li className="space-y-(--field-gap) py-(--row-padding)">
       <div className="flex flex-wrap items-center gap-x-2">
-        <TextPreview>
+        <Link
+          href={href}
+          prefetch={false}
+          className="hover:bg-muted/60 -mx-(--field-gap) flex min-h-(--control-height) min-w-0 flex-1 items-center gap-(--control-padding) rounded-lg px-(--field-gap)"
+        >
           <RowLabel
             icon={icon}
             iconClassName={color}
@@ -73,7 +84,7 @@ function DocumentRow({ document }: { document: SourceDocument }) {
                 : undefined
             }
           />
-        </TextPreview>
+        </Link>
         <div className="flex shrink-0 items-center max-[360px]:w-full max-[360px]:justify-end">
           <IconButton
             label={"Đổi tên " + document.title}
@@ -147,6 +158,12 @@ export function ProfileSources({
   const [file, setFile] = useState<File>();
   const dialog = useRef<HTMLDialogElement>(null);
   const fileError = file && validateFile(file);
+  const names = new Set<string>();
+  const duplicates = new Set<string>();
+  for (const { filename } of documents) {
+    if (names.has(filename)) duplicates.add(filename);
+    names.add(filename);
+  }
 
   function openUpload() {
     clearFeedback();
@@ -257,7 +274,14 @@ export function ProfileSources({
         {documents.length > 0 ? (
           <ul className="workspace-panel workspace-rows">
             {documents.map((document) => (
-              <DocumentRow key={document.id} document={document} />
+              <DocumentRow
+                key={document.id}
+                document={document}
+                href={documentHref(
+                  document.filename,
+                  duplicates.has(document.filename) ? document.id : undefined,
+                )}
+              />
             ))}
           </ul>
         ) : (

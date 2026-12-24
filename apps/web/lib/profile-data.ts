@@ -42,11 +42,18 @@ export async function deleteProfile(ownerId: string) {
   return record;
 }
 
-export function listDocuments(ownerId: string) {
+export function listDocuments(ownerId: string, filename?: string) {
   return getDatabase()
     .select(documentFields)
     .from(sourceDocument)
-    .where(eq(sourceDocument.ownerId, ownerId))
+    .where(
+      and(
+        eq(sourceDocument.ownerId, ownerId),
+        filename === undefined
+          ? undefined
+          : eq(sourceDocument.filename, filename),
+      ),
+    )
     .orderBy(desc(sourceDocument.createdAt), desc(sourceDocument.id));
 }
 

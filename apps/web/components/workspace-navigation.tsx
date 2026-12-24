@@ -75,7 +75,9 @@ export function WorkspaceNavigation({
           )}
           <ul className="space-y-(--nav-gap)" aria-label={heading}>
             {links.map(({ href, label, icon: Icon }) => {
-              const active = pathname === href;
+              const active =
+                pathname === href ||
+                (href === "/profile" && pathname.startsWith("/profile/"));
 
               return (
                 <li key={href}>

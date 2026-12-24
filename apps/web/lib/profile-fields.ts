@@ -15,6 +15,11 @@ export function documentFormat(filename: string) {
   return extension === "markdown" ? "md" : extension;
 }
 
+export function documentHref(filename: string, id?: string) {
+  const path = "/profile/" + encodeURIComponent(filename);
+  return id ? `${path}?id=${id}` : path;
+}
+
 export function isSourceFilename(filename: string) {
   return (
     filename.length <= documentTitleLimit &&
