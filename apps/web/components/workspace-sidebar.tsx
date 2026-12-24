@@ -105,14 +105,14 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
   }
 
   const content = (
-    <div className="flex h-full flex-col gap-2 overflow-y-auto overscroll-contain px-2 py-3">
-      <div className="sidebar-expanded:justify-between sidebar-expanded:gap-2 sidebar-expanded:pl-3 flex items-center justify-center">
+    <div className="flex h-full flex-col gap-(--field-gap) overflow-y-auto overscroll-contain px-2 py-(--row-padding)">
+      <div className="sidebar-expanded:justify-between sidebar-expanded:gap-(--field-gap) sidebar-expanded:pl-(--control-padding) flex items-center justify-center">
         <div className="sidebar-expanded:block hidden min-w-0 flex-1">
           {settings ? (
             <Link
               href="/"
               onNavigate={handleNavigate}
-              className="hover:text-accent-foreground flex min-h-11 min-w-0 flex-1 items-center gap-2 text-sm font-medium underline-offset-4 hover:underline"
+              className="hover:text-sidebar-accent-foreground flex min-h-(--control-height) min-w-0 flex-1 items-center gap-2 overflow-hidden text-sm font-medium whitespace-nowrap underline-offset-4 hover:underline"
             >
               <ArrowLeft
                 aria-hidden="true"
@@ -175,7 +175,7 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
         pathname={pathname}
         settings={settings}
       />
-      <footer className="border-border sidebar-expanded:grid-cols-[minmax(0,1fr)_auto] mt-auto grid items-center gap-1 border-t pt-2">
+      <footer className="border-border sidebar-expanded:grid-cols-[minmax(0,1fr)_auto] mt-auto grid items-center gap-1 border-t pt-(--field-gap)">
         <div className="min-w-0">
           <AccountMenu
             user={user}

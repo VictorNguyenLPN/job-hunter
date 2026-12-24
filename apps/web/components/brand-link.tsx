@@ -18,7 +18,7 @@ export function BrandLink({
       href="/"
       aria-label="Job Hunter"
       onNavigate={onNavigate}
-      className="flex min-h-11 w-fit min-w-0 max-w-full items-center rounded-sm"
+      className="flex min-h-(--control-height) w-fit min-w-0 max-w-full items-center rounded-sm"
     >
       <span
         className={

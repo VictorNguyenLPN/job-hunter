@@ -30,7 +30,7 @@ export function SubscriptionIndicator({
       <Popover.Trigger
         aria-label="Mức sử dụng credit"
         title={`Gói ${label}, còn ${credits}/${limit} credit`}
-        className="group hover:bg-muted data-[state=open]:bg-muted grid size-11 cursor-pointer place-items-center rounded-lg p-2.5"
+        className="group hover:bg-sidebar-hover data-[state=open]:bg-muted grid size-(--icon-button-size) cursor-pointer place-items-center rounded-lg p-2.5"
       >
         <span
           aria-hidden="true"
@@ -39,7 +39,7 @@ export function SubscriptionIndicator({
             backgroundImage: `conic-gradient(var(--muted-foreground) ${percent}%, var(--border) 0)`,
           }}
         >
-          <span className="bg-sidebar group-hover:bg-muted group-data-[state=open]:bg-muted grid size-full place-items-center rounded-full">
+          <span className="bg-sidebar group-hover:bg-sidebar-hover group-data-[state=open]:bg-muted grid size-full place-items-center rounded-full">
             <span className={cn("size-2 rotate-45 rounded-[1px]", color)} />
           </span>
         </span>
@@ -50,13 +50,13 @@ export function SubscriptionIndicator({
         align="end"
         sideOffset={8}
         collisionPadding={8}
-        className="border-border bg-popover text-popover-foreground z-30 w-56 max-h-(--radix-popover-content-available-height) max-w-(--radix-popover-content-available-width) overflow-y-auto rounded-lg border p-3 shadow-md"
+        className="border-border bg-popover text-popover-foreground z-30 w-56 max-h-(--radix-popover-content-available-height) max-w-(--radix-popover-content-available-width) overflow-y-auto rounded-lg border p-(--row-padding) shadow-md"
       >
         <div className="flex flex-wrap items-baseline justify-between gap-1">
           <h2 className="text-sm font-semibold">Mức sử dụng</h2>
           <span className="text-muted-foreground text-xs">Gói {label}</span>
         </div>
-        <dl className="space-y-2 py-3 text-sm">
+        <dl className="space-y-(--field-gap) py-(--row-padding) text-sm">
           <div className="flex justify-between gap-2">
             <dt className="text-muted-foreground">Credit còn lại</dt>
             <dd className="font-semibold tabular-nums">
@@ -73,7 +73,7 @@ export function SubscriptionIndicator({
             <Link
               href="/settings/usage"
               onNavigate={onNavigate}
-              className="hover:text-accent-foreground flex min-h-11 items-center justify-between gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline"
+              className="hover:text-accent-foreground flex min-h-(--control-height) items-center justify-between gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline"
             >
               Xem mức sử dụng{" "}
               <ArrowRight aria-hidden="true" className="size-4 shrink-0" />

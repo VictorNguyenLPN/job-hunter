@@ -11,10 +11,8 @@
   --brand-ink: #173c35;
   --brand-rust: #bc542f;
   --brand-paper: #fff2d9;
-  --font-chatgpt-web:
-    -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
-    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji",
-    "Segoe UI Symbol";
+  --font-chatgpt-web: -apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI",
+    Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol";
   --font-geist: "Geist", var(--font-chatgpt-web);
   --brand-font-sans: var(--font-geist);
   --brand-logo-width: 14rem;

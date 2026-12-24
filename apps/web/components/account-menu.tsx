@@ -8,9 +8,9 @@ import {
   CircleHelp,
   LogOut,
   Mail,
+  UserRound,
   Settings,
   Shield,
-  UserRound,
 } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
@@ -21,8 +21,8 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 const itemClass =
-  "flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-2 text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0";
-const actionClass = cn(itemClass, "data-highlighted:bg-muted");
+  "flex min-h-(--control-height) cursor-pointer items-center gap-(--control-padding) rounded-md px-(--control-padding) text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0";
+const actionClass = cn(itemClass, "md:data-highlighted:bg-muted");
 
 function HelpMenuItems({
   onNavigate,
@@ -140,7 +140,7 @@ export function AccountMenu({
           aria-label={label}
           aria-describedby={emailId}
           title={expanded ? undefined : label}
-          className="hover:bg-muted data-[state=open]:bg-muted flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-lg px-2"
+          className="hover:bg-sidebar-hover data-[state=open]:bg-muted flex min-h-(--control-height) w-full cursor-pointer items-center gap-(--control-padding) rounded-lg px-2"
         >
           <AccountIdentity user={user} hideWhenCollapsed emailId={emailId} />
         </DropdownMenu.Trigger>
@@ -237,7 +237,7 @@ export function AccountMenu({
                 }}
                 className={cn(
                   itemClass,
-                  "text-destructive data-highlighted:bg-destructive data-highlighted:text-destructive-foreground",
+                  "text-destructive md:data-highlighted:bg-destructive md:data-highlighted:text-destructive-foreground",
                 )}
               >
                 <LogOut aria-hidden="true" />{" "}
