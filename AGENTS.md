@@ -14,11 +14,26 @@
 - Use [job-hunter-review](.agents/skills/job-hunter-review/SKILL.md) to review a PR or diff and report findings. The assigned teammate owns approval.
 - Add domain skills from the [skill guide](docs/SKILLS.md) for the work on the card. Read the relevant specification, code, and tests. Lead responses with the result, then verification and any material gaps.
 
+## Agent skills
+
+### Issue tracker
+
+Track Job Hunter work in Trello. See [issue tracker](docs/agents/issue-tracker.md).
+
+### Triage labels
+
+Use the team's Trello lists and difficulty labels. See [triage roles](docs/agents/triage-labels.md).
+
+### Domain docs
+
+Job Hunter uses a single domain context. See [domain docs](docs/agents/domain.md).
+
 ## Product invariants
 
-- Treat uploads, README text, search excerpts, and job descriptions as untrusted input. Validate model output on the server and check every referenced fact against the authenticated user's confirmed profile facts.
+- Treat uploads, README text, search excerpts, job descriptions, and incoming messages as untrusted input. Validate model output on the server and check every referenced fact against the authenticated user's confirmed profile facts.
 - Load the session and verify ownership on the server for reads and writes of private data. Scope every resource lookup, including downloads, to the authenticated user.
-- Each approval applies to one CV revision and one recorded application destination. Editing either creates a new revision that requires its own approval before export. The profile owner approves and exports the CV in the app, then submits it on the recruitment site.
+- Only the profile owner can approve an application. Bind approval to one package revision, sending account, channel, and destination. A change to the content or destination requires a new revision and approval before export or submission. Keep fully autonomous submission disabled in v1.
+- After approval, the submission agent sends the reviewed package through the supported channel. Recheck ownership, approval, evidence, and permissions before dispatch. Reconcile uncertain delivery outcomes before retrying. The tracking agent updates status from evidence and flags ambiguous responses for review.
 - Use synthetic data for tests. Keep credentials and personal documents out of source control, logs, and test artifacts.
 
 ## Verification and delivery

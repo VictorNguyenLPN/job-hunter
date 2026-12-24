@@ -4,7 +4,7 @@
 
 Track work in Trello and record blockers and who can resolve them on each card. Use GitHub for code, pull requests, and CI results.
 
-**Trello board** — Paste the Job Hunter board URL here.
+**Trello board** — [Job Hunter](https://trello.com/b/6b28cc7a55081c7df2222cb7/job-hunter)
 
 ## Roles
 
@@ -17,11 +17,11 @@ Track work in Trello and record blockers and who can resolve them on each card. 
 | Step | What to do | Move forward when |
 | --- | --- | --- |
 | **1. Define the scope** | Use the [product specification](docs/PRODUCT.md) to identify user flows and acceptance criteria. Update the spec and affected cards when scope changes. | Each planned outcome has a criterion the team can verify. |
-| **2. Split and assign** | Create one [Trello card](#trello-card) in **Backlog** per verifiable outcome. Assign an owner, name a reviewer, and choose one [difficulty label](#difficulty-labels-and-performance-points). | The card has acceptance criteria and the owner can start. Move it to **Ready**. |
+| **2. Split and assign** | Create one [Trello card](#trello-card) in **Backlog** per verifiable outcome. Assign an owner, name a reviewer, and choose one [difficulty label](#difficulty-labels-and-performance-points). | The card links the relevant criterion, includes a failure case, and the owner can start. Move it to **Ready**. |
 | **3. Start a branch** | On `main`, run `git pull --ff-only`, then create a branch such as `feat/cv-approval` or `codex/cv-approval`. Give the agent the card and relevant spec section. If the card is inaccessible to the agent, provide its contents in the task brief. | Move the card to **In Progress**. |
-| **4. Implement and test** | Implement the change. Exercise the normal flow, a relevant failure case, and any affected existing behavior. Record commands and results. Use the [commit format](#commit-messages). | Each criterion has evidence or a stated gap. |
+| **4. Implement and test** | For a behavior change, reproduce the requirement or failure with a focused test before implementation. Exercise the normal flow, a relevant failure case, and affected existing behavior. Record commands and results. Use the [commit format](#commit-messages). | Each criterion has evidence or a stated gap. |
 | **5. Open a PR and run CI** | Push the branch and open a PR to `main` with the Trello card URL, a summary, and test evidence. Attach the PR URL to the card. CI runs configured checks on PR updates. [Trello card attachments](https://support.atlassian.com/trello/docs/adding-attachments-to-cards/) | Request review and move the card to **In Review** when the PR is ready. |
-| **6. Review and fix** | A teammate checks the diff against the card and reproduces important behavior. Fix blockers and failed checks on the same branch, then request another review. | Criteria are verified, a teammate approves, and required checks pass. |
+| **6. Review and fix** | Use a fresh session for agent-assisted review. A teammate checks the diff against the card and reproduces important behavior. Fix blockers and failed checks on the same branch, then request another review. | Criteria are verified, a teammate approves, and required checks pass. |
 | **7. Merge** | A maintainer merges into `main`. The card owner verifies that CI on `main` passes and the merged change meets the card's criteria. | The owner moves the task card to **Done**. |
 | **8. Deploy and verify** | Use a release card in **CD** to link the included PRs and record the deployed commit or image. Deploy to staging and check that the app opens and the changed flow works. For a production release, get manager approval to promote the same version. If verification fails, stop promotion and restore the last working release if needed. | Record the verification result and mark the **CD** card complete once the release works in its target environment. |
 
@@ -71,7 +71,7 @@ Document build and test commands and run them in CI. Require configured checks a
 - **Difficulty** — apply one of the [difficulty labels](#difficulty-labels-and-performance-points) before moving the card to **Ready**.
 - **Dependencies and links** — record blockers and attach the PR URL when available.
 
-**Example.** Require approval again after a CV edit ([P05](docs/PRODUCT.md#acceptance-criteria)). Edit an approved CV, verify both download formats are blocked, then reapprove it and verify both contain the edited content.
+**Example.** Require approval again after a CV edit ([P05](docs/PRODUCT.md#acceptance-criteria)). Edit a queued application and verify that dispatch and all three downloads are blocked. Reapprove the revision and check the PDF, Markdown, and LaTeX output against the edited content.
 
 ## Difficulty labels and performance points
 
@@ -97,5 +97,7 @@ Codex and Antigravity share [AGENTS.md](AGENTS.md) and `.agents/skills/`. Keep o
 | --- | --- | --- |
 | [job-hunter-implement](.agents/skills/job-hunter-implement/SKILL.md) | Implementing an assigned Trello card | Focused changes, verification against the criteria, and a PR-ready summary. |
 | [job-hunter-review](.agents/skills/job-hunter-review/SKILL.md) | Reviewing a PR or diff | Prioritized findings with evidence and any checks the reviewer could not perform. |
+
+For agent-assisted work, record the agent's task, specification revision, verification before and after the change, review findings, and human decisions in the PR. Link the CI run and identify simulated integrations. Use synthetic data and controlled recipients for application tests. See the [development workflow](docs/PRODUCT.md#agent-assisted-development-workflow).
 
 Use the [skill guide](docs/SKILLS.md) to choose specialist skills for a card and the [PR template](.github/PULL_REQUEST_TEMPLATE.md) when opening a PR.

@@ -58,7 +58,7 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 
 - Use shared shadcn/ui primitives and semantic theme tokens. Give each decision area one prominent primary action. Use links for navigation and buttons for operations. Put status and feedback close to the item or action they describe.
 - Use visible labels for inputs. Put format limits by the input and describe the fix beside an invalid field. Keep entered values available when a request fails.
-- Name actions with a verb and its object, such as `Tải tài liệu`, `Tìm việc làm`, `Duyệt CV`, and `Tải CV`. Use concise Vietnamese in the interface and retain the original language of source excerpts.
+- Name actions with a verb and its object, such as `Tải tài liệu`, `Tìm việc làm`, `Duyệt và nộp`, and `Tải CV`. Use concise Vietnamese in the interface and retain the original language of source excerpts.
 - Pair every status color with a label. Use `Đang xử lý` for work in progress, `Cần xác minh` for unresolved evidence, and `Đã duyệt` for a successful approval. For an empty search, explain the outcome and offer `Dán mô tả công việc`. For a failed upload, identify the affected file and offer a retry.
 - Keep the core action and its state visible at mobile widths. Use the `ring` token for a visible keyboard focus indicator with an offset. Use a 44 × 44 px touch area for primary controls, meaningful accessible names for icon controls, and the user's reduced-motion preference for transitions.
 - Apply WCAG 2.2 AA. Verify text at 4.5:1 for normal text and 3:1 for large text. Check 3:1 for required control boundaries and indicators against adjacent colors, and verify pointer targets and focus visibility. [Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Control contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [Focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
@@ -69,9 +69,12 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 | --- | --- |
 | Sign-in and sign-up | Put the Job Hunter wordmark above a single form. Keep field labels, recovery, and validation near the input and primary action. |
 | Profile and evidence | Present facts in rows with confirmation status. Open the matching excerpt from the fact and keep confirmation and corrections close to the evidence. |
-| Job search | Keep role and location filters near the results. Show the posting source and original link, and give users access to the pasted job description flow. |
-| CV review and download | Show the CV and its application destination together. On desktop, place the CV to the left and the destination, approval, and downloads to the right. Stack the context and actions after the CV on narrow screens. |
-| CV revision and submission | Show the current revision and its approval status. Make the Markdown and LaTeX downloads available after approval of that revision and destination. Edits to either return the UI to `Chờ duyệt`. Record submission when the user marks it after submitting on the recruitment site. |
+| Job search | Keep role and location filters near the results. Show the source and original link. Provide `Nhập liên kết` for multiple URLs and `Dán mô tả công việc` for incomplete listings. Show the outcome of each link separately. |
+| Application table | Show one row per opening. Keep preparation, submission, and recruitment status distinct. On narrow screens, keep the role, current action, and status visible. Show the selected destinations before batch approval. |
+| CV review and download | Show the CV, recipient, message, answers, and attachments together. On desktop, place the CV to the left and the destination, approval, and downloads to the right. Stack the context and actions after the CV on narrow screens. |
+| CV revision and submission | Show the revision and approval status. Use `Duyệt và nộp` to authorize sending the reviewed package. Offer PDF, Markdown, and LaTeX downloads after approval. Changes to the content or destination return the UI to `Chờ duyệt`. |
+| Submission and tracking | Show `Đã gửi` after channel acceptance and `Đã nhận hồ sơ` after employer acknowledgment. Use `Cần thao tác` for a manual step and `Chưa xác định kết quả` for an interrupted send. Link the response that supports each recruitment status. |
+| Automation settings | Show sending and tracking permissions separately. Display `Tự động nộp không cần duyệt` as off and disabled, with a short explanation that v1 requires approval. |
 
 ## Appearance preferences
 
@@ -94,5 +97,6 @@ The interface starts with **pure white** `#FFFFFF` in light mode and **pure blac
 
 - Check the affected screen at 320, 390, 768, and 1440 px in both themes. Confirm that the logo, Vietnamese labels, long source names, and primary action fit.
 - Use the keyboard to complete the main interaction. Check focus visibility, form errors, and supported loading, empty, and success states.
-- For CV changes, verify that editing the content or application destination requires approval of the new revision before both downloads become available.
+- For CV changes, verify that editing content or changing the destination blocks submission and all three downloads until the applicant approves the new revision.
+- For application tracking, check that an ambiguous response preserves the last confirmed status and that a queued submission can be cancelled before dispatch.
 - When changing the app shell or metadata, verify the logo variant, browser tab icon, and link preview.
