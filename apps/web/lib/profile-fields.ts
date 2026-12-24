@@ -7,8 +7,8 @@ export const documentTitleLimit = 200;
 export const documentLimitMiB = 5;
 export const documentLimitBytes = documentLimitMiB * 1024 * 1024;
 
-export const documentAccept = ".pdf,.txt,.md";
-export const documentFormats = "PDF, TXT UTF-8 và Markdown";
+export const documentAccept = ".pdf,.png,.docx,.txt,.md,.markdown";
+export const documentFormats = "PDF, PNG, Word (.docx), TXT UTF-8 và Markdown";
 
 export function documentFormat(filename: string) {
   const extension = filename.slice(filename.lastIndexOf(".") + 1).toLowerCase();
@@ -18,6 +18,6 @@ export function documentFormat(filename: string) {
 export function isSourceFilename(filename: string) {
   return (
     filename.length <= documentTitleLimit &&
-    /^[^/\\\p{Cc}\p{Cs}]+\.(pdf|txt|md)$/iu.test(filename)
+    /^[^/\\\p{Cc}\p{Cs}]+\.(pdf|png|docx|txt|md|markdown)$/iu.test(filename)
   );
 }

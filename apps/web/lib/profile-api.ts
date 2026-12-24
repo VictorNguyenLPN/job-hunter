@@ -1,4 +1,5 @@
 import "server-only";
+import { readOoxmlPackage } from "@docx-editor.dev/core/store";
 import { z, type ZodType } from "zod";
 import { getSession } from "./auth";
 import {
@@ -56,7 +57,7 @@ export function profileAttachment(
     (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
   );
   const extension =
-    /\.(?:pdf|txt|md|json)$/i.exec(filename)?.[0] ?? "";
+    /\.(?:pdf|png|docx|txt|md|markdown|json)$/i.exec(filename)?.[0] ?? "";
   return new Response(body, {
     headers: {
       ...privateHeaders,
@@ -146,6 +147,37 @@ function validateContent(filename: string, content: Buffer) {
   if (format === "pdf") {
     if (!content.subarray(0, 5).equals(Buffer.from("%PDF-"))) {
       throw new ProfileRequestError(415, "Tệp PDF không hợp lệ.");
+    }
+    return;
+  }
+  if (format === "png") {
+    const header = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
+    if (content.length < 33 || !content.subarray(0, 16).equals(header)) {
+      throw new ProfileRequestError(415, "Tệp PNG không hợp lệ.");
+    }
+    const width = content.readUInt32BE(16);
+    const height = content.readUInt32BE(20);
+    if (!width || !height || width * height > 32_000_000) {
+      throw new ProfileRequestError(415, "Kích thước ảnh PNG không hợp lệ.");
+    }
+    return;
+  }
+  if (format === "docx") {
+    const result = readOoxmlPackage(content, {
+      zip: { maxEntries: 512, maxTotalBytes: 24 * 1024 * 1024 },
+      xml: { maxBytes: documentLimitBytes, maxElements: 100_000 },
+    });
+    const main =
+      result.ok && result.package.parts.get(result.package.mainDocumentPart);
+    if (
+      !main ||
+      main.contentType !==
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
+    ) {
+      throw new ProfileRequestError(
+        415,
+        "Tệp Word (.docx) không hợp lệ hoặc quá phức tạp.",
+      );
     }
     return;
   }
