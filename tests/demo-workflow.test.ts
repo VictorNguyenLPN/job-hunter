@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { demoFacts, demoJobs } from "../apps/web/lib/demo-data";
+import { categoryForTitle } from "../apps/web/lib/job-categories";
 import {
   approve,
   createApplication,
@@ -10,6 +11,14 @@ import {
 } from "../apps/web/lib/demo-workflow";
 
 describe("sample application workflow", () => {
+  it("classifies manually entered roles in Vietnamese and English", () => {
+    expect(categoryForTitle("Kỹ sư giao diện")).toBe("frontend");
+    expect(categoryForTitle("KẾ TOÁN tổng hợp")).toBe("finance");
+    expect(categoryForTitle("UI/UX Designer")).toBe("design");
+    expect(categoryForTitle("Web Backend Developer")).toBe("backend");
+    expect(categoryForTitle("Trợ lý điều hành")).toBe("other");
+  });
+
   it("keeps each link outcome and preserves existing drafts when importing duplicates", () => {
     const existing = createApplication(demoJobs[0]);
     const result = importJobs(
