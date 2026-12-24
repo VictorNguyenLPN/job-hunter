@@ -68,7 +68,7 @@ function Discovery() {
   }
   return (
     <section
-      className="border-border space-y-3 border-t pt-4 md:pt-6"
+      className="space-y-(--cell-padding)"
       aria-labelledby="discovery-title"
     >
       <div className="flex items-center justify-between gap-2">
@@ -102,7 +102,7 @@ function Discovery() {
           </Button>
         </div>
       </div>
-      <div className="border-border border-t">
+      <div className="workspace-panel workspace-rows">
         <Disclosure title="Nguồn tìm việc" icon={Globe}>
           <p className="text-muted-foreground text-sm">
             Lần quét mẫu gần nhất 24/12/2026 · 08:30
@@ -111,7 +111,7 @@ function Discovery() {
             {sources.map(([source, coverage]) => (
               <div
                 key={source}
-                className="flex items-baseline justify-between gap-2 py-3 text-sm"
+                className="flex items-baseline justify-between gap-2 py-(--row-padding) text-sm"
               >
                 <dt className="shrink-0 font-medium">{source}</dt>
                 <dd className="text-muted-foreground text-right">{coverage}</dd>
@@ -155,17 +155,17 @@ export function JobSearch() {
     });
   }
   return (
-    <div className="space-y-5 md:space-y-8">
+    <div className="space-y-(--workspace-gap)">
       <form
         onSubmit={filterJobs}
         aria-label="Lọc việc làm mẫu"
-        className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-2 sm:gap-3"
+        className="workspace-panel grid grid-cols-[minmax(0,1fr)_auto] items-end gap-(--row-padding) p-(--panel-padding) sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
       >
-        <div className="min-w-0 space-y-2">
+        <div className="col-span-2 min-w-0 space-y-(--field-gap) sm:col-span-1">
           <Label htmlFor="role">Vị trí</Label>
           <Input id="role" name="role" type="search" placeholder="Frontend" />
         </div>
-        <div className="min-w-0 space-y-2">
+        <div className="min-w-0 space-y-(--field-gap)">
           <Label htmlFor="location">Địa điểm</Label>
           <Input
             id="location"
@@ -181,7 +181,10 @@ export function JobSearch() {
           type="submit"
         />
       </form>
-      <section aria-labelledby="results-heading" className="space-y-4">
+      <section
+        aria-labelledby="results-heading"
+        className="space-y-(--cell-padding)"
+      >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">
             <h2 id="results-heading" className="text-xl font-semibold">
@@ -199,13 +202,13 @@ export function JobSearch() {
           />
         </div>
         {!results.length ? (
-          <p className="text-muted-foreground text-sm">
+          <p className="workspace-panel text-muted-foreground p-(--panel-padding) text-sm">
             {dismissed
               ? "Không có tin đã bỏ qua."
               : "Chưa có việc làm phù hợp. Hãy đổi bộ lọc hoặc dán mô tả công việc."}
           </p>
         ) : (
-          <div className="divide-border border-border divide-y border-t">
+          <div className="workspace-panel workspace-rows">
             {results.map((row) => {
               const { job } = row;
               const match = facts.find(
@@ -232,7 +235,7 @@ export function JobSearch() {
                   </p>
                   {job.url && (
                     <a
-                      className="inline-flex min-h-11 items-center text-sm break-all underline underline-offset-4"
+                      className="inline-flex min-h-(--control-height) items-center text-sm break-all underline underline-offset-4"
                       target="_blank"
                       rel="noreferrer"
                       href={job.url}
