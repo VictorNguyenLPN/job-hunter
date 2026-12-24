@@ -21,7 +21,7 @@ export default async function WorkspaceLayout({
       <main
         tabIndex={-1}
         id="workspace-main"
-        className="mx-auto w-full min-w-0 max-w-(--brand-content-max) space-y-8 px-4 py-6 md:px-6 md:py-10 lg:px-12"
+        className="mx-auto w-full min-w-0 max-w-(--brand-content-max) space-y-5 px-4 pt-3 pb-6 *:mx-auto md:space-y-8 md:px-6 md:py-8 lg:px-12"
       >
         {children}
       </main>
