@@ -2,6 +2,16 @@ import { describe, expect, it } from "vitest";
 import { defaultAppearance, loadAppearance } from "../assets/brand/appearance";
 
 describe("loadAppearance", () => {
+  it("uses the default palette for new visits and keeps a saved Job Hunter palette", () => {
+    const storage = { getItem: () => null, setItem: () => {} };
+
+    expect(loadAppearance(storage).palette).toBe("default");
+    expect(
+      loadAppearance({ ...storage, getItem: () => '{"palette":"job-hunter"}' })
+        .palette,
+    ).toBe("job-hunter");
+  });
+
   it("keeps the saved theme when other preferences are obsolete", () => {
     const appearance = loadAppearance({
       getItem: () =>
