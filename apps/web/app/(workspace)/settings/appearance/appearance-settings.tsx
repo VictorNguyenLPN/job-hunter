@@ -47,7 +47,7 @@ export function AppearanceSettings() {
           label={label}
           description={
             setting === "font" && appearance.font === "openai-sans"
-              ? "Dùng OpenAI Sans đã cài trên thiết bị. Khi máy chưa có font này, ứng dụng hiển thị bằng Geist Sans."
+              ? "Nếu thiết bị chưa có OpenAI Sans, ứng dụng sẽ dùng Geist Sans."
               : undefined
           }
           value={appearance[setting]}

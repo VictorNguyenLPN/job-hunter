@@ -3,7 +3,10 @@ export const appearanceOptions = {
     { id: "light", label: "Sáng", scheme: "light" },
     { id: "dark", label: "Tối", scheme: "dark" },
   ],
-  palette: [{ id: "job-hunter", label: "Job Hunter" }],
+  palette: [
+    { id: "default", label: "Mặc định" },
+    { id: "job-hunter", label: "Job Hunter" },
+  ],
   language: [{ id: "vi", label: "Tiếng Việt" }],
   font: [
     {
@@ -20,7 +23,7 @@ export const appearanceOptions = {
     },
     {
       id: "chatgpt-web",
-      label: "Font hệ thống (ChatGPT web)",
+      label: "Phông hệ thống",
       cssVariable: "--font-chatgpt-web",
       available: true,
     },
@@ -35,7 +38,7 @@ export type Appearance = {
 
 export const defaultAppearance = {
   theme: "light",
-  palette: "job-hunter",
+  palette: "default",
   language: "vi",
   font: "openai-sans",
 } as const satisfies Appearance;
