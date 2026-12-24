@@ -9,7 +9,7 @@ export default async function DeveloperSettingsPage() {
   await requireUser();
 
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading title="Nhà phát triển" />
       <AgentSettings />
     </div>
