@@ -68,7 +68,11 @@ test.skipIf(!origin)(
       return cookie.split(";", 1)[0];
     }
 
-    async function upload(cookie: string, filename: string, content: string) {
+    async function upload(
+      cookie: string,
+      filename: string,
+      content: string | Buffer<ArrayBuffer>,
+    ) {
       const form = new FormData();
       form.set("file", new File([content], filename));
       const response = await request("/api/profile/documents", cookie, {
@@ -195,6 +199,87 @@ test.skipIf(!origin)(
     const bobDownload = await request(`${bobPath}/download`, bob);
     expect(bobDownload.status).toBe(200);
     expect(await bobDownload.text()).toBe("# Bob synthetic project\n");
+    const reader = await request("/profile/README.md", alice);
+    expect(reader.status).toBe(200);
+    expect(await reader.text()).toContain(second.id);
+    const unicodePage = await request("/profile/Ghi%20ch%C3%BA.txt", alice);
+    expect(await unicodePage.text()).toContain(first.id);
+    // Next streams the layout before the page can return notFound().
+    for (const path of [
+      "/profile/README.md?id=" + second.id,
+      "/profile/Ghi%20ch%C3%BA.txt",
+    ]) {
+      const denied = await (await request(path, bob)).text();
+      expect(denied).toContain("noindex");
+      expect(denied).not.toContain("/api/profile/documents/");
+      expect(denied).not.toContain(bobFile.id);
+    }
+    const original = await request(`${secondPath}/download`, alice);
+    const version = original.headers.get("etag");
+    expect(version).toBeTruthy();
+    const edit = {
+      method: "PUT",
+      headers: {
+        "If-Match": version!,
+        "Content-Type": "application/octet-stream",
+      },
+      body: "# Đã sửa\n",
+    };
+    expect((await request(`${secondPath}/content`, bob, edit)).status).toBe(
+      404,
+    );
+    expect((await request(`${secondPath}/content`, alice, edit)).status).toBe(
+      200,
+    );
+    expect((await request(`${secondPath}/content`, alice, edit)).status).toBe(
+      412,
+    );
+    expect(await (await request(`${secondPath}/download`, alice)).text()).toBe(
+      edit.body,
+    );
+    const pdf = await upload(alice, "vinhdanhsinhvien.pdf", "%PDF-1.7\n%%EOF");
+    const pdfPath = `/api/profile/documents/${pdf.id}`;
+    expect((await request("/profile/vinhdanhsinhvien.pdf", alice)).status).toBe(
+      200,
+    );
+    expect((await request(`${pdfPath}/content`, alice, edit)).status).toBe(405);
+    const png = await upload(
+      alice,
+      "ảnh.png",
+      Buffer.from(
+        "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=",
+        "base64",
+      ),
+    );
+    expect(
+      (await request(`/api/profile/documents/${png.id}/content`, alice, edit))
+        .status,
+    ).toBe(405);
+    expect(await (await request(`${pdfPath}/download`, alice)).text()).toBe(
+      "%PDF-1.7\n%%EOF",
+    );
+    for (const filename of ["fake.docx", "fake.png"]) {
+      const form = new FormData();
+      form.set("file", new File(["Invalid content"], filename));
+      const invalidFile = await request("/api/profile/documents", alice, {
+        method: "POST",
+        body: form,
+      });
+      expect(invalidFile.status).toBe(415);
+    }
+    const duplicate = await upload(alice, "README.md", "# Duplicate");
+    const ambiguous = await request("/profile/README.md", alice);
+    expect(await ambiguous.text()).toContain("Chọn tài liệu");
+    const selected = await request(
+      `/profile/README.md?id=${duplicate.id}`,
+      alice,
+    );
+    expect(await selected.text()).toContain(
+      `/api/profile/documents/${duplicate.id}/download`,
+    );
+    const profilePage = await (await request("/profile", alice)).text();
+    expect(profilePage).toContain(`/profile/README.md?id=${second.id}`);
+    expect(profilePage).toContain(`/profile/README.md?id=${duplicate.id}`);
     const renamed = await request(
       firstPath,
       alice,
