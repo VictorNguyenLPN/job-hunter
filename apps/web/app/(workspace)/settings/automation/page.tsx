@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Tự động hóa" };
 export default async function AutomationPage() {
   await requireUser();
   return (
-    <div className="max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading
         title="Tự động hóa"
-        description="Cài đặt mẫu trong phiên này."
+        description="Cài đặt mẫu được lưu trong phiên của tab này."
       />
       <Automation />
     </div>

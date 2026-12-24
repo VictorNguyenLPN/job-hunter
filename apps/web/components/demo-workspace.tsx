@@ -9,23 +9,16 @@ import {
 } from "react";
 import { demoFacts, demoJobs, type Fact } from "@/lib/demo-data";
 import {
+  initialSettings,
+  loadAutomationSettings,
+  type AutomationSettings,
+} from "@/lib/automation-settings";
+import {
   createApplication,
   deliver,
   updateEvidence,
   type Application,
 } from "@/lib/demo-workflow";
-
-const initialSettings = {
-  role: "React",
-  location: "Hà Nội",
-  arrangement: "Tất cả",
-  level: "Thực tập",
-  exclusions: "",
-  paused: false,
-  connected: true,
-  sending: true,
-  tracking: true,
-};
 
 const initialRows = (): Application[] => {
   const rows = demoJobs.slice(0, 3).map((job) => createApplication(job));
@@ -74,11 +67,11 @@ const initialRows = (): Application[] => {
 type Workspace = {
   rows: Application[];
   facts: Fact[];
-  settings: typeof initialSettings;
+  settings: AutomationSettings;
   update: (id: string, change: (row: Application) => Application) => void;
   setRows: (rows: Application[]) => void;
   setFacts: (facts: Fact[]) => void;
-  setSettings: (settings: typeof initialSettings) => void;
+  setSettings: (settings: AutomationSettings) => void;
 };
 const DemoContext = createContext<Workspace | null>(null);
 
@@ -88,11 +81,22 @@ export function useDemo() {
   return state;
 }
 
-export function DemoWorkspace({ children }: { children: ReactNode }) {
+export function DemoWorkspace({
+  accountId,
+  children,
+}: {
+  accountId: string;
+  children: ReactNode;
+}) {
+  const storageKey = "job-hunter:automation:v1:" + accountId;
   const [rows, setRows] = useState(initialRows);
   const [facts, setFacts] = useState(demoFacts);
   const [settings, setSettings] = useState(initialSettings);
   const sending = settings.connected && settings.sending;
+
+  useEffect(() => {
+    setSettings(loadAutomationSettings(storageKey));
+  }, [storageKey]);
 
   useEffect(() => {
     const timers = rows
@@ -123,8 +127,13 @@ export function DemoWorkspace({ children }: { children: ReactNode }) {
     setRows((current) => current.map((row) => updateEvidence(row, next)));
   }
 
-  function changeSettings(next: typeof initialSettings) {
+  function changeSettings(next: AutomationSettings) {
     setSettings(next);
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify(next));
+    } catch {
+      // Keep the current workspace usable when browser storage is unavailable.
+    }
     if (!next.connected || !next.sending) {
       setRows((current) =>
         current.map((row) => deliver(row, row.draft.revision, facts, false)),

@@ -13,7 +13,7 @@ export default async function WorkspaceLayout({
 
   return (
     <WorkspaceFrame sidebar={<WorkspaceSidebar user={user} />}>
-      <DemoWorkspace>
+      <DemoWorkspace key={user.id} accountId={user.id}>
         {children}
       </DemoWorkspace>
     </WorkspaceFrame>
