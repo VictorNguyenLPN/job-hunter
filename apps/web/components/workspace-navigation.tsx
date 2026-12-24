@@ -8,6 +8,7 @@ import {
   LayoutGrid,
   Palette,
   SlidersHorizontal,
+  Workflow,
   Trash2,
   UserRound,
 } from "lucide-react";
@@ -34,6 +35,7 @@ const settingsSections = [
   {
     heading: "Ứng dụng",
     links: [
+      { href: "/settings/automation", label: "Tự động hóa", icon: Workflow },
       { href: "/settings/appearance", label: "Giao diện", icon: Palette },
       {
         href: "/settings/developer",

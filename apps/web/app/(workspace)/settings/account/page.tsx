@@ -30,6 +30,17 @@ export default async function AccountSettingsPage() {
             </dd>
           </div>
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
+            <dt className="font-semibold">Kết nối và quyền</dt>
+            <dd>
+              <Link
+                href="/settings/automation"
+                className="inline-flex min-h-11 items-center rounded-sm text-sm underline underline-offset-4"
+              >
+                Tự động hóa
+              </Link>
+            </dd>
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-3">
             <dt className="font-semibold">Gói mẫu</dt>
             <dd>
               <Link
