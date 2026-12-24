@@ -3,10 +3,14 @@ import {
   FileText,
   Mail,
   MapPin,
+  Menu,
   Moon,
   Sun,
+  X,
 } from "lucide-react";
 import Image from "next/image";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import type {
   Appearance,
   AppearanceSetting,
@@ -163,6 +167,43 @@ function DensityPreview() {
   );
 }
 
+function MotionPreview() {
+  const [open, setOpen] = useState(true);
+
+  return (
+    <div className="flex h-full items-center justify-between gap-(--control-padding) px-(--control-padding)">
+      <div
+        aria-hidden="true"
+        className="bg-card border-border flex h-[calc(var(--control-height)+2rem)] min-w-0 flex-1 overflow-hidden rounded-md border"
+      >
+        <div
+          data-open={open}
+          className="menu-preview bg-sidebar border-border grid w-1/2 shrink-0 place-items-center border-r"
+        >
+          <PreviewMark />
+        </div>
+        <div className="menu-preview-content min-w-0 flex-1 space-y-(--field-gap) p-(--control-padding)">
+          <span className="bg-muted-foreground/40 block h-2 w-1/2 rounded-full" />
+          <span className="bg-border block h-2 w-3/4 rounded-full" />
+          <span className="bg-border block h-2 w-2/3 rounded-full" />
+        </div>
+      </div>
+      <Button
+        variant="outline"
+        className="shrink-0 @max-sm:size-(--icon-button-size) @max-sm:p-0 @sm:w-40"
+        aria-expanded={open}
+        aria-label={open ? "Đóng menu mẫu" : "Mở menu mẫu"}
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+        <span className="hidden @sm:inline">
+          {open ? "Đóng menu" : "Mở menu"}
+        </span>
+      </Button>
+    </div>
+  );
+}
+
 export function AppearancePreview({
   setting,
 }: {
@@ -170,7 +211,7 @@ export function AppearancePreview({
 }) {
   return (
     <div
-      aria-hidden="true"
+      aria-hidden={setting !== "motion"}
       data-appearance-preview={setting}
       className={
         "bg-muted/60 text-muted-foreground border-border/60 @container overflow-hidden rounded-lg border " +
@@ -211,6 +252,7 @@ export function AppearancePreview({
         </div>
       )}
       {setting === "density" && <DensityPreview />}
+      {setting === "motion" && <MotionPreview />}
     </div>
   );
 }

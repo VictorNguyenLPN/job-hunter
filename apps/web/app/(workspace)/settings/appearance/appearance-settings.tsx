@@ -39,8 +39,11 @@ const groups = [
   },
   {
     id: "appearance-layout",
-    title: "Bố cục",
-    fields: [{ setting: "density", label: "Mật độ hiển thị" }],
+    title: "Bố cục và hiệu ứng",
+    fields: [
+      { setting: "density", label: "Mật độ hiển thị" },
+      { setting: "motion", label: "Hiệu ứng" },
+    ],
   },
 ] as const;
 
@@ -70,7 +73,7 @@ const initialControls = `{
     const picker = document.getElementById("appearance-custom-color");
     picker.value = document.documentElement.style.getPropertyValue("--custom-color") || picker.value;
     picker.parentElement.dataset.selected = String(settings.palette === "custom");
-    for (const name of ["density", "font"]) {
+    for (const name of ["density", "font", "motion"]) {
       document.getElementById("appearance-" + name).value = settings[name];
     }
     for (const [name, options] of Object.entries(${JSON.stringify(textSliders)})) {
@@ -321,7 +324,7 @@ function AppearanceSelect({
   label,
   appearance,
 }: {
-  setting: "language" | "font" | "density";
+  setting: "language" | "font" | "density" | "motion";
   label: string;
   appearance: Appearance;
 }) {
@@ -398,7 +401,10 @@ function AppearanceRow({
         />
       )}
       {setting !== "theme" && setting !== "language" && (
-        <AppearancePreview setting={setting} />
+        <AppearancePreview
+          key={setting === "motion" ? appearance.motion : setting}
+          setting={setting}
+        />
       )}
     </div>
   );

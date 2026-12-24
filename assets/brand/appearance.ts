@@ -56,6 +56,11 @@ export const appearanceOptions = {
     { id: "default", label: "Tiêu chuẩn" },
     { id: "comfortable", label: "Thoáng" },
   ],
+  motion: [
+    { id: "none", label: "Không" },
+    { id: "fade", label: "Fade in" },
+    { id: "smooth", label: "Smooth" },
+  ],
 } as const;
 
 type AppearanceOptions = typeof appearanceOptions;
@@ -74,6 +79,7 @@ export const defaultAppearance = {
   fontWeight: "400",
   textSize: "default",
   density: "default",
+  motion: "smooth",
 } as const satisfies Appearance;
 
 export const appearanceStorageKey = "job-hunter:appearance:v1";
@@ -92,7 +98,10 @@ function appearanceRuntime(
       value && typeof value === "object"
         ? (value as Partial<Record<keyof Appearance, unknown>>)
         : {};
-    const saved = preferences;
+    const saved =
+      preferences.motion === "reduced"
+        ? { ...preferences, motion: "none" }
+        : preferences;
     const settings = Object.keys(appearanceOptions) as AppearanceSetting[];
 
     const appearance = Object.fromEntries(
@@ -156,6 +165,7 @@ function appearanceRuntime(
     root.style.setProperty("--app-font-weight", appearance.fontWeight);
     root.dataset.textSize = appearance.textSize;
     root.dataset.density = appearance.density;
+    root.dataset.motion = appearance.motion;
     root.lang = appearance.language;
 
     if (font) {
