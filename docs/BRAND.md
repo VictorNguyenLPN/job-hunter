@@ -39,13 +39,13 @@ The default palette uses these values in the product.
 
 Use the foreground color on the sidebar, cards, secondary controls, and selected items. Informational labels pair the secondary surface with muted text. Both palettes share the success, warning, and destructive colors below.
 
-The **Job Hunter** palette uses these values.
+The **Job Hunter** palette uses these values in **Đầy đủ** mode. The public site uses its own landing page styles.
 
 | Token                                    | Light                 | Dark                  | Use                                             |
 | ---------------------------------------- | --------------------- | --------------------- | ----------------------------------------------- |
 | `background` / `foreground`              | `#FFFFFF` / `#111111` | `#000000` / `#F5F5F5` | Workspace and body text                         |
 | `card` / `card-foreground`               | `#FFFFFF` / `#111111` | `#111111` / `#F5F5F5` | Distinct surfaces such as sign-in or a dialog   |
-| `primary` / `primary-foreground`         | `#111111` / `#FFFFFF` | `#F5F5F5` / `#111111` | Main action                                     |
+| `primary` / `primary-foreground`         | `#8C3F24` / `#FFFFFF` | `#E89A76` / `#111111` | Main action                                     |
 | `secondary` / `secondary-foreground`     | `#EEEEEE` / `#242424` | `#242424` / `#EEEEEE` | Supporting actions                              |
 | `muted` / `muted-foreground`             | `#F5F5F5` / `#525252` | `#181818` / `#A3A3A3` | Quiet surfaces and supporting text              |
 | `accent` / `accent-foreground`           | `#F5EAE5` / `#78361F` | `#251711` / `#F2AB8D` | Selection and low-emphasis highlights           |
@@ -59,7 +59,7 @@ The **Job Hunter** palette uses these values.
 
 ## Layout and typography
 
-- Compose each task on one workspace surface. Group related content with headings, whitespace, and thin dividers. Use a single distinct surface for an independent object such as the CV sheet.
+- Use the product's **Giao diện** page as the reference for workspace layout. Group related content by task and give each group one panel. Keep independent objects such as the CV sheet on their own surface.
 - Center the workspace in a container up to **1264 px** wide. Use horizontal gutters of 16 px on phones, 24 px from 768 px, and 48 px from 1024 px. Use 4, 8, 12, 16, 24, 32, and 48 px as the spacing scale. Use the shared 10 px radius on controls and panels.
 - Start with one column. At 1024 px and above, a document workspace can use a main content column and a 280–320 px side column for context and actions. Keep the same content and keyboard reading order when the columns stack.
 - The product app defaults to **OpenAI Sans** from the device's installed fonts. It uses **Geist Sans** when OpenAI Sans is unavailable. The official website uses Geist for its base interface font. Both builds serve Geist 1.8.0 with Vietnamese glyphs and weights 100 through 900. Use sentence case and check Vietnamese diacritics at each size. Keep the CV preview and exported content styled by the CV template. [Geist release](https://github.com/vercel/geist-font/releases/tag/1.8.0) · [Font license](../assets/brand/fonts/geist/OFL.txt)
@@ -81,6 +81,16 @@ The **Job Hunter** palette uses these values.
 - Keep the core action and its state visible at mobile widths. Use the `ring` token for a visible keyboard focus indicator with an offset. Use a 44 × 44 px touch area for primary controls, meaningful accessible names for icon controls, and the user's reduced-motion preference for transitions.
 - Apply WCAG 2.2 AA. Verify text at 4.5:1 for normal text and 3:1 for large text. Check 3:1 for required control boundaries and indicators against adjacent colors, and verify pointer targets and focus visibility. [Text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) · [Control contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) · [Target size](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) · [Focus visibility](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)
 
+### Workspace sections
+
+Use the shared styles in [the product stylesheet](../apps/web/app/globals.css) for signed-in pages, authentication forms, and dialogs.
+
+- Place the page title and its primary action above the content. Put each section heading above its panel, with related actions on the same line when space allows. Use `--workspace-gap` between sections and `--cell-padding` between the heading and panel.
+- Use `workspace-panel` for the card surface, thin border, 10 px radius, and subtle shadow. Use `workspace-rows` for inset dividers and horizontal padding in a group of rows. Use `--panel-padding` for standalone forms and empty states. Tables can extend to the panel edges.
+- In list and table rows, use `row-icon` to align leading icons at the active density. Tint the background with the icon color when the title has secondary text. Use `bg-transparent` for a title alone.
+- Align each setting's label and optional description on the left and the control on the right. Stack long fields when the panel is narrow. Place previews and sliders below the label. Use `--cell-padding` for setting rows and `--row-padding` for compact lists.
+- Keep the main action visible on phones. Use labeled icon buttons for familiar actions and show the full text when a row expands. Allow descriptions, evidence, and messages to wrap. Respect the active palette, text size, weight, density, and motion across the product.
+
 ## Screen patterns
 
 | Flow                       | Content and action                                                                                                                                                                                                                           |
@@ -96,14 +106,20 @@ The **Job Hunter** palette uses these values.
 
 ## Appearance preferences
 
-[appearance.ts](../assets/brand/appearance.ts) defines the option lists and defaults for theme, palette, language, and font. Render controls from those lists even when a list contains one option. Persist stable IDs together under `job-hunter:appearance:v1` in browser storage. On read, resolve each saved ID against the available options so a removed or disabled option resets only its own setting.
+[appearance.ts](../assets/brand/appearance.ts) defines the option lists and defaults. Render controls from those lists even when a list contains one option. Persist stable IDs together under `job-hunter:appearance:v1` in browser storage. On read, resolve each saved ID against the available options so a removed or disabled option resets only its own setting.
 
-| Preference | Default       | How to extend                                                                                                                                                                             |
-| ---------- | ------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Theme      | `light`       | Add an option with a display label and its light or dark color scheme.                                                                                                                    |
-| Palette    | `default`     | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. Keep saved `job-hunter` selections.                                           |
-| Language   | `vi`          | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting.                                                                    |
-| Font       | `openai-sans` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it. |
+| Preference   | Default       | How to extend                                                                                                                                                                                                                                                               |
+| ------------ | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Theme        | `light`       | Add an option with a display label and its light or dark color scheme.                                                                                                                                                                                                      |
+| Palette      | `default`     | Add its ID to the palette list and define the matching `data-palette` CSS selectors for both color schemes. Keep saved `job-hunter` selections. Store a validated six-digit hex value in `customColor` for the custom picker.                                               |
+| Palette mode | `full`        | Use `data-palette-mode` on the document and theme previews. **Đơn giản** (`normal`) colors primary actions, selected controls, text selection, and focus. **Đầy đủ** (`full`) also tints surfaces, dividers, and navigation. Keep status colors independent of the palette. |
+| Language     | `vi`          | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting.                                                                                                                                                      |
+| Font         | `openai-sans` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it.                                                                                   |
+| Weight       | `400`         | Use 50-unit steps from 200 to 600 for body text. Derive medium and semibold weights from the selected base. Scale Lucide strokes from 1.5 to 2.5, with 2 at weight 400.                                                                                                     |
+| Text size    | `default`     | Scale interface text with the shared type tokens. Keep the CV template's own typography.                                                                                                                                                                                    |
+| Density      | `default`     | Use the same spacing and control tokens for live components, previews, and loading states. Minimum control heights are 44, 46, 48, and 52 px from narrow to comfortable. Preserve 44 px touch targets.                                                                      |
+| Motion       | `smooth`      | Apply the selected motion to menus and previews. Honor the system preference for reduced motion.                                                                                                                                                                            |
+| Motion priority | `performance` | Group the priority with motion and share one preview. **Độ mượt** shortens transitions and limits secondary animations. **Nhiều hiệu ứng** adds feedback to controls, lists, and loading states. Disable the priority control when motion is off and retain the selected value. |
 
 ## Next.js setup
 
