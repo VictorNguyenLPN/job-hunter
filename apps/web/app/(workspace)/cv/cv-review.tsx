@@ -8,6 +8,7 @@ import { useDemo } from "@/components/demo-workspace";
 import { PageHeading } from "@/components/page-heading";
 import { Disclosure } from "@/components/ui/disclosure";
 import { Button } from "@/components/ui/button";
+import { agentOptions, loadAgentPreferences } from "@/lib/agent-preferences";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -17,6 +18,7 @@ import {
   blocker,
   channels,
   cvSources,
+  draftFromEvidence,
   revise,
   type Application,
   type Draft,
@@ -27,7 +29,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
   const { facts, update } = useDemo();
   const { draft, job } = row;
   const [cv, setCv] = useState(draft.cv);
-  const [proposal, setProposal] = useState("");
+  const [proposal, setProposal] = useState<{ text: string; model: string }>();
   const [channel, setChannel] = useState(draft.channel);
   const [error, setError] = useState("");
   const manual = job.type === "Tự nhập";
@@ -89,7 +91,7 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
             value={evidenceId}
             onChange={(event) => {
               setEvidenceId(event.target.value);
-              setProposal("");
+              setProposal(undefined);
             }}
           >
             <option value="">Chưa có bằng chứng</option>
@@ -121,33 +123,36 @@ function CvEditor({ row, onClose }: { row: Application; onClose: () => void }) {
         <Button
           variant="outline"
           disabled={!sources.length}
-          onClick={() =>
-            setProposal(
-              sources.map((f) => f.title + " · " + f.excerpt).join("\n\n"),
-            )
-          }
+          onClick={() => {
+            const { model } = loadAgentPreferences();
+            setProposal({
+              text: draftFromEvidence(sources, model),
+              model: agentOptions.model.find((option) => option.id === model)!
+                .label,
+            });
+          }}
         >
           Viết lại từ hồ sơ mẫu
         </Button>
         {proposal && (
           <div className="bg-muted space-y-(--row-padding) rounded-lg p-(--cell-padding)">
             <h3 className="text-sm font-medium">
-              Đề xuất từ thông tin đã xác nhận
+              Đề xuất từ thông tin đã xác nhận · {proposal.model}
             </h3>
             <p className="text-sm whitespace-pre-wrap break-words">
-              {proposal}
+              {proposal.text}
             </p>
             <div className="flex flex-wrap gap-2">
               <Button
                 variant="outline"
                 onClick={() => {
-                  setCv(proposal);
-                  setProposal("");
+                  setCv(proposal.text);
+                  setProposal(undefined);
                 }}
               >
                 Áp dụng
               </Button>
-              <Button variant="ghost" onClick={() => setProposal("")}>
+              <Button variant="ghost" onClick={() => setProposal(undefined)}>
                 Giữ bản hiện tại
               </Button>
             </div>

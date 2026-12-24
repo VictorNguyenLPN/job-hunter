@@ -5,6 +5,7 @@ import {
   type Fact,
   type Job,
 } from "./demo-data";
+import { agentOptions, type AgentPreferences } from "./agent-preferences";
 
 export const channels = [
   "Gmail",
@@ -81,13 +82,30 @@ export function cvSources(job: Job, facts: Fact[]) {
   );
 }
 
-export function createApplication(job: Job, facts = demoFacts): Application {
+export function draftFromEvidence(
+  evidence: Fact[],
+  model: AgentPreferences["model"],
+) {
+  const detailed = model === "gemini-3.1-pro-preview";
+  return evidence
+    .map(
+      ({ title, excerpt, source }) =>
+        (detailed ? title + " · " + source : title) + "\n" + excerpt,
+    )
+    .join("\n\n");
+}
+
+export function createApplication(
+  job: Job,
+  facts = demoFacts,
+  model: AgentPreferences["model"] = agentOptions.model[0].id,
+): Application {
   const evidence = cvSources(job, facts);
   return {
     job,
     draft: {
       revision: 1,
-      cv: evidence.map((f) => f.title + "\n" + f.excerpt).join("\n\n"),
+      cv: draftFromEvidence(evidence, model),
       channel: job.channel,
       destination: job.destination,
       subject: "Ứng tuyển " + job.title + " – " + demoCandidate.name,
@@ -112,6 +130,7 @@ export function importJobs(
   current: Application[],
   input: string,
   facts = demoFacts,
+  model?: AgentPreferences["model"],
 ) {
   const applications = [...current];
   const urls = input
@@ -127,7 +146,7 @@ export function importJobs(
       return { url, result: "Đã đóng" };
     const job = demoJobs.find((j) => j.url === key);
     if (!job) return { url, result: "Cần mô tả" };
-    applications.unshift(createApplication(job, facts));
+    applications.unshift(createApplication(job, facts, model));
     return { url, result: "Đã nhập", id: job.id };
   });
   return { applications, outcomes };

@@ -19,6 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
+import { loadAgentPreferences } from "@/lib/agent-preferences";
 import {
   channels,
   createApplication,
@@ -40,7 +41,12 @@ export function JobImport() {
 
   function addLinks(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const result = importJobs(rows, links.current!.value, facts);
+    const result = importJobs(
+      rows,
+      links.current!.value,
+      facts,
+      loadAgentPreferences().model,
+    );
     setLinkError(result.outcomes.length ? "" : "Nhập ít nhất một liên kết.");
     setOutcomes(result.outcomes);
     setRows(result.applications);
@@ -88,6 +94,7 @@ export function JobImport() {
         question: read("question") || undefined,
       },
       facts,
+      loadAgentPreferences().model,
     );
     setRows([row, ...rows]);
     if (url)

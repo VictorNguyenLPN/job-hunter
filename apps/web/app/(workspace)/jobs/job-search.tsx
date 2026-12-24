@@ -46,7 +46,7 @@ function Discovery() {
     settings.location || "Mọi địa điểm",
   ].join(" · ");
   function scan() {
-    const { search } = loadAgentPreferences();
+    const { model, search } = loadAgentPreferences();
     const provider = agentOptions.search.find((option) => option.id === search);
     const found = demoJobs.filter(
       (job) =>
@@ -54,7 +54,7 @@ function Discovery() {
         matchesDiscovery(job, settings, search),
     );
     setRows([
-      ...found.map((job) => createApplication(job, facts)),
+      ...found.map((job) => createApplication(job, facts, model)),
       ...rows,
     ]);
     setResult(
