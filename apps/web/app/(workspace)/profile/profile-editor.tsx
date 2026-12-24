@@ -18,13 +18,15 @@ import { MutationFeedback, useProfileMutation } from "./profile-mutation";
 export function ProfileEditor({
   profile,
   accountName,
+  startEditing,
 }: {
   profile?: Profile;
   accountName: string;
+  startEditing: boolean;
 }) {
   const [name, setName] = useState(profile?.name ?? accountName);
   const [summary, setSummary] = useState(profile?.summary ?? "");
-  const [editing, setEditing] = useState(!profile);
+  const [editing, setEditing] = useState(!profile || startEditing);
   const { pending, feedback, mutate } = useProfileMutation();
 
   async function save(event: FormEvent<HTMLFormElement>) {
