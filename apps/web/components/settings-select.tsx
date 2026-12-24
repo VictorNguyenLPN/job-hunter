@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { Select } from "@/components/ui/select";
 
 export function SettingsSelect({
   id,
@@ -14,7 +14,7 @@ export function SettingsSelect({
   description?: string;
 }) {
   return (
-    <div className="border-border grid gap-3 border-b py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,14rem)] sm:items-center">
+    <div className="border-border grid gap-3 border-b py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,16rem)] sm:items-center">
       <div className="min-w-0 space-y-1">
         <Label htmlFor={id}>{label}</Label>
         {description && (
@@ -23,13 +23,10 @@ export function SettingsSelect({
           </p>
         )}
       </div>
-      <select
+      <Select
         id={id}
         aria-describedby={description ? `${id}-description` : undefined}
-        className={cn(
-          "border-input bg-background min-h-11 w-full min-w-0 rounded-lg border px-3 text-sm",
-          className,
-        )}
+        className={className}
         {...props}
       />
     </div>
