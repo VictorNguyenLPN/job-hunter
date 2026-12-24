@@ -61,6 +61,10 @@ export const appearanceOptions = {
     { id: "fade", label: "Fade in" },
     { id: "smooth", label: "Smooth" },
   ],
+  motionPriority: [
+    { id: "performance", label: "Độ mượt" },
+    { id: "effects", label: "Nhiều hiệu ứng" },
+  ],
 } as const;
 
 type AppearanceOptions = typeof appearanceOptions;
@@ -80,6 +84,7 @@ export const defaultAppearance = {
   textSize: "default",
   density: "default",
   motion: "smooth",
+  motionPriority: "performance",
 } as const satisfies Appearance;
 
 export const appearanceStorageKey = "job-hunter:appearance:v1";
@@ -166,6 +171,7 @@ function appearanceRuntime(
     root.dataset.textSize = appearance.textSize;
     root.dataset.density = appearance.density;
     root.dataset.motion = appearance.motion;
+    root.dataset.motionPriority = appearance.motionPriority;
     root.lang = appearance.language;
 
     if (font) {

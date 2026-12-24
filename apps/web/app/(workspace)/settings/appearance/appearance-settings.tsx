@@ -51,6 +51,8 @@ const themeIcons = { light: Sun, dark: Moon, system: Monitor };
 export const appearanceDescriptions = {
   density: "Điều chỉnh kích thước điều khiển và khoảng cách giữa các mục.",
   font: "Nếu thiết bị chưa có OpenAI Sans, ứng dụng sẽ dùng Geist Sans.",
+  motionPriority:
+    "Giảm chuyển động phụ hoặc thêm hiệu ứng cho nút bấm và danh sách.",
 };
 const textSliders = {
   fontWeight: appearanceOptions.fontWeight,
@@ -73,9 +75,10 @@ const initialControls = `{
     const picker = document.getElementById("appearance-custom-color");
     picker.value = document.documentElement.style.getPropertyValue("--custom-color") || picker.value;
     picker.parentElement.dataset.selected = String(settings.palette === "custom");
-    for (const name of ["density", "font", "motion"]) {
+    for (const name of ["density", "font", "motion", "motionPriority"]) {
       document.getElementById("appearance-" + name).value = settings[name];
     }
+    document.getElementById("appearance-motionPriority").disabled = settings.motion === "none";
     for (const [name, options] of Object.entries(${JSON.stringify(textSliders)})) {
       const selected = options.find(option => option.id === settings[name]);
       const slider = document.getElementById("appearance-" + name);
@@ -324,13 +327,13 @@ function AppearanceSelect({
   label,
   appearance,
 }: {
-  setting: "language" | "font" | "density" | "motion";
+  setting: "language" | "font" | "density" | "motion" | "motionPriority";
   label: string;
   appearance: Appearance;
 }) {
   const id = `appearance-${setting}`;
   const description =
-    setting === "density" || setting === "font"
+    setting === "density" || setting === "font" || setting === "motionPriority"
       ? appearanceDescriptions[setting]
       : undefined;
   const showDescription =
@@ -352,6 +355,7 @@ function AppearanceSelect({
       )}
       <Select
         id={id}
+        disabled={setting === "motionPriority" && appearance.motion === "none"}
         aria-describedby={showDescription ? `${id}-description` : undefined}
         className="bg-muted/30 border-input/90 col-start-2 row-start-1 disabled:cursor-not-allowed disabled:opacity-50 @md:aria-[describedby]:row-span-2"
         value={appearance[setting]}
@@ -381,7 +385,7 @@ function AppearanceRow({
   label,
   appearance,
 }: {
-  setting: Exclude<AppearanceSetting, "paletteMode">;
+  setting: Exclude<AppearanceSetting, "paletteMode" | "motionPriority">;
   label: string;
   appearance: Appearance;
 }) {
@@ -400,9 +404,20 @@ function AppearanceRow({
           appearance={appearance}
         />
       )}
+      {setting === "motion" && (
+        <AppearanceSelect
+          setting="motionPriority"
+          label="Ưu tiên"
+          appearance={appearance}
+        />
+      )}
       {setting !== "theme" && setting !== "language" && (
         <AppearancePreview
-          key={setting === "motion" ? appearance.motion : setting}
+          key={
+            setting === "motion"
+              ? `${appearance.motion}-${appearance.motionPriority}`
+              : setting
+          }
           setting={setting}
         />
       )}

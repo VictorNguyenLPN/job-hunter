@@ -207,7 +207,10 @@ function MotionPreview() {
 export function AppearancePreview({
   setting,
 }: {
-  setting: Exclude<AppearanceSetting, "theme" | "language" | "paletteMode">;
+  setting: Exclude<
+    AppearanceSetting,
+    "theme" | "language" | "paletteMode" | "motionPriority"
+  >;
 }) {
   return (
     <div
