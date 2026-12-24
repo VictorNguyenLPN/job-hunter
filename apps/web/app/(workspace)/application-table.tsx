@@ -39,14 +39,14 @@ const columns = [
   "Thao tác",
 ];
 const cell =
-  "min-w-0 wrap-anywhere @3xl:table-cell @3xl:px-3 @3xl:py-4 @3xl:align-middle";
+  "min-w-0 px-(--row-padding) wrap-anywhere @3xl:table-cell @3xl:py-(--cell-padding) @3xl:align-middle";
 const checkbox = "size-4 accent-primary";
 
 function PackagePreview({ row }: { row: Application }) {
   const { draft, job } = row;
   return (
     <details className="group">
-      <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium underline underline-offset-4">
+      <summary className="inline-flex min-h-(--control-height) cursor-pointer items-center text-sm font-medium underline underline-offset-4">
         Xem hồ sơ bản {draft.revision}
       </summary>
       <div className="space-y-3 text-sm break-words">
@@ -124,9 +124,12 @@ export function ApplicationTable() {
     dialog.current?.close();
   }
   return (
-    <section aria-labelledby="applications-heading" className="space-y-4">
+    <section
+      aria-labelledby="applications-heading"
+      className="space-y-(--cell-padding)"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-baseline gap-2 sm:gap-3">
+        <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
           <h2
             id="applications-heading"
             className="text-xl font-semibold whitespace-nowrap"
@@ -134,7 +137,7 @@ export function ApplicationTable() {
             Đơn ứng tuyển
             <span className="sm:hidden"> ({filtered.length})</span>
           </h2>
-          <p role="status" className="text-muted-foreground truncate text-sm">
+          <p role="status" className="text-muted-foreground text-sm">
             <span className="hidden sm:inline">
               {filtered.length} đơn{readyCount > 0 && " · "}
             </span>
@@ -144,14 +147,14 @@ export function ApplicationTable() {
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <div className="relative min-w-0 flex-1 sm:w-64">
             <Search
-              className="text-muted-foreground pointer-events-none absolute top-3.5 left-3 size-4"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) size-4 -translate-y-1/2"
               aria-hidden="true"
             />
             <Input
               type="search"
               aria-label="Tìm đơn ứng tuyển"
               placeholder="Vị trí, công ty"
-              className="pl-10 text-sm"
+              className="pl-[calc(var(--control-padding)+1.75rem)] text-sm"
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -176,9 +179,9 @@ export function ApplicationTable() {
       <div
         id="application-filters"
         hidden={!showFilters}
-        className="bg-muted rounded-lg p-3"
+        className="workspace-panel p-(--cell-padding)"
       >
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-(--row-padding) sm:grid-cols-2">
           <Select
             aria-label="Lọc trạng thái"
             value={filter}
@@ -209,7 +212,7 @@ export function ApplicationTable() {
         </div>
       </div>
       {chosen.length > 0 && (
-        <div className="bg-muted flex items-center justify-between gap-2 rounded-lg p-3">
+        <div className="workspace-panel flex flex-wrap items-center justify-between gap-2 p-(--cell-padding)">
           <span className="min-w-0 text-sm">
             {chosen.length} đã chọn · {eligible.length} có thể duyệt
           </span>
@@ -239,7 +242,7 @@ export function ApplicationTable() {
         </TextPreview>
       )}
       {filtered.length === 0 ? (
-        <div className="border-border space-y-2 border-y py-6">
+        <div className="workspace-panel space-y-(--row-padding) p-(--panel-padding)">
           <p className="text-muted-foreground text-sm">Không có đơn phù hợp.</p>
           <Button
             variant="outline"
@@ -252,21 +255,21 @@ export function ApplicationTable() {
           </Button>
         </div>
       ) : (
-        <div className="@container">
+        <div className="workspace-panel @container">
           <table
             aria-label="Đơn ứng tuyển"
             className="block w-full text-left text-sm @3xl:table @3xl:table-fixed"
           >
-            <thead className="bg-muted text-muted-foreground block rounded-lg text-xs @3xl:table-header-group">
+            <thead className="bg-muted/60 text-muted-foreground block rounded-t-lg text-xs @3xl:table-header-group">
               <tr className="flex items-center @3xl:table-row">
                 {columns.map((title, index) => (
                   <th
                     key={title}
                     scope="col"
-                    className="hidden px-3 py-2 font-medium first:w-11 first:rounded-l-lg first:p-0 last:w-24 last:rounded-r-lg last:text-center @max-3xl:first:block @max-3xl:nth-2:block @3xl:table-cell @3xl:nth-2:w-[31%] @3xl:nth-3:w-[16%] @3xl:nth-4:w-[20%]"
+                    className="hidden px-(--row-padding) py-2 font-medium first:w-(--icon-button-size) first:rounded-tl-lg first:p-0 last:w-[calc(2*var(--icon-button-size)+0.5rem)] last:rounded-tr-lg last:text-center @max-3xl:first:block @max-3xl:nth-2:block @3xl:table-cell @3xl:nth-2:w-[31%] @3xl:nth-3:w-[16%] @3xl:nth-4:w-[20%]"
                   >
                     {index === 0 ? (
-                      <label className="grid size-11 cursor-pointer place-items-center">
+                      <label className="grid size-(--icon-button-size) cursor-pointer place-items-center">
                         <input
                           type="checkbox"
                           className={checkbox}
@@ -295,7 +298,7 @@ export function ApplicationTable() {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-border block divide-y @3xl:table-row-group">
+            <tbody className="divide-border border-border block divide-y border-t @3xl:table-row-group">
               {filtered.map((row) => {
                 const { job, draft, status } = row;
                 const href = "/cv?job=" + job.id;
@@ -307,9 +310,9 @@ export function ApplicationTable() {
                 );
                 return (
                   <Fragment key={job.id}>
-                    <tr className="grid grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-start gap-y-1 py-3 @3xl:table-row">
+                    <tr className="grid grid-cols-[var(--icon-button-size)_minmax(0,1fr)_var(--icon-button-size)] items-start gap-y-1 py-(--row-padding) @3xl:table-row">
                       <td className="block @3xl:table-cell">
-                        <label className="grid size-11 cursor-pointer place-items-center">
+                        <label className="grid size-(--icon-button-size) cursor-pointer place-items-center">
                           <input
                             className={checkbox}
                             type="checkbox"
@@ -458,7 +461,7 @@ export function ApplicationTable() {
                     {open && (
                       <tr className="block @3xl:table-row">
                         <td colSpan={6} className="block @3xl:table-cell">
-                          <div className="bg-muted space-y-3 rounded-lg p-4 sm:p-6">
+                          <div className="bg-muted/50 space-y-(--row-padding) p-(--panel-padding)">
                             <dl className="grid gap-4 text-sm break-words sm:grid-cols-2 @3xl:grid-cols-3">
                               <div className="space-y-1">
                                 <dt className="text-muted-foreground text-xs">
