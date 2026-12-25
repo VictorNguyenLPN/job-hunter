@@ -1,99 +1,18 @@
 "use client";
 
-import {
-  CircleAlert,
-  Eye,
-  EyeOff,
-  LockKeyhole,
-  Mail,
-  UserRound,
-} from "@/components/ui/icons";
+import { CircleAlert, Mail, UserRound } from "@/components/ui/icons";
 import { useRef, useState, type FormEvent } from "react";
 import { z } from "zod/mini";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PasswordField } from "@/components/ui/password-field";
 import { authClient } from "@/lib/auth-client";
-import {
-  accountNameLimit,
-  accountPasswordMaxLength,
-  accountPasswordMinLength,
-} from "@/lib/auth-fields.mts";
+import { accountNameLimit } from "@/lib/auth-fields.mts";
 
-const fieldIcon = "input-icon";
 const emailSchema = z.email();
 const emailRequiredMessage = "Nhập địa chỉ email.";
 const emailFormatMessage = "Nhập email đúng định dạng, ví dụ ban@example.com.";
-
-function PasswordField({
-  id,
-  signingUp,
-}: {
-  id: "password" | "password-confirmation";
-  signingUp: boolean;
-}) {
-  const [showPassword, setShowPassword] = useState(false);
-  const [passwordTooShort, setPasswordTooShort] = useState(false);
-  const confirmation = id === "password-confirmation";
-  const visibilityLabel = confirmation ? "mật khẩu xác nhận" : "mật khẩu";
-  const showRequirements = signingUp && !confirmation;
-
-  return (
-    <div className="space-y-(--field-gap)">
-      <Label htmlFor={id}>
-        {confirmation ? "Nhập lại mật khẩu" : "Mật khẩu"}
-      </Label>
-      <div className="relative">
-        <LockKeyhole aria-hidden="true" className={fieldIcon} />
-        <Input
-          id={id}
-          name={id}
-          type={showPassword ? "text" : "password"}
-          autoComplete={signingUp ? "new-password" : "current-password"}
-          className="pr-[calc(var(--button-height)+0.25rem)]"
-          aria-describedby={
-            showRequirements ? "password-requirements" : undefined
-          }
-          onChange={
-            showRequirements
-              ? (event) => {
-                  const { length } = event.currentTarget.value;
-                  setPasswordTooShort(
-                    length > 0 && length < accountPasswordMinLength,
-                  );
-                }
-              : undefined
-          }
-          minLength={signingUp ? accountPasswordMinLength : undefined}
-          maxLength={accountPasswordMaxLength}
-          required
-        />
-        <Button
-          size="icon"
-          variant="ghost"
-          className="text-muted-foreground absolute inset-y-0 right-0.5 my-auto focus-visible:-outline-offset-2"
-          aria-controls={id}
-          aria-label={`${showPassword ? "Ẩn" : "Hiện"} ${visibilityLabel}`}
-          onClick={() => setShowPassword((visible) => !visible)}
-        >
-          {showPassword ? (
-            <EyeOff aria-hidden="true" />
-          ) : (
-            <Eye aria-hidden="true" />
-          )}
-        </Button>
-      </div>
-      {showRequirements && (
-        <p
-          id="password-requirements"
-          className={`text-xs ${passwordTooShort ? "text-destructive" : "text-muted-foreground"}`}
-        >
-          Ít nhất {accountPasswordMinLength} ký tự.
-        </p>
-      )}
-    </div>
-  );
-}
 
 export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
   const [pending, setPending] = useState(false);
@@ -167,7 +86,7 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
         <div className="space-y-(--field-gap)">
           <Label htmlFor="name">Họ và tên</Label>
           <div className="relative">
-            <UserRound aria-hidden="true" className={fieldIcon} />
+            <UserRound aria-hidden="true" className="input-icon" />
             <Input
               id="name"
               name="name"
@@ -181,7 +100,7 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       <div className="space-y-(--field-gap)">
         <Label htmlFor="email">Email</Label>
         <div className="relative">
-          <Mail aria-hidden="true" className={fieldIcon} />
+          <Mail aria-hidden="true" className="input-icon" />
           <Input
             ref={emailInput}
             id="email"
@@ -218,8 +137,19 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           </p>
         )}
       </div>
-      <PasswordField id="password" signingUp={signingUp} />
-      {signingUp && <PasswordField id="password-confirmation" signingUp />}
+      <PasswordField
+        id="password"
+        label="Mật khẩu"
+        newPassword={signingUp}
+        showRequirements={signingUp}
+      />
+      {signingUp && (
+        <PasswordField
+          id="password-confirmation"
+          label="Nhập lại mật khẩu"
+          newPassword
+        />
+      )}
       {error && (
         <p
           className="border-destructive/20 bg-destructive/10 text-destructive flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm"
@@ -229,11 +159,7 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           {error}
         </p>
       )}
-      <Button
-        type="submit"
-        disabled={pending}
-        className="w-full"
-      >
+      <Button type="submit" disabled={pending} className="w-full">
         {signingUp
           ? pending
             ? "Đang đăng ký…"
