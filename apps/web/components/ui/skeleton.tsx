@@ -44,7 +44,7 @@ export function SkeletonButton({
       )}
     >
       <span>
-        {icon && <span className="size-4 shrink-0" />}
+        {icon && <span className="size-(--icon-size) shrink-0" />}
         {children}
       </span>
     </Button>

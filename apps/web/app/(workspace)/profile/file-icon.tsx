@@ -7,7 +7,7 @@ import {
   FileSpreadsheet,
   FileText,
   FileType2,
-} from "lucide-react";
+} from "@/components/ui/icons";
 
 export function fileIcon(filename: string) {
   const extension = filename.match(/\.([a-z0-9]+)$/i)?.[1].toLowerCase();
@@ -52,5 +52,10 @@ export function fileIcon(filename: string) {
 
 export function FileIcon({ filename }: { filename: string }) {
   const { icon: Icon, color } = fileIcon(filename);
-  return <Icon aria-hidden="true" className={`size-5 shrink-0 ${color}`} />;
+  return (
+    <Icon
+      aria-hidden="true"
+      className={`size-(--icon-size-lg) shrink-0 ${color}`}
+    />
+  );
 }

@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "@/components/ui/icons";
 import type { ReactNode } from "react";
 
 export function TextPreview({ children }: { children: ReactNode }) {
@@ -8,7 +8,7 @@ export function TextPreview({ children }: { children: ReactNode }) {
         {children}
         <ChevronDown
           aria-hidden="true"
-          className="text-muted-foreground size-4 shrink-0 group-open:rotate-180"
+          className="text-muted-foreground shrink-0 group-open:rotate-180"
         />
       </summary>
     </details>

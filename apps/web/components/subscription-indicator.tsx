@@ -1,7 +1,7 @@
 "use client";
 
 import * as Popover from "@radix-ui/react-popover";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight } from "@/components/ui/icons";
 import Link from "next/link";
 import { subscriptionPlans } from "@/lib/subscription-plans";
 import { cn } from "@/lib/utils";
@@ -76,7 +76,7 @@ export function SubscriptionIndicator({
               className="hover:text-accent-foreground flex min-h-(--control-height) items-center justify-between gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline"
             >
               Xem mức sử dụng{" "}
-              <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+              <ArrowRight aria-hidden="true" className="shrink-0" />
             </Link>
           </Popover.Close>
         </div>

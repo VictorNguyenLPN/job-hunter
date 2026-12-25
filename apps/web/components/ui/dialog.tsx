@@ -1,4 +1,4 @@
-import { X } from "lucide-react";
+import { X } from "@/components/ui/icons";
 import { useId, type ReactNode, type RefObject } from "react";
 import { IconButton } from "./icon-button";
 

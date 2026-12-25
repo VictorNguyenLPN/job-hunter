@@ -11,7 +11,7 @@ import {
   Search,
   SlidersHorizontal,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { useDemo } from "@/components/demo-workspace";
 import { StatusLabel } from "@/components/status-label";
 import { Button } from "@/components/ui/button";
@@ -147,7 +147,7 @@ export function ApplicationTable() {
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <div className="relative min-w-0 flex-1 sm:w-64">
             <Search
-              className="text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) size-4 -translate-y-1/2"
+              className="text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) -translate-y-1/2"
               aria-hidden="true"
             />
             <Input
@@ -416,10 +416,7 @@ export function ApplicationTable() {
                                 title="Cần xem lại"
                                 className="text-warning-foreground"
                               >
-                                <CircleAlert
-                                  className="size-4"
-                                  aria-hidden="true"
-                                />
+                                <CircleAlert aria-hidden="true" />
                                 <span className="sr-only">Cần xem lại</span>
                               </span>
                             )}
@@ -476,10 +473,7 @@ export function ApplicationTable() {
                                       className="inline-flex items-center gap-1 underline underline-offset-4"
                                     >
                                       {job.source}
-                                      <ArrowUpRight
-                                        aria-hidden="true"
-                                        className="size-4"
-                                      />
+                                      <ArrowUpRight aria-hidden="true" />
                                     </a>
                                   ) : (
                                     job.source

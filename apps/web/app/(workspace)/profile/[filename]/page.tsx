@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft } from "@/components/ui/icons";
 import { PageHeading } from "@/components/page-heading";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/lib/auth";

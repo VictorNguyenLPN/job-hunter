@@ -8,7 +8,7 @@ import {
   Paperclip,
   Mail,
   Trash2,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { useRef } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { IconButton } from "@/components/ui/icon-button";
@@ -135,7 +135,7 @@ export function CvActions({
         {draft.channel === "Gmail" && (
           <p className="flex items-start gap-2 font-medium">
             <Mail
-              className="text-muted-foreground mt-0.5 size-4 shrink-0"
+              className="text-muted-foreground mt-0.5 shrink-0"
               aria-hidden="true"
             />
             {draft.subject}
@@ -151,7 +151,7 @@ export function CvActions({
           </div>
         )}
         <p className="text-muted-foreground flex items-center gap-2 text-xs">
-          <Paperclip aria-hidden="true" className="size-4" />
+          <Paperclip aria-hidden="true" />
           CV bản {draft.revision} (PDF)
         </p>
       </div>

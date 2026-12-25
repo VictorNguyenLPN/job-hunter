@@ -20,11 +20,11 @@ import {
   Stethoscope,
   Truck,
   UsersRound,
-  type LucideIcon,
-} from "lucide-react";
+  type AppIcon,
+} from "@/components/ui/icons";
 import type { JobCategory } from "@/lib/job-categories";
 
-export const jobIcons: Record<JobCategory, LucideIcon> = {
+export const jobIcons: Record<JobCategory, AppIcon> = {
   frontend: PanelsTopLeft,
   backend: Server,
   fullstack: Layers,

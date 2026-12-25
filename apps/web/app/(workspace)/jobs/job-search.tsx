@@ -11,7 +11,7 @@ import {
   RotateCcw,
   ArrowUpRight,
   RefreshCw,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { DemoRow } from "@/components/demo-row";
@@ -236,10 +236,7 @@ export function JobSearch() {
                       href={job.url}
                     >
                       {job.source}{" "}
-                      <ArrowUpRight
-                        className="ml-1 size-4"
-                        aria-hidden="true"
-                      />
+                      <ArrowUpRight className="ml-1" aria-hidden="true" />
                     </a>
                   )}
                   <dl className="space-y-3 text-sm break-words">

@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { AppIcon } from "@/components/ui/icons";
 import type { ComponentProps } from "react";
 import { Button } from "./button";
 
@@ -9,7 +9,7 @@ export function IconButton({
   ...props
 }: Omit<ComponentProps<typeof Button>, "children" | "size"> & {
   label: string;
-  icon: LucideIcon;
+  icon: AppIcon;
 }) {
   return (
     <Button

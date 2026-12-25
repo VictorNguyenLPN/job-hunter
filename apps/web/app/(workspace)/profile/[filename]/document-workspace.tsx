@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { ArrowLeft, Download, Eye, Pencil, Save } from "lucide-react";
+import { ArrowLeft, Download, Eye, Pencil, Save } from "@/components/ui/icons";
 import { useEffect, useRef, useState } from "react";
 import type { Editor } from "@docx-editor.dev/core";
 import { Button } from "@/components/ui/button";

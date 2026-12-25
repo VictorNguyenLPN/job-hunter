@@ -17,6 +17,10 @@
   --control-padding: calc(var(--row-padding) / 2 + 0.375rem);
   --button-padding: calc(var(--control-padding) + 0.25rem);
   --control-height: 3rem;
+  --icon-size: var(--text-base);
+  --icon-size-sm: calc(var(--icon-size) * 0.75);
+  --icon-size-lg: calc(var(--icon-size) * 1.25);
+  --icon-size-xl: calc(var(--icon-size) * 1.5);
   --icon-button-size: var(--control-height);
   --row-icon-size: calc(var(--control-height) - 0.75rem);
   --switch-height: calc(var(--icon-button-size) - 1.25rem);
@@ -425,10 +429,41 @@ html:has(.mobile-sidebar[open]) {
   }
 }
 
+/* Override display utilities on the inactive icon without changing the active one. */
+:root[data-icon-set="lucide"]
+  svg[data-icon-pack]:not([data-icon-pack~="lucide"]),
+:root[data-icon-set="phosphor"]
+  svg[data-icon-pack]:not([data-icon-pack~="phosphor"]),
+:root[data-icon-set="lobehub"]
+  svg[data-icon-pack]:not([data-icon-pack~="lobehub"]),
+:root[data-icon-set="openai"]
+  svg[data-icon-pack]:not([data-icon-pack~="openai"]) {
+  display: none;
+}
+
 @layer base {
   @media screen {
+    :where(svg[data-icon-pack]) {
+      width: var(--icon-size);
+      height: var(--icon-size);
+    }
+
     :where(svg.lucide) {
       stroke-width: var(--icon-stroke-width, 2);
+    }
+
+    /* OpenAI uses filled paths on a 24-unit grid. */
+    :where(svg[data-icon-pack="openai"]) {
+      stroke: currentColor;
+      stroke-linejoin: round;
+      stroke-width: calc((var(--icon-stroke-width, 2) - 1.5) * 0.75);
+    }
+
+    /* Phosphor's light outlines are filled paths on a 256-unit grid. */
+    :where(svg[data-icon-pack="phosphor"]) {
+      stroke: currentColor;
+      stroke-linejoin: round;
+      stroke-width: calc((var(--icon-stroke-width, 2) - 1.5) * 10);
     }
   }
 

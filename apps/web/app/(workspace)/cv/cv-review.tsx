@@ -1,6 +1,11 @@
 "use client";
 
-import { ArrowLeft, GitCompare, Link2, ListChecks } from "lucide-react";
+import {
+  ArrowLeft,
+  GitCompare,
+  Link2,
+  ListChecks,
+} from "@/components/ui/icons";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";

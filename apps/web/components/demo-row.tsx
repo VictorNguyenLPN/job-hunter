@@ -1,4 +1,4 @@
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ChevronDown, type AppIcon } from "@/components/ui/icons";
 import { useEffect, useRef, type ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
@@ -9,7 +9,7 @@ export function RowLabel({
   subtitle,
   status,
 }: {
-  icon: LucideIcon;
+  icon: AppIcon;
   iconClassName: string;
   title: string;
   subtitle?: string;
@@ -20,7 +20,7 @@ export function RowLabel({
       <span
         className={cn("row-icon", !subtitle && "bg-transparent", iconClassName)}
       >
-        <Icon aria-hidden="true" className="size-5" />
+        <Icon aria-hidden="true" className="size-(--icon-size-lg)" />
       </span>
       <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-1 wrap-anywhere sm:gap-x-3">
         <span
@@ -57,7 +57,7 @@ export function DemoRow({
   children,
 }: {
   id: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   iconClassName?: string;
   title: string;
   subtitle: string;
@@ -88,7 +88,7 @@ export function DemoRow({
         />
         <ChevronDown
           aria-hidden="true"
-          className="text-muted-foreground size-4 shrink-0 group-open:rotate-180"
+          className="text-muted-foreground shrink-0 group-open:rotate-180"
         />
       </summary>
       <div className="space-y-(--cell-padding) pt-(--row-padding) pb-(--cell-padding) sm:pl-[calc(var(--row-icon-size)+var(--control-padding))]">

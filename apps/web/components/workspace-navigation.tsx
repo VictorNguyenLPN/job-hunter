@@ -11,7 +11,7 @@ import {
   Workflow,
   Trash2,
   UserRound,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -93,7 +93,7 @@ export function WorkspaceNavigation({
                         : "hover:bg-sidebar-hover",
                     )}
                   >
-                    <Icon aria-hidden="true" className="size-5 shrink-0" />
+                    <Icon aria-hidden="true" className="size-(--icon-size-lg) shrink-0" />
                     <span className="sr-only sidebar-expanded:not-sr-only sidebar-expanded:truncate">
                       {label}
                     </span>

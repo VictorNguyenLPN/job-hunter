@@ -6,7 +6,7 @@ import {
   ArrowRightFromLine,
   Menu,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -30,7 +30,7 @@ export function MobileMenuButton() {
       label="Mở menu"
       aria-haspopup="dialog"
       aria-controls={sidebarId}
-      className="-ml-2 shrink-0 md:hidden print:hidden [&_svg]:size-5"
+      className="-ml-2 shrink-0 md:hidden print:hidden [&_svg]:size-(--icon-size-lg)"
       onClick={() =>
         document
           .querySelector<HTMLDialogElement>("dialog#" + sidebarId)
@@ -116,7 +116,7 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
             >
               <ArrowLeft
                 aria-hidden="true"
-                className="text-foreground size-4 shrink-0"
+                className="text-foreground shrink-0"
               />
               Về trang chủ
             </Link>
@@ -132,7 +132,7 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
             aria-controls={sidebarId}
             aria-expanded={expanded}
             title={toggleLabel}
-            className="group/toggle sidebar-expanded:justify-end shrink-0 hover:bg-transparent active:bg-transparent [&_svg]:size-5"
+            className="group/toggle sidebar-expanded:justify-end shrink-0 hover:bg-transparent active:bg-transparent [&_svg]:size-(--icon-size-lg)"
             onClick={() => setDesktopExpanded(!desktopExpanded)}
           >
             <ArrowLeftFromLine

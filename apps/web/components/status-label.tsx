@@ -1,4 +1,9 @@
-import { Check, CircleAlert, Clock3, type LucideIcon } from "lucide-react";
+import {
+  Check,
+  CircleAlert,
+  Clock3,
+  type AppIcon,
+} from "@/components/ui/icons";
 import type { ReactNode } from "react";
 
 const tones = {
@@ -19,13 +24,13 @@ export function StatusLabel({
 }: {
   children: ReactNode;
   tone?: keyof typeof tones;
-  icon?: LucideIcon;
+  icon?: AppIcon;
 }) {
   return (
     <span
       className={`inline-flex items-center gap-2 text-sm font-medium ${tones[tone]}`}
     >
-      <Icon aria-hidden="true" className="size-4 shrink-0" />
+      <Icon aria-hidden="true" className="shrink-0" />
       {children}
     </span>
   );

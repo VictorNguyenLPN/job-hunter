@@ -21,6 +21,12 @@ export const appearanceOptions = {
     { id: "full", label: "Đầy đủ" },
   ],
   language: [{ id: "vi", label: "Tiếng Việt" }],
+  iconSet: [
+    { id: "lucide", label: "Lucide" },
+    { id: "phosphor", label: "Phosphor" },
+    { id: "lobehub", label: "LobeHub" },
+    { id: "openai", label: "OpenAI" },
+  ],
   font: [
     {
       id: "openai-sans",
@@ -79,6 +85,7 @@ export const defaultAppearance = {
   palette: "default",
   paletteMode: "full",
   language: "vi",
+  iconSet: "lucide",
   font: "openai-sans",
   fontWeight: "400",
   textSize: "default",
@@ -166,6 +173,7 @@ function appearanceRuntime(
     root.dataset.paletteMode = appearance.paletteMode;
     root.style.setProperty("--custom-color", appearance.customColor ?? "");
     root.dataset.font = appearance.font;
+    root.dataset.iconSet = appearance.iconSet;
     root.dataset.fontWeight = appearance.fontWeight;
     root.style.setProperty("--app-font-weight", appearance.fontWeight);
     root.dataset.textSize = appearance.textSize;

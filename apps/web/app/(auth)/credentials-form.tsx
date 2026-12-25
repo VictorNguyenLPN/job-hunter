@@ -7,7 +7,7 @@ import {
   LockKeyhole,
   Mail,
   UserRound,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { useRef, useState, type FormEvent } from "react";
 import { z } from "zod/mini";
 import { Button } from "@/components/ui/button";
@@ -21,7 +21,7 @@ import {
 } from "@/lib/auth-fields.mts";
 
 const fieldIcon =
-  "text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) size-4 -translate-y-1/2";
+  "text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) -translate-y-1/2";
 const emailSchema = z.email();
 const emailRequiredMessage = "Nhập địa chỉ email.";
 const emailFormatMessage = "Nhập email đúng định dạng, ví dụ ban@example.com.";
@@ -228,7 +228,7 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
           className="border-destructive/20 bg-destructive/10 text-destructive flex items-start gap-2 rounded-lg border px-3 py-2.5 text-sm"
           role="alert"
         >
-          <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          <CircleAlert className="mt-0.5 shrink-0" aria-hidden="true" />
           {error}
         </p>
       )}

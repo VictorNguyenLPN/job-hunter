@@ -11,7 +11,7 @@ import {
   Palette,
   Settings,
   Shield,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ContactDialog } from "@/components/contact-dialog";
@@ -21,7 +21,7 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 const itemClass =
-  "flex min-h-(--control-height) cursor-pointer items-center gap-(--control-padding) rounded-md px-(--control-padding) text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:size-4 [&_svg]:shrink-0";
+  "flex min-h-(--control-height) cursor-pointer items-center gap-(--control-padding) rounded-md px-(--control-padding) text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:shrink-0";
 const actionClass = cn(itemClass, "md:data-highlighted:bg-muted");
 
 function HelpMenuItems({

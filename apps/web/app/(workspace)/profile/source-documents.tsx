@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Pencil, Trash2, Upload } from "lucide-react";
+import { Download, Pencil, Trash2, Upload } from "@/components/ui/icons";
 import { RowLabel } from "@/components/demo-row";
 import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
@@ -239,7 +239,10 @@ export function ProfileSources({
                 </>
               ) : (
                 <>
-                  <Upload aria-hidden="true" className="size-5 shrink-0" />
+                  <Upload
+                    aria-hidden="true"
+                    className="size-(--icon-size-lg) shrink-0"
+                  />
                   <span>Chọn tệp hoặc kéo thả vào đây</span>
                 </>
               )}

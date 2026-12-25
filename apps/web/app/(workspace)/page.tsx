@@ -1,4 +1,4 @@
-import { BriefcaseBusiness } from "lucide-react";
+import { BriefcaseBusiness } from "@/components/ui/icons";
 import Link from "next/link";
 import { PageHeading } from "@/components/page-heading";
 import { Button } from "@/components/ui/button";

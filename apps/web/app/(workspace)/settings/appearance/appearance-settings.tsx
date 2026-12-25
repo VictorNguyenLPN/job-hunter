@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Monitor, Moon, Plus, Sun } from "lucide-react";
+import { Check, Monitor, Moon, Plus, Sun } from "@/components/ui/icons";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { InitialSettingsScript } from "../initial-settings-script";
@@ -134,7 +134,7 @@ function ThemePicker({
             <span className="text-muted-foreground flex min-h-8 items-center justify-center gap-1.5 text-center text-xs font-normal text-balance @lg:text-sm">
               <Icon
                 aria-hidden="true"
-                className="hidden size-4 shrink-0 @lg:block"
+                className="hidden shrink-0 @lg:block"
               />
               {option.label}
             </span>
@@ -231,7 +231,7 @@ function PalettePicker({
                 >
                   <Check
                     aria-hidden="true"
-                    className="size-4 drop-shadow-[0_1px_1px_#000] [stroke-width:calc(var(--icon-stroke-width,2)+1)]"
+                    className="drop-shadow-[0_1px_1px_#000] [stroke-width:calc(var(--icon-stroke-width,2)+1)]"
                   />
                 </span>
               </label>
@@ -259,11 +259,11 @@ function PalettePicker({
           <span className="pointer-events-none grid size-7 place-items-center rounded-full border border-black/10 bg-[conic-gradient(#ef4444,#facc15,#22c55e,#06b6d4,#6366f1,#ec4899,#ef4444)] text-white group-data-[selected=true]:bg-(--custom-color) group-data-[selected=true]:bg-none">
             <Plus
               aria-hidden="true"
-              className="size-4 drop-shadow-sm group-data-[selected=true]:hidden"
+              className="drop-shadow-sm group-data-[selected=true]:hidden"
             />
             <Check
               aria-hidden="true"
-              className="hidden size-4 drop-shadow-[0_1px_1px_#000] group-data-[selected=true]:block"
+              className="hidden drop-shadow-[0_1px_1px_#000] group-data-[selected=true]:block"
             />
           </span>
         </label>
@@ -385,7 +385,10 @@ function AppearanceRow({
   label,
   appearance,
 }: {
-  setting: Exclude<AppearanceSetting, "paletteMode" | "motionPriority">;
+  setting: Exclude<
+    AppearanceSetting,
+    "paletteMode" | "motionPriority" | "iconSet"
+  >;
   label: string;
   appearance: Appearance;
 }) {

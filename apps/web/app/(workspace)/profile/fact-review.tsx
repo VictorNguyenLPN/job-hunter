@@ -9,7 +9,7 @@ import {
   Trash2,
   Undo2,
   ListChecks,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { useRef, useState, type FormEvent } from "react";
 import { Dialog } from "@/components/ui/dialog";
 import { IconButton } from "@/components/ui/icon-button";

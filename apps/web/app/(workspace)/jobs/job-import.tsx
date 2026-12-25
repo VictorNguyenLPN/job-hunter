@@ -8,7 +8,7 @@ import {
   Link2,
   ListChecks,
   RotateCcw,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import { Dialog } from "@/components/ui/dialog";
 import { Disclosure } from "@/components/ui/disclosure";
 import { TextPreview } from "@/components/ui/text-preview";

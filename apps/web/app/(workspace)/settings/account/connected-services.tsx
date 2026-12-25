@@ -1,7 +1,13 @@
 "use client";
 
 import * as Popover from "@radix-ui/react-popover";
-import { CalendarDays, CodeXml, Mail, Plus, Unplug } from "lucide-react";
+import {
+  CalendarDays,
+  CodeXml,
+  Mail,
+  Plus,
+  Unplug,
+} from "@/components/ui/icons";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { useDemo } from "@/components/demo-workspace";
 import { Button } from "@/components/ui/button";
@@ -18,7 +24,7 @@ const services = [
     account: demoCandidate.email,
     logo: (
       <span className="grid size-8 place-items-center rounded-full bg-red-50 text-red-600">
-        <Mail className="size-5" />
+        <Mail className="size-(--icon-size-lg)" />
       </span>
     ),
   },
@@ -40,7 +46,7 @@ const services = [
     label: "Lưu bản sao CV",
     logo: (
       <span className="grid size-8 place-items-center rounded-full bg-emerald-50">
-        <span className="size-5 bg-[conic-gradient(#fbbc04_0_33%,#4285f4_33%_66%,#0f9d58_66%)] [clip-path:polygon(50%_0,100%_90%,0_90%,50%_0,50%_34%,27%_73%,73%_73%,50%_34%)]" />
+        <span className="size-(--icon-size-lg) bg-[conic-gradient(#fbbc04_0_33%,#4285f4_33%_66%,#0f9d58_66%)] [clip-path:polygon(50%_0,100%_90%,0_90%,50%_0,50%_34%,27%_73%,73%_73%,50%_34%)]" />
       </span>
     ),
   },
@@ -51,7 +57,7 @@ const services = [
     label: "Dùng kho mã làm nguồn hồ sơ",
     logo: (
       <span className="grid size-8 place-items-center rounded-full bg-neutral-800 text-white">
-        <CodeXml className="size-5" />
+        <CodeXml className="size-(--icon-size-lg)" />
       </span>
     ),
   },
@@ -62,7 +68,7 @@ const services = [
     label: "Thêm lịch phỏng vấn",
     logo: (
       <span className="grid size-8 place-items-center rounded-full bg-blue-50 text-blue-600">
-        <CalendarDays className="size-5" />
+        <CalendarDays className="size-(--icon-size-lg)" />
       </span>
     ),
   },
@@ -280,7 +286,7 @@ export function ConnectedServices() {
               >
                 <span aria-hidden="true">{service.logo}</span>
                 {service.name}
-                <Plus className="ml-auto size-4 shrink-0" aria-hidden="true" />
+                <Plus className="ml-auto shrink-0" aria-hidden="true" />
               </button>
             ))}
           </div>

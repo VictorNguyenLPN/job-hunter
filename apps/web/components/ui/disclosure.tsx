@@ -1,4 +1,4 @@
-import { ChevronDown, type LucideIcon } from "lucide-react";
+import { ChevronDown, type AppIcon } from "@/components/ui/icons";
 import { useEffect, useRef, type ReactNode } from "react";
 
 export function Disclosure({
@@ -8,7 +8,7 @@ export function Disclosure({
   id,
 }: {
   title: string;
-  icon: LucideIcon;
+  icon: AppIcon;
   children: ReactNode;
   id?: string;
 }) {
@@ -28,13 +28,10 @@ export function Disclosure({
   return (
     <details id={id} ref={ref} className="group scroll-mt-4">
       <summary className="hover:bg-muted/60 -mx-(--row-padding) flex min-h-(--control-height) cursor-pointer list-none items-center gap-(--control-padding) rounded-lg p-(--row-padding) text-sm font-medium [&::-webkit-details-marker]:hidden">
-        <Icon
-          className="text-muted-foreground size-4 shrink-0"
-          aria-hidden="true"
-        />
+        <Icon className="text-muted-foreground shrink-0" aria-hidden="true" />
         <span className="flex-1">{title}</span>
         <ChevronDown
-          className="text-muted-foreground size-4 shrink-0 group-open:rotate-180"
+          className="text-muted-foreground shrink-0 group-open:rotate-180"
           aria-hidden="true"
         />
       </summary>

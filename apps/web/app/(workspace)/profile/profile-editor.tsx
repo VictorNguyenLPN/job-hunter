@@ -1,6 +1,6 @@
 "use client";
 
-import { Download, Pencil, Trash2 } from "lucide-react";
+import { Download, Pencil, Trash2 } from "@/components/ui/icons";
 import { TextPreview } from "@/components/ui/text-preview";
 import { IconButton } from "@/components/ui/icon-button";
 import { useState, type FormEvent } from "react";

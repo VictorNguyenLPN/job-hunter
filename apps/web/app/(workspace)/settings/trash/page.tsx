@@ -1,5 +1,5 @@
 import { requireUser } from "@/lib/auth";
-import { Trash2 } from "lucide-react";
+import { Trash2 } from "@/components/ui/icons";
 import type { Metadata } from "next";
 import { PageHeading } from "@/components/page-heading";
 
@@ -12,7 +12,10 @@ export default async function TrashSettingsPage() {
     <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading title="Thùng rác" />
       <div className="workspace-panel grid justify-items-center gap-(--row-padding) px-(--panel-padding) py-[calc(var(--section-gap)+1rem)] text-center">
-        <Trash2 aria-hidden="true" className="text-muted-foreground size-6" />
+        <Trash2
+          aria-hidden="true"
+          className="text-muted-foreground size-(--icon-size-xl)"
+        />
         <p className="text-muted-foreground text-sm">Chưa có mục đã xóa.</p>
       </div>
     </div>

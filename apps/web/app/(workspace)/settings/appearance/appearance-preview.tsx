@@ -7,7 +7,7 @@ import {
   Moon,
   Sun,
   X,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import Image from "next/image";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -58,9 +58,9 @@ function ThemeScene({
       }
     >
       {dark ? (
-        <Moon className="absolute top-1.5 right-2 size-3 fill-slate-300 text-slate-300" />
+        <Moon className="absolute top-1.5 right-2 size-(--icon-size-sm) fill-slate-300 text-slate-300" />
       ) : (
-        <Sun className="absolute top-1.5 left-2 size-3 fill-amber-100 text-amber-500" />
+        <Sun className="absolute top-1.5 left-2 size-(--icon-size-sm) fill-amber-100 text-amber-500" />
       )}
       <div className="bg-card flex h-3/4 w-4/5 overflow-hidden rounded-t-md shadow-sm">
         <div className="bg-sidebar border-border flex w-1/3 flex-col items-center gap-1 border-r p-1">
@@ -241,7 +241,7 @@ export function AppearancePreview({
             Hồ sơ ứng tuyển
           </p>
           <p className="flex items-center gap-1.5 text-sm font-normal">
-            <MapPin className="size-4 shrink-0" />
+            <MapPin className="shrink-0" />
             Thiết kế sản phẩm · Hà Nội
           </p>
         </div>

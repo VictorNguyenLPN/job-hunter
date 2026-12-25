@@ -1,5 +1,5 @@
 import { requireUser } from "@/lib/auth";
-import { Pencil } from "lucide-react";
+import { Pencil } from "@/components/ui/icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { DefaultAvatar } from "@/components/default-avatar";
