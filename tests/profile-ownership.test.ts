@@ -4,7 +4,7 @@ import { expect, test } from "vitest";
 const origin = process.env.PROFILE_TEST_ORIGIN;
 
 test.skipIf(!origin)(
-  "registered accounts isolate profiles and source documents through their sessions",
+  "account changes preserve ownership and isolate profiles and source documents",
   async () => {
     if (
       !origin ||
@@ -65,7 +65,7 @@ test.skipIf(!origin)(
           /^(?:__Secure-)?better-auth\.session_token=/.test(header),
         );
       if (!cookie) throw new Error("Sign-in did not set a session cookie.");
-      return cookie.split(";", 1)[0];
+      return { cookie: cookie.split(";", 1)[0], email, password };
     }
 
     async function upload(
@@ -87,8 +87,8 @@ test.skipIf(!origin)(
       };
     }
 
-    const alice = await account("alice", true);
-    const bob = await account("bob");
+    const { cookie: alice, password } = await account("alice", true);
+    const { cookie: bob, email: bobEmail } = await account("bob");
     const aliceProfile = {
       name: "Alice Test Profile",
       summary: "Alice synthetic profile notes",
@@ -298,6 +298,48 @@ test.skipIf(!origin)(
     expect(bobHtml).not.toContain(updatedProfile.summary);
     expect(bobHtml).not.toContain("Alice private source title");
 
+    const email = `updated-${randomUUID()}@example.test`;
+    const changeEmail = (newEmail: string, currentPassword?: string) =>
+      request(
+        "/api/auth/change-email",
+        alice,
+        json("POST", { newEmail, currentPassword }),
+      );
+    const session = async (cookie: string) =>
+      (await request("/api/auth/get-session", cookie)).json();
+    expect((await changeEmail(email, "wrong password")).status).toBe(400);
+    expect((await changeEmail(bobEmail, password)).status).toBe(200);
+    expect((await session(alice)).user.email).not.toBe(bobEmail);
+    expect((await changeEmail(email, password)).status).toBe(200);
+    expect((await session(alice)).user.email).toBe(email);
+    expect((await request(firstPath, alice)).status).toBe(200);
+
+    const updateName = (name: unknown, cookie?: string) =>
+      request("/api/auth/update-user", cookie, json("POST", { name }));
+    expect((await updateName("New name")).status).toBe(401);
+    for (const invalid of ["   ", "a".repeat(121), null]) {
+      expect((await updateName(invalid, alice)).status).toBe(400);
+    }
+    expect((await updateName("  An Thử Nghiệm  ", alice)).status).toBe(200);
+    expect((await session(alice)).user.name).toBe("An Thử Nghiệm");
+    expect((await session(bob)).user.name).toBe("bob");
+
+    const avatar =
+      "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAACXBIWXMAAAPoAAAD6AG1e1JrAAAAD0lEQVQImWNgSJkGRXAWADcoBd2FmV0yAAAAAElFTkSuQmCC";
+    const updateAvatar = (image: string | null, cookie?: string) =>
+      request("/api/auth/update-user", cookie, json("POST", { image }));
+    expect((await updateAvatar(avatar)).status).toBe(401);
+    expect(
+      (await updateAvatar("data:image/svg+xml;base64,PHN2Zy8+", alice)).status,
+    ).toBe(400);
+    expect((await updateAvatar(avatar, alice)).status).toBe(200);
+    expect((await session(alice)).user.image).toMatch(
+      /^data:image\/webp;base64,/,
+    );
+    expect((await session(bob)).user.image).toBeNull();
+    expect((await updateAvatar(null, alice)).status).toBe(200);
+    expect((await session(alice)).user.image).toBeNull();
+
     expect(
       (await request("/api/profile", bob, { method: "DELETE" })).status,
     ).toBe(200);
@@ -315,6 +357,29 @@ test.skipIf(!origin)(
       (await request("/api/profile", alice, { method: "DELETE" })).status,
     ).toBe(200);
     expect((await request(`${secondPath}/download`, alice)).status).toBe(404);
+
+    const newPassword = randomBytes(24).toString("base64url");
+    const changePassword = (currentPassword: string) =>
+      request(
+        "/api/auth/change-password",
+        alice,
+        json("POST", {
+          currentPassword,
+          newPassword,
+          revokeOtherSessions: true,
+        }),
+      );
+    expect((await changePassword("wrong password")).status).toBe(400);
+    const changed = await changePassword(password);
+    expect(changed.status).toBe(200);
+    expect(await session(alice)).toBeNull();
+    const login = (password: string) =>
+      request(
+        "/api/auth/sign-in/email",
+        undefined,
+        json("POST", { email, password }),
+      );
+    expect((await login(newPassword)).status).toBe(200);
   },
   20_000,
 );
