@@ -9,7 +9,8 @@ import {
 import { demoCandidate } from "@/lib/demo-data";
 import { permissionDescriptions } from "./automation/automation";
 import { agentDescriptions } from "./developer/agent-settings";
-import { guideSteps, policySections } from "../help/content";
+import { guideSteps, policySections } from "./help/content";
+import { HelpPanel } from "./help/help-panel";
 import { activityLabels } from "./account/account-activity";
 import { appearanceDescriptions } from "./appearance/appearance-settings";
 
@@ -478,8 +479,14 @@ export function SettingsSkeleton({ path }: { path: string }) {
         </div>
       </>
     ),
-    "/help/guide": <Help guide />,
-    "/help/policy": <Help guide={false} />,
+    "/settings/help": (
+      <>
+        <PageHeading title="Trợ giúp" />
+        <HelpPanel loading />
+      </>
+    ),
+    "/settings/help/guide": <Help guide />,
+    "/settings/help/policy": <Help guide={false} />,
   };
   return (
     <div className="max-w-3xl space-y-(--workspace-gap)">

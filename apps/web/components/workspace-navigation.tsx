@@ -3,6 +3,7 @@
 import {
   Activity,
   BriefcaseBusiness,
+  CircleHelp,
   CreditCard,
   FileText,
   LayoutGrid,
@@ -42,6 +43,7 @@ const settingsSections = [
         label: "Nhà phát triển",
         icon: SlidersHorizontal,
       },
+      { href: "/settings/help", label: "Trợ giúp", icon: CircleHelp },
     ],
   },
 ] as const;
@@ -76,8 +78,7 @@ export function WorkspaceNavigation({
           <ul className="space-y-(--nav-gap)" aria-label={heading}>
             {links.map(({ href, label, icon: Icon }) => {
               const active =
-                pathname === href ||
-                (href === "/profile" && pathname.startsWith("/profile/"));
+                pathname === href || pathname.startsWith(`${href}/`);
 
               return (
                 <li key={href}>
@@ -93,7 +94,10 @@ export function WorkspaceNavigation({
                         : "hover:bg-sidebar-hover",
                     )}
                   >
-                    <Icon aria-hidden="true" className="size-(--icon-size-lg) shrink-0" />
+                    <Icon
+                      aria-hidden="true"
+                      className="size-(--icon-size-lg) shrink-0"
+                    />
                     <span className="sr-only sidebar-expanded:not-sr-only sidebar-expanded:truncate">
                       {label}
                     </span>

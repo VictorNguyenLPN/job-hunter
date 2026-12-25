@@ -180,7 +180,6 @@ export function WorkspaceSidebar({ user }: { user: AccountUser }) {
           <AccountMenu
             user={user}
             expanded={expanded}
-            isDesktop={isDesktop}
             onNavigate={handleNavigate}
           />
         </div>
