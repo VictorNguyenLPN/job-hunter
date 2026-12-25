@@ -61,7 +61,7 @@ export function ProfileEditor({
 
   return (
     <section
-      className="space-y-(--cell-padding)"
+      className="space-y-(--component-gap)"
       aria-labelledby="profile-details"
     >
       <div className="flex items-center justify-between gap-2 max-[360px]:-mr-2">

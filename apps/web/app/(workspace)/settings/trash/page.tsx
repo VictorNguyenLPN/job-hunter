@@ -11,7 +11,7 @@ export default async function TrashSettingsPage() {
   return (
     <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading title="Thùng rác" />
-      <div className="workspace-panel grid justify-items-center gap-(--row-padding) px-(--panel-padding) py-[calc(var(--section-gap)+1rem)] text-center">
+      <div className="workspace-panel grid justify-items-center gap-(--row-padding) px-(--panel-padding) py-[calc(var(--cell-padding)+1.5rem)] text-center">
         <Trash2
           aria-hidden="true"
           className="text-muted-foreground size-(--icon-size-xl)"

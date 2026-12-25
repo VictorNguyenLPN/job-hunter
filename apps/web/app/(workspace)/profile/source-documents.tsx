@@ -190,7 +190,7 @@ export function ProfileSources({
   return (
     <>
       <section
-        className="space-y-(--cell-padding)"
+        className="space-y-(--component-gap)"
         aria-labelledby="sources-heading"
       >
         <div className="flex items-center justify-between gap-2">

@@ -351,7 +351,7 @@ export function CvReview({ jobId }: { jobId?: string }) {
           }
         />
       </div>
-      <div className="grid items-start gap-(--cell-padding) md:gap-(--section-gap) lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-(--workspace-gap) xl:grid-cols-[minmax(0,1fr)_20rem] print:block">
+      <div className="grid items-start gap-(--component-gap) md:gap-(--section-gap) lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-(--workspace-gap) xl:grid-cols-[minmax(0,1fr)_20rem] print:block">
         <div className="min-w-0">
           <article
             className="workspace-panel cv-document space-y-4 p-4 break-words sm:space-y-6 sm:p-6 lg:p-8 print:border-0 print:bg-white print:p-0 print:text-black print:shadow-none"
@@ -382,7 +382,7 @@ export function CvReview({ jobId }: { jobId?: string }) {
             </section>
           </article>
         </div>
-        <div className="min-w-0 space-y-(--cell-padding) lg:row-span-2 print:hidden">
+        <div className="min-w-0 space-y-(--component-gap) lg:row-span-2 print:hidden">
           {editing && row.status !== "sent" ? (
             <CvEditor row={row} onClose={() => setEditing(false)} />
           ) : (

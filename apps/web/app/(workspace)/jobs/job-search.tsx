@@ -63,7 +63,7 @@ function Discovery() {
   }
   return (
     <section
-      className="space-y-(--cell-padding)"
+      className="space-y-(--component-gap)"
       aria-labelledby="discovery-title"
     >
       <div className="flex items-center justify-between gap-2">
@@ -154,7 +154,7 @@ export function JobSearch() {
       <form
         onSubmit={filterJobs}
         aria-label="Lọc việc làm mẫu"
-        className="workspace-panel grid grid-cols-[minmax(0,1fr)_auto] items-end gap-(--row-padding) p-(--panel-padding) sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
+        className="workspace-panel grid grid-cols-[minmax(0,1fr)_auto] items-end gap-(--component-gap) p-(--panel-padding) sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]"
       >
         <div className="col-span-2 min-w-0 space-y-(--field-gap) sm:col-span-1">
           <Label htmlFor="role">Vị trí</Label>
@@ -178,7 +178,7 @@ export function JobSearch() {
       </form>
       <section
         aria-labelledby="results-heading"
-        className="space-y-(--cell-padding)"
+        className="space-y-(--component-gap)"
       >
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3">

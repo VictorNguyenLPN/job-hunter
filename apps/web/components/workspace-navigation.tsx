@@ -64,7 +64,7 @@ export function WorkspaceNavigation({
   return (
     <nav
       aria-label={settings ? "Cài đặt" : "Không gian làm việc"}
-      className="space-y-(--cell-padding)"
+      className="space-y-(--component-gap)"
     >
       {sections.map(({ heading, links }) => (
         <div key={links[0].href}>

@@ -18,7 +18,7 @@ export default async function UsageSettingsPage() {
       <PageHeading title="Mức sử dụng" />
       <section
         aria-labelledby="credit-balance"
-        className="space-y-(--cell-padding)"
+        className="space-y-(--component-gap)"
       >
         <h2 id="credit-balance" className="text-xl font-semibold">
           Số dư credit

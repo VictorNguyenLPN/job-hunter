@@ -23,7 +23,7 @@ function SidebarLoading({ settings }: { settings: boolean }) {
         )}
         <Skeleton className="size-5" />
       </div>
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         {(settings ? [4, 3] : [4]).map((count, index) => (
           <div key={index}>
             {settings && (

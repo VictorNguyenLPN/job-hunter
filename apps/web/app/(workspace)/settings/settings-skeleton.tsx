@@ -49,7 +49,7 @@ function Automation() {
         title="Tự động hóa"
         description="Cài đặt mẫu được lưu trong phiên của tab này."
       />
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-40 text-xl" />
         <div className="workspace-panel workspace-rows @container">
           <PermissionRow
@@ -67,7 +67,7 @@ function Automation() {
           </div>
         </div>
       </div>
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-60 text-xl" />
         <div className="workspace-panel workspace-rows">
           <div className="flex flex-wrap items-center justify-between gap-2 py-(--cell-padding)">
@@ -357,7 +357,7 @@ function Usage() {
   return (
     <>
       <PageHeading title="Mức sử dụng" />
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-28 text-xl" />
         <div className="workspace-panel space-y-(--cell-padding) p-(--panel-padding)">
           <div className="grid grid-cols-3 gap-2 sm:gap-4">
@@ -380,7 +380,7 @@ function Billing() {
   return (
     <>
       <PageHeading title="Thanh toán" />
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-32 text-xl" />
         <div className="workspace-panel workspace-rows">
           {[0, 1, 2].map((row) => (
@@ -400,7 +400,7 @@ function Billing() {
           </SkeletonText>
         </p>
       </div>
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-20 text-xl" />
         <div className="workspace-panel p-(--panel-padding)">
           <Line className="w-32 text-sm" />

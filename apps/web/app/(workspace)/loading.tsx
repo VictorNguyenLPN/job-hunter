@@ -24,7 +24,7 @@ function Applications() {
           <Skeleton className="size-(--icon-button-size) rounded-lg @sm:w-36" />
         }
       />
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
             <p className="text-xl font-semibold whitespace-nowrap">
@@ -187,7 +187,7 @@ function Jobs() {
         }
       />
       <div className="space-y-(--workspace-gap)">
-        <div className="workspace-panel grid grid-cols-[minmax(0,1fr)_auto] items-end gap-(--row-padding) p-(--panel-padding) sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
+        <div className="workspace-panel grid grid-cols-[minmax(0,1fr)_auto] items-end gap-(--component-gap) p-(--panel-padding) sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
           <div className="col-span-2 space-y-(--field-gap) sm:col-span-1">
             <Line className="w-12 text-sm" />
             <Skeleton className="h-(--control-height) w-full rounded-lg" />
@@ -198,7 +198,7 @@ function Jobs() {
           </div>
           <Skeleton className="size-(--icon-button-size) rounded-lg" />
         </div>
-        <div className="space-y-(--cell-padding)">
+        <div className="space-y-(--component-gap)">
           <div className="flex h-(--icon-button-size) items-center gap-3">
             <Line className="w-20 text-xl" />
             <Line className="w-10 text-sm" />
@@ -206,7 +206,7 @@ function Jobs() {
           </div>
           <Rows count={5} />
         </div>
-        <div className="space-y-(--cell-padding)">
+        <div className="space-y-(--component-gap)">
           <div className="flex items-center gap-2">
             <div className="flex-1 space-y-1">
               <Line className="w-40 text-xl" />
@@ -244,7 +244,7 @@ function Profile() {
   return (
     <div className="max-w-3xl space-y-(--workspace-gap)">
       <PageHeading title="Hồ sơ" />
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-40 text-xl" />
         <div className="workspace-panel space-y-(--cell-padding) p-(--panel-padding)">
           <div className="space-y-(--field-gap)">
@@ -258,7 +258,7 @@ function Profile() {
           <Skeleton className="h-(--control-height) w-24 rounded-lg" />
         </div>
       </div>
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-36 text-xl" />
         <div className="workspace-panel flex flex-wrap items-center justify-between gap-(--row-padding) p-(--panel-padding)">
           <p className="text-sm">
@@ -269,7 +269,7 @@ function Profile() {
           </SkeletonButton>
         </div>
       </div>
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <div className="flex h-(--icon-button-size) items-center justify-between">
           <Line className="w-40 text-xl" />
           <Skeleton className="size-5" />
@@ -293,7 +293,7 @@ function Cv() {
           </div>
         }
       />
-      <div className="grid items-start gap-(--cell-padding) md:gap-(--section-gap) lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-(--workspace-gap) xl:grid-cols-[minmax(0,1fr)_20rem]">
+      <div className="grid items-start gap-(--component-gap) md:gap-(--section-gap) lg:grid-cols-[minmax(0,1fr)_18rem] lg:grid-rows-[auto_1fr] lg:gap-(--workspace-gap) xl:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="workspace-panel cv-document space-y-4 p-4 sm:space-y-6 sm:p-6 lg:p-8">
           <div className="border-border space-y-2 border-b pb-4">
             <div className="flex items-center justify-between">

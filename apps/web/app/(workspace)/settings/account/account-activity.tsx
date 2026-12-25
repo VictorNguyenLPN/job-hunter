@@ -75,7 +75,7 @@ export function AccountActivity({ now }: { now: number }) {
   return (
     <section
       aria-labelledby="activity-heading"
-      className="space-y-(--cell-padding)"
+      className="space-y-(--component-gap)"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
         <h2 id="activity-heading" className="text-xl font-semibold">

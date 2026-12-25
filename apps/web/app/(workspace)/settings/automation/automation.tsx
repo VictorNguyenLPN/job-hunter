@@ -40,7 +40,7 @@ export function Automation() {
   return (
     <>
       <section
-        className="space-y-(--cell-padding)"
+        className="space-y-(--component-gap)"
         aria-labelledby="preferences-title"
       >
         <h2 id="preferences-title" className="text-xl font-semibold">
@@ -128,7 +128,7 @@ export function Automation() {
       </section>
       <section
         aria-labelledby="account-title"
-        className="space-y-(--cell-padding)"
+        className="space-y-(--component-gap)"
       >
         <h2 id="account-title" className="text-xl font-semibold">
           Tài khoản gửi và theo dõi

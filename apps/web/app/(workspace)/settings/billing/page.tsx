@@ -16,7 +16,7 @@ export default async function BillingSettingsPage() {
       <PageHeading title="Thanh toán" />
       <section
         aria-labelledby="plans-heading"
-        className="space-y-(--cell-padding)"
+        className="space-y-(--component-gap)"
       >
         <h2 id="plans-heading" className="text-xl font-semibold">
           Gói đăng ký
@@ -44,7 +44,7 @@ export default async function BillingSettingsPage() {
       </section>
       <section
         aria-labelledby="invoices-heading"
-        className="space-y-(--cell-padding)"
+        className="space-y-(--component-gap)"
       >
         <h2 id="invoices-heading" className="text-xl font-semibold">
           Hóa đơn

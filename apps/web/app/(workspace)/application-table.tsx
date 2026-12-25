@@ -126,7 +126,7 @@ export function ApplicationTable() {
   return (
     <section
       aria-labelledby="applications-heading"
-      className="space-y-(--cell-padding)"
+      className="space-y-(--component-gap)"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -181,7 +181,7 @@ export function ApplicationTable() {
         hidden={!showFilters}
         className="workspace-panel p-(--cell-padding)"
       >
-        <div className="grid gap-(--row-padding) sm:grid-cols-2">
+        <div className="grid gap-(--component-gap) sm:grid-cols-2">
           <Select
             aria-label="Lọc trạng thái"
             value={filter}

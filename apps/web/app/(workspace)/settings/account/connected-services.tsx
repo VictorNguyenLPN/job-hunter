@@ -123,7 +123,7 @@ export function ConnectedServices() {
   return (
     <section
       aria-labelledby="connected-services-heading"
-      className="space-y-(--cell-padding)"
+      className="space-y-(--component-gap)"
     >
       <h2 id="connected-services-heading" className="text-xl font-semibold">
         Dịch vụ đã kết nối
