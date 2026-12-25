@@ -43,6 +43,8 @@ pnpm --filter @job-hunter/web db:migrate
 
 Users create an email and password account at `/sign-up`, then sign in at `/sign-in`. Passwords must be at least 15 characters. The current flow uses email as the sign-in identifier and leaves email verification disabled.
 
+At `/settings/account`, open **Chỉnh sửa tài khoản** to edit the display name and preview an avatar. Select the avatar to choose a JPEG, PNG, or WebP image up to 2 MB and 16 megapixels. Select **Lưu** to apply changes or **Hủy** to discard them. The server stores a square WebP thumbnail in the account's image field. Removing the image restores the default avatar. Under **Cài đặt tài khoản**, expand **Đổi mật khẩu** and enter the current password to set a new one. Changing the password signs out other sessions.
+
 An operator with database access can also create an account. Run the following in Bash and enter the password at the prompt.
 
 ```bash
@@ -64,9 +66,9 @@ Add workspace screens under `apps/web/app/(workspace)/` and account screens unde
 
 Call `requireUser()` from `apps/web/lib/auth.ts` in each workspace page. Next.js can reuse the workspace layout during navigation. Profile and document queries use the authenticated account ID as the owner and apply it to every lookup and mutation.
 
-Open Settings from the account menu or visit `/settings`. The sidebar groups Account, Usage, Billing, and Trash under the account heading, and Appearance and Developer under the application heading. Appearance and agent preferences are stored in the browser. Usage and billing show synthetic subscription data.
+Open Settings from the account menu or visit `/settings`. The sidebar groups Account, Usage, Billing, and Trash under the account heading, and Automation, Appearance, Developer, and Help under the application heading. Appearance and agent preferences are stored in the browser. Usage and billing show synthetic subscription data.
 
-The account's Help menu links to the guide and demo policy. Its contact form opens a draft in the user's email app. Set `NEXT_PUBLIC_SUPPORT_EMAIL` at build time to prefill the support address. Otherwise the user can enter a recipient in the form.
+Open Help from the account menu or Settings at `/settings/help`. It links to the user guide at `/settings/help/guide` and the demo policy at `/settings/help/policy`. The contact form opens a draft in the user's email app. Set `NEXT_PUBLIC_SUPPORT_EMAIL` at build time to prefill the support address. Otherwise the user can enter a recipient in the form.
 
 ## Verify and build
 
