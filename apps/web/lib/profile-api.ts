@@ -1,9 +1,14 @@
 import "server-only";
+import { createHash } from "node:crypto";
+import { readOoxmlPackage } from "@docx-editor.dev/core/store";
 import { z, type ZodType } from "zod";
 import { getSession } from "./auth";
 import {
   documentLimitBytes,
+  documentFormat,
+  documentFormats,
   documentTitleLimit,
+  isSourceFilename,
   profileNameLimit,
   profileSummaryLimit,
 } from "./profile-fields";
@@ -52,7 +57,8 @@ export function profileAttachment(
     /[!'()*]/g,
     (character) => `%${character.charCodeAt(0).toString(16).toUpperCase()}`,
   );
-  const extension = /\.(?:pdf|txt|md|json)$/i.exec(filename)?.[0] ?? "";
+  const extension =
+    /\.(?:pdf|png|docx|txt|md|markdown|json)$/i.exec(filename)?.[0] ?? "";
   return new Response(body, {
     headers: {
       ...privateHeaders,
@@ -137,6 +143,71 @@ export function isDocumentId(id: string) {
   return z.uuid().safeParse(id).success;
 }
 
+export function documentVersion(content: Buffer) {
+  return '"' + createHash("sha256").update(content).digest("base64url") + '"';
+}
+
+function validateContent(filename: string, content: Buffer) {
+  const format = documentFormat(filename);
+  if (format === "pdf") {
+    if (!content.subarray(0, 5).equals(Buffer.from("%PDF-"))) {
+      throw new ProfileRequestError(415, "Tệp PDF không hợp lệ.");
+    }
+    return;
+  }
+  if (format === "png") {
+    const header = Buffer.from("89504e470d0a1a0a0000000d49484452", "hex");
+    if (content.length < 33 || !content.subarray(0, 16).equals(header)) {
+      throw new ProfileRequestError(415, "Tệp PNG không hợp lệ.");
+    }
+    const width = content.readUInt32BE(16);
+    const height = content.readUInt32BE(20);
+    if (!width || !height || width * height > 32_000_000) {
+      throw new ProfileRequestError(415, "Kích thước ảnh PNG không hợp lệ.");
+    }
+    return;
+  }
+  if (format === "docx") {
+    const result = readOoxmlPackage(content, {
+      zip: { maxEntries: 512, maxTotalBytes: 24 * 1024 * 1024 },
+      xml: { maxBytes: documentLimitBytes, maxElements: 100_000 },
+    });
+    const main =
+      result.ok && result.package.parts.get(result.package.mainDocumentPart);
+    if (
+      !main ||
+      main.contentType !==
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
+    ) {
+      throw new ProfileRequestError(
+        415,
+        "Tệp Word (.docx) không hợp lệ hoặc quá phức tạp.",
+      );
+    }
+    return;
+  }
+  try {
+    const value = new TextDecoder("utf-8", { fatal: true }).decode(content);
+    if (value.includes("\0")) throw new Error("Binary content");
+  } catch {
+    throw new ProfileRequestError(
+      415,
+      "Tệp TXT hoặc Markdown phải dùng văn bản UTF-8.",
+    );
+  }
+}
+
+export async function readDocumentEdit(request: Request, filename: string) {
+  if (request.headers.get("content-type") !== "application/octet-stream") {
+    throw new ProfileRequestError(415, "Định dạng dữ liệu không hợp lệ.");
+  }
+  const content = Buffer.from(
+    await boundedBody(request, documentLimitBytes).arrayBuffer(),
+  );
+  validateContent(filename, content);
+  return content;
+}
+
 export async function readSourceFile(request: Request) {
   let form: FormData;
   try {
@@ -161,31 +232,14 @@ export async function readSourceFile(request: Request) {
     throw new ProfileRequestError(413, "Tệp vượt quá dung lượng cho phép.");
   }
   const filename = file.name;
-  if (
-    filename.length > documentTitleLimit ||
-    !/^[^/\\\p{Cc}\p{Cs}]+\.(pdf|txt|md)$/iu.test(filename)
-  ) {
+  if (!isSourceFilename(filename)) {
     throw new ProfileRequestError(
       415,
-      "Chọn tệp PDF, TXT hoặc Markdown có tên hợp lệ.",
+      `Chọn tệp có tên hợp lệ. Hỗ trợ ${documentFormats}.`,
     );
   }
 
   const content = Buffer.from(await file.arrayBuffer());
-  if (filename.toLowerCase().endsWith(".pdf")) {
-    if (!content.subarray(0, 5).equals(Buffer.from("%PDF-"))) {
-      throw new ProfileRequestError(415, "Tệp PDF không hợp lệ.");
-    }
-  } else {
-    try {
-      const text = new TextDecoder("utf-8", { fatal: true }).decode(content);
-      if (text.includes("\0")) throw new Error("Binary content");
-    } catch {
-      throw new ProfileRequestError(
-        415,
-        "Tệp TXT hoặc Markdown phải dùng văn bản UTF-8.",
-      );
-    }
-  }
+  validateContent(filename, content);
   return { filename, content };
 }

@@ -61,8 +61,12 @@ jobs:
           trap 'kill "$web_pid" "$official_pid" 2>/dev/null || true' EXIT
 
           web_redirect=$(curl --fail --silent --show-error --retry 10 --retry-connrefused --retry-delay 1 \
-            --output /dev/null --write-out '%{redirect_url}' http://127.0.0.1:3000/)
-          if [[ "$web_redirect" != 'http://127.0.0.1:3000/sign-in' ]]; then
+            --output "$RUNNER_TEMP/workspace.html" --write-out '%{redirect_url}' "$APP_ORIGIN/")
+          # Next.js sends a refresh tag when the loading UI has already started streaming.
+          if [[ -z "$web_redirect" ]] && grep -Fq '<meta id="__next-page-redirect" http-equiv="refresh" content="1;url=/sign-in"/>' "$RUNNER_TEMP/workspace.html"; then
+            web_redirect="$APP_ORIGIN/sign-in"
+          fi
+          if [[ "$web_redirect" != "$APP_ORIGIN/sign-in" ]]; then
             echo "The workspace did not redirect to sign-in."
             exit 1
           fi

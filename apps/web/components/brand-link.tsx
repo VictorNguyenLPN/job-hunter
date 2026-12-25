@@ -10,7 +10,7 @@ export function BrandLink({
 }) {
   const dimensions =
     variant === "wordmark"
-      ? { width: 330, height: 54 }
+      ? { width: 310, height: 54 }
       : { width: 424, height: 104 };
 
   return (
@@ -18,7 +18,7 @@ export function BrandLink({
       href="/"
       aria-label="Job Hunter"
       onNavigate={onNavigate}
-      className="flex min-h-11 w-fit min-w-0 max-w-full items-center rounded-sm"
+      className="flex min-h-(--control-height) w-fit min-w-0 max-w-full items-center rounded-sm"
     >
       <span
         className={

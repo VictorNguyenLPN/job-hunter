@@ -28,10 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang={defaultAppearance.language}
-      data-palette={defaultAppearance.palette}
-    >
+    <html lang={defaultAppearance.language} data-palette="job-hunter">
       <body className="bg-background font-sans text-foreground antialiased">
         {children}
       </body>

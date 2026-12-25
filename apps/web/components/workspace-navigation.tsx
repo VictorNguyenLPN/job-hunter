@@ -3,14 +3,16 @@
 import {
   Activity,
   BriefcaseBusiness,
+  CircleHelp,
   CreditCard,
   FileText,
   LayoutGrid,
   Palette,
   SlidersHorizontal,
+  Workflow,
   Trash2,
   UserRound,
-} from "lucide-react";
+} from "@/components/ui/icons";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -34,12 +36,14 @@ const settingsSections = [
   {
     heading: "Ứng dụng",
     links: [
+      { href: "/settings/automation", label: "Tự động hóa", icon: Workflow },
       { href: "/settings/appearance", label: "Giao diện", icon: Palette },
       {
         href: "/settings/developer",
         label: "Nhà phát triển",
         icon: SlidersHorizontal,
       },
+      { href: "/settings/help", label: "Trợ giúp", icon: CircleHelp },
     ],
   },
 ] as const;
@@ -62,18 +66,19 @@ export function WorkspaceNavigation({
   return (
     <nav
       aria-label={settings ? "Cài đặt" : "Không gian làm việc"}
-      className="space-y-4"
+      className="space-y-(--component-gap)"
     >
       {sections.map(({ heading, links }) => (
         <div key={links[0].href}>
           {heading && (
-            <h2 className="text-muted-foreground sidebar-expanded:block hidden px-3 pb-1 text-xs font-semibold">
+            <h2 className="text-muted-foreground sidebar-expanded:visible invisible truncate px-(--control-padding) pb-1 text-xs font-medium">
               {heading}
             </h2>
           )}
-          <ul className="space-y-1" aria-label={heading}>
+          <ul className="space-y-(--nav-gap)" aria-label={heading}>
             {links.map(({ href, label, icon: Icon }) => {
-              const active = pathname === href;
+              const active =
+                pathname === href || pathname.startsWith(`${href}/`);
 
               return (
                 <li key={href}>
@@ -83,14 +88,17 @@ export function WorkspaceNavigation({
                     onNavigate={onNavigate}
                     title={compact ? label : undefined}
                     className={cn(
-                      "sidebar-expanded:justify-start sidebar-expanded:px-3 flex min-h-9 items-center justify-center gap-3 rounded-lg text-sm font-medium",
+                      "flex min-h-(--control-height) items-center gap-(--control-padding) rounded-lg py-(--row-padding) pr-2 pl-(--control-padding) text-sm leading-5 font-medium",
                       active
-                        ? "bg-accent text-accent-foreground"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                        : "hover:bg-sidebar-hover",
                     )}
                   >
-                    <Icon aria-hidden="true" className="size-5 shrink-0" />
-                    <span className="sr-only sidebar-expanded:not-sr-only">
+                    <Icon
+                      aria-hidden="true"
+                      className="size-(--icon-size-lg) shrink-0"
+                    />
+                    <span className="sr-only sidebar-expanded:not-sr-only sidebar-expanded:truncate">
                       {label}
                     </span>
                   </Link>

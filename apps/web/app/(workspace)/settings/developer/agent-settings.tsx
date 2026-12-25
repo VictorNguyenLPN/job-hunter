@@ -1,56 +1,31 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { SettingsSelect } from "@/components/settings-select";
 import { Button } from "@/components/ui/button";
+import {
+  agentOptions as options,
+  agentStorageKey,
+  loadAgentPreferences,
+  type AgentPreferences,
+} from "@/lib/agent-preferences";
+import { InitialSettingsScript } from "../initial-settings-script";
 
-const storageKey = "job-hunter:agent-preferences:v1";
-
-const options = {
-  model: [
-    { id: "gemini-3.1-flash-lite", label: "Gemini 3.1 Flash-Lite" },
-    { id: "gemini-3.1-pro-preview", label: "Gemini 3.1 Pro Preview" },
-  ],
-  search: [
-    { id: "brave", label: "Brave Search" },
-    { id: "tavily", label: "Tavily Search" },
-  ],
-} as const;
-
-type AgentPreferences = {
-  [Key in keyof typeof options]: (typeof options)[Key][number]["id"];
+export const agentDescriptions = {
+  model: "Mô hình dùng để đọc hồ sơ, phân tích mô tả công việc và soạn CV.",
+  search: "Nguồn tìm kiếm dùng để khám phá tin tuyển dụng công khai.",
+  note: "Cấu hình đã lưu áp dụng cho lần quét việc làm và soạn CV tiếp theo. Bản mẫu mô phỏng kết quả ngay trong trình duyệt.",
 };
 
-const defaultPreferences: AgentPreferences = {
-  model: options.model[0].id,
-  search: options.search[0].id,
-};
-
-function loadPreferences(): AgentPreferences {
-  try {
-    const saved = JSON.parse(
-      localStorage.getItem(storageKey) ?? "null",
-    ) as Partial<AgentPreferences> | null;
-    return {
-      model:
-        options.model.find(({ id }) => id === saved?.model)?.id ??
-        defaultPreferences.model,
-      search:
-        options.search.find(({ id }) => id === saved?.search)?.id ??
-        defaultPreferences.search,
-    };
-  } catch {
-    return defaultPreferences;
-  }
-}
+const initialControls = `{
+  const preferences = (${loadAgentPreferences})(${JSON.stringify(agentStorageKey)}, ${JSON.stringify(options)});
+  document.getElementById("agent-model").value = preferences.model;
+  document.getElementById("agent-search").value = preferences.search;
+}`;
 
 export function AgentSettings() {
-  const [preferences, setPreferences] = useState(defaultPreferences);
+  const [preferences, setPreferences] = useState(loadAgentPreferences);
   const [status, setStatus] = useState("");
-
-  useEffect(() => {
-    setPreferences(loadPreferences());
-  }, []);
 
   function updatePreference(field: keyof AgentPreferences, value: string) {
     const option = options[field].find(({ id }) => id === value);
@@ -64,7 +39,7 @@ export function AgentSettings() {
     event.preventDefault();
 
     try {
-      localStorage.setItem(storageKey, JSON.stringify(preferences));
+      localStorage.setItem(agentStorageKey, JSON.stringify(preferences));
       setStatus("Đã lưu cấu hình trên trình duyệt.");
     } catch {
       setStatus("Trình duyệt không cho phép lưu cấu hình.");
@@ -72,11 +47,14 @@ export function AgentSettings() {
   }
 
   return (
-    <form onSubmit={savePreferences} className="border-border border-t">
+    <form
+      onSubmit={savePreferences}
+      className="workspace-panel workspace-rows @container"
+    >
       <SettingsSelect
         id="agent-model"
         label="Mô hình ngôn ngữ (LLM)"
-        description="Mô hình dùng để đọc hồ sơ, phân tích mô tả công việc và soạn CV."
+        description={agentDescriptions.model}
         value={preferences.model}
         onChange={(event) => updatePreference("model", event.target.value)}
       >
@@ -89,7 +67,7 @@ export function AgentSettings() {
       <SettingsSelect
         id="agent-search"
         label="Công cụ tìm kiếm"
-        description="Nguồn tìm kiếm dùng để khám phá tin tuyển dụng công khai."
+        description={agentDescriptions.search}
         value={preferences.search}
         onChange={(event) => updatePreference("search", event.target.value)}
       >
@@ -99,16 +77,18 @@ export function AgentSettings() {
           </option>
         ))}
       </SettingsSelect>
-      <p className="text-muted-foreground pt-4 text-sm">
-        Bản mẫu lưu lựa chọn trên trình duyệt và chưa gửi yêu cầu tới nhà cung
-        cấp.
-      </p>
-      <div className="flex flex-wrap items-center gap-3 pt-4">
-        <Button type="submit">Lưu cấu hình</Button>
-        <p role="status" className="text-muted-foreground text-sm">
-          {status}
+      <div className="space-y-(--row-padding) py-(--cell-padding)">
+        <p className="text-muted-foreground text-sm text-pretty">
+          {agentDescriptions.note}
         </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <Button type="submit">Lưu cấu hình</Button>
+          <p role="status" className="text-muted-foreground text-sm">
+            {status}
+          </p>
+        </div>
       </div>
+      <InitialSettingsScript source={initialControls} />
     </form>
   );
 }

@@ -33,7 +33,12 @@ export function useProfileMutation() {
     }
   }
 
-  return { pending, feedback, mutate };
+  return {
+    pending,
+    feedback,
+    mutate,
+    clearFeedback: () => setFeedback(undefined),
+  };
 }
 
 export function MutationFeedback({ feedback }: { feedback?: Feedback }) {

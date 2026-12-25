@@ -1,4 +1,5 @@
 import {
+  documentVersion,
   isDocumentId,
   profileAttachment,
   profileNotFound,
@@ -16,10 +17,12 @@ export const GET = withProfileSession(
     if (!isDocumentId(id)) return profileNotFound();
     const document = await downloadDocument(ownerId, id);
     if (!document) return profileNotFound();
-    return profileAttachment(
+    const response = profileAttachment(
       new Uint8Array(document.content),
       document.filename,
       "application/octet-stream",
     );
+    response.headers.set("ETag", documentVersion(document.content));
+    return response;
   },
 );

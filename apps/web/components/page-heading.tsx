@@ -1,25 +1,40 @@
 import type { ReactNode } from "react";
+import { MobileMenuButton } from "@/components/workspace-sidebar";
 
 export function PageHeading({
   title,
   description,
   action,
+  toolbar,
 }: {
   title: string;
-  description: string;
+  description?: string;
   action?: ReactNode;
+  toolbar?: ReactNode;
 }) {
   return (
-    <header className="flex flex-wrap items-end justify-between gap-4">
-      <div className="min-w-0 space-y-2">
-        <h1 className="text-[1.75rem]/9 font-bold tracking-tight md:text-4xl/11">
+    <header className="@container">
+      <div className="border-border grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-y-(--field-gap) border-b py-(--field-gap)">
+        <MobileMenuButton />
+        <h1 className="col-start-2 row-start-1 flex min-h-(--control-height) items-center justify-center text-center text-base font-medium tracking-normal">
           {title}
         </h1>
-        <p className="text-muted-foreground max-w-xl text-pretty">
+        {action && (
+          <div className="col-start-3 row-start-1 justify-self-end">
+            {action}
+          </div>
+        )}
+        {toolbar && (
+          <div className="col-span-3 row-start-2 @2xl:col-span-1 @2xl:col-start-3 @2xl:row-start-1 @2xl:justify-self-end">
+            {toolbar}
+          </div>
+        )}
+      </div>
+      {description && (
+        <p className="text-muted-foreground mx-auto mt-(--cell-padding) max-w-xl text-center text-sm text-pretty">
           {description}
         </p>
-      </div>
-      {action}
+      )}
     </header>
   );
 }

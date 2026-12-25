@@ -11,15 +11,13 @@ export default async function SignUpPage() {
 
   return (
     <>
-      <h1 className="text-[1.75rem]/9 font-bold tracking-tight md:text-4xl/11">
-        Tạo tài khoản
-      </h1>
+      <h1>Tạo tài khoản</h1>
       <CredentialsForm mode="sign-up" />
       <p className="text-muted-foreground text-center text-sm">
         Đã có tài khoản?{" "}
         <Link
           href="/sign-in"
-          className="text-foreground inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+          className="text-foreground inline-flex min-h-(--control-height) items-center font-semibold underline underline-offset-4"
         >
           Đăng nhập
         </Link>

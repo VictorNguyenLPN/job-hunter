@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { X } from "@/components/ui/icons";
 import { useState, type FormEvent, type RefObject } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -51,7 +51,7 @@ export function ContactDialog({
       }}
       className="border-border bg-card text-card-foreground backdrop:bg-foreground/30 fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-md overflow-y-auto rounded-lg border p-0 shadow-lg"
     >
-      <div className="space-y-4 p-4 sm:p-6">
+      <div className="space-y-(--cell-padding) p-(--panel-padding)">
         <div className="flex items-center justify-between gap-3">
           <h2 id="contact-title" className="text-2xl font-semibold">
             Liên hệ
@@ -68,8 +68,8 @@ export function ContactDialog({
         <p id="contact-description" className="text-muted-foreground text-sm">
           Mở bản nháp trong ứng dụng email để kiểm tra và gửi.
         </p>
-        <form onSubmit={composeEmail} className="space-y-4">
-          <div className="space-y-2">
+        <form onSubmit={composeEmail} className="space-y-(--cell-padding)">
+          <div className="space-y-(--field-gap)">
             <Label htmlFor="contact-recipient">Người nhận</Label>
             <Input
               id="contact-recipient"
@@ -79,11 +79,11 @@ export function ContactDialog({
               required
             />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-(--field-gap)">
             <Label htmlFor="contact-subject">Tiêu đề</Label>
             <Input id="contact-subject" name="subject" required />
           </div>
-          <div className="space-y-2">
+          <div className="space-y-(--field-gap)">
             <Label htmlFor="contact-message">Nội dung</Label>
             <Textarea id="contact-message" name="message" rows={4} required />
           </div>

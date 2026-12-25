@@ -14,54 +14,53 @@ export default async function UsageSettingsPage() {
   const usedCredits = creditLimit - remainingCredits;
 
   return (
-    <div className="max-w-3xl space-y-8">
-      <PageHeading
-        title="Mức sử dụng"
-        description="Theo dõi số credit đã dùng và số dư của tài khoản mẫu."
-      />
+    <div className="max-w-3xl space-y-(--workspace-gap)">
+      <PageHeading title="Mức sử dụng" />
       <section
         aria-labelledby="credit-balance"
-        className="border-border space-y-5 rounded-lg border p-4 sm:p-6"
+        className="space-y-(--component-gap)"
       >
         <h2 id="credit-balance" className="text-xl font-semibold">
           Số dư credit
         </h2>
-        <dl className="grid gap-4 sm:grid-cols-3">
-          <div>
-            <dt className="text-muted-foreground text-sm">Còn lại</dt>
-            <dd className="text-2xl font-semibold tabular-nums">
-              {remainingCredits}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground text-sm">Đã dùng</dt>
-            <dd className="text-2xl font-semibold tabular-nums">
-              {usedCredits}
-            </dd>
-          </div>
-          <div>
-            <dt className="text-muted-foreground text-sm">Hạn mức</dt>
-            <dd className="text-2xl font-semibold tabular-nums">
-              {creditLimit}
-            </dd>
-          </div>
-        </dl>
-        <div
-          role="meter"
-          aria-label="Credit còn lại"
-          aria-valuemin={0}
-          aria-valuemax={creditLimit}
-          aria-valuenow={remainingCredits}
-          className="bg-muted h-1.5 overflow-hidden rounded-full"
-        >
+        <div className="workspace-panel space-y-(--cell-padding) p-(--panel-padding)">
+          <dl className="grid grid-cols-3 gap-2 sm:gap-4">
+            <div>
+              <dt className="text-muted-foreground text-sm">Còn lại</dt>
+              <dd className="text-2xl font-semibold tabular-nums">
+                {remainingCredits}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground text-sm">Đã dùng</dt>
+              <dd className="text-2xl font-semibold tabular-nums">
+                {usedCredits}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted-foreground text-sm">Hạn mức</dt>
+              <dd className="text-2xl font-semibold tabular-nums">
+                {creditLimit}
+              </dd>
+            </div>
+          </dl>
           <div
-            className="bg-muted-foreground h-full rounded-full"
-            style={{ width: `${(remainingCredits / creditLimit) * 100}%` }}
-          />
+            role="meter"
+            aria-label="Credit còn lại"
+            aria-valuemin={0}
+            aria-valuemax={creditLimit}
+            aria-valuenow={remainingCredits}
+            className="bg-muted h-1.5 overflow-hidden rounded-full"
+          >
+            <div
+              className="bg-muted-foreground h-full rounded-full"
+              style={{ width: `${(remainingCredits / creditLimit) * 100}%` }}
+            />
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/settings/billing">Xem gói hiện tại</Link>
+          </Button>
         </div>
-        <Button asChild variant="outline">
-          <Link href="/settings/billing">Xem gói hiện tại</Link>
-        </Button>
       </section>
     </div>
   );

@@ -6,7 +6,12 @@ import { cache } from "react";
 import { createAuth } from "./auth-options.mts";
 import { getDatabasePool } from "./db";
 
-export type AccountUser = { id: string; name: string; email: string };
+export type AccountUser = {
+  id: string;
+  name: string;
+  email: string;
+  image: string | null;
+};
 
 let auth: ReturnType<typeof createAuth> | undefined;
 
@@ -25,6 +30,11 @@ export async function requireUser(): Promise<AccountUser> {
   const session = await getSession();
   if (!session) redirect("/sign-in");
 
-  const { id, name, email } = session.user;
-  return { id, name, email };
+  const { id, name, email, image } = session.user;
+  return {
+    id,
+    name,
+    email,
+    image: image?.startsWith("data:image/webp;base64,") ? image : null,
+  };
 }

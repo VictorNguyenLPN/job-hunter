@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "@/components/ui/icons";
 import { Button } from "@/components/ui/button";
 import { updateWorkspaceAppearance } from "@/lib/workspace-appearance";
 import { loadAppearance } from "../../../assets/brand/appearance";
