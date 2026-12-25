@@ -15,7 +15,7 @@ import {
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ContactDialog } from "@/components/contact-dialog";
-import { DefaultAvatar } from "@/components/default-avatar";
+import { AccountAvatar } from "@/components/default-avatar";
 import type { AccountUser } from "@/lib/auth";
 import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
@@ -61,7 +61,7 @@ function AccountIdentity({
 }) {
   return (
     <>
-      <DefaultAvatar accountId={user.id} />
+      <AccountAvatar accountId={user.id} image={user.image} />
       <span
         className={cn(
           "min-w-0 flex-1 text-left",

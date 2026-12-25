@@ -276,13 +276,13 @@ function Account() {
       <div className="@container space-y-(--section-gap)">
         <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1">
           <Skeleton className="row-span-2 size-11 rounded-full @sm:size-14" />
-          <Line className="w-40 @xs:text-xl" />
-          <Skeleton className="h-(--control-height) w-(--icon-button-size) rounded-lg @xs:row-span-2 @lg:w-40" />
-          <p className="col-start-2 text-sm wrap-anywhere @max-xs:col-span-2">
+          <Line className="w-40 text-base @xs:text-xl" />
+          <Skeleton className="size-(--icon-button-size) rounded-lg @lg:row-span-2 @lg:h-(--button-height) @lg:w-44" />
+          <p className="col-start-2 text-sm wrap-anywhere @max-lg:col-span-2">
             <SkeletonText>{demoCandidate.email}</SkeletonText>
           </p>
         </div>
-        <div className="space-y-(--cell-padding)">
+        <div className="space-y-(--component-gap)">
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <p className="text-xl font-semibold text-balance">
               <SkeletonText>Hoạt động trong năm qua</SkeletonText>
@@ -322,7 +322,7 @@ function Account() {
           </div>
         </div>
       </div>
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-44 text-xl" />
         <div className="workspace-panel flex flex-col gap-2 p-(--panel-padding)">
           <Line className="w-40 text-sm" />
@@ -333,7 +333,7 @@ function Account() {
           </div>
         </div>
       </div>
-      <div className="space-y-(--cell-padding)">
+      <div className="space-y-(--component-gap)">
         <Line className="w-40 text-xl" />
         <div className="workspace-panel workspace-rows">
           {[0, 1].map((row) => (
@@ -347,6 +347,13 @@ function Account() {
               </div>
             </div>
           ))}
+          <div className="py-(--row-padding)">
+            <div className="flex min-h-(--control-height) items-center gap-(--control-padding) text-sm">
+              <Skeleton className="size-(--icon-size)" />
+              <SkeletonText>Đổi mật khẩu</SkeletonText>
+              <Skeleton className="ml-auto size-(--icon-size)" />
+            </div>
+          </div>
         </div>
       </div>
     </>
