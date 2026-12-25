@@ -58,19 +58,14 @@ export const appearanceOptions = {
     { id: "larger", label: "Rất lớn", value: 4 },
   ],
   density: [
-    { id: "narrow", label: "Hẹp" },
-    { id: "compact", label: "Gọn" },
-    { id: "default", label: "Tiêu chuẩn" },
-    { id: "comfortable", label: "Thoáng" },
+    { id: "narrow", label: "Gọn" },
+    { id: "compact", label: "Tiêu chuẩn" },
+    { id: "default", label: "Thoáng" },
   ],
   motion: [
     { id: "none", label: "Không" },
     { id: "fade", label: "Fade in" },
     { id: "smooth", label: "Smooth" },
-  ],
-  motionPriority: [
-    { id: "performance", label: "Độ mượt" },
-    { id: "effects", label: "Nhiều hiệu ứng" },
   ],
 } as const;
 
@@ -90,9 +85,8 @@ export const defaultAppearance = {
   font: "openai-sans",
   fontWeight: "400",
   textSize: "default",
-  density: "default",
+  density: "compact",
   motion: "smooth",
-  motionPriority: "performance",
 } as const satisfies Appearance;
 
 export const appearanceStorageKey = "job-hunter:appearance:v1";
@@ -109,10 +103,12 @@ function appearanceRuntime(
   function normalizeAppearance(value?: unknown): Appearance {
     const preferences =
       value && typeof value === "object"
-        ? (value as Partial<Record<keyof Appearance, unknown>>)
+        ? (value as Partial<
+            Record<keyof Appearance | "motionPriority", unknown>
+          >)
         : {};
     const saved =
-      preferences.motion === "reduced"
+      preferences.motion === "reduced" || preferences.motionPriority === "off"
         ? { ...preferences, motion: "none" }
         : preferences;
     const settings = Object.keys(appearanceOptions) as AppearanceSetting[];
@@ -127,6 +123,9 @@ function appearanceRuntime(
         )?.id ?? defaultAppearance[key],
       ]),
     ) as Appearance;
+    if (saved.density === "comfortable") {
+      appearance.density = "default";
+    }
     if (
       typeof saved.customColor === "string" &&
       /^#[0-9a-f]{6}$/i.test(saved.customColor)
@@ -180,7 +179,6 @@ function appearanceRuntime(
     root.dataset.textSize = appearance.textSize;
     root.dataset.density = appearance.density;
     root.dataset.motion = appearance.motion;
-    root.dataset.motionPriority = appearance.motionPriority;
     root.lang = appearance.language;
 
     if (font) {

@@ -12,7 +12,9 @@ import { agentDescriptions } from "./developer/agent-settings";
 import { guideSteps, policySections } from "./help/content";
 import { HelpPanel } from "./help/help-panel";
 import { activityLabels } from "./account/account-activity";
-import { appearanceDescriptions } from "./appearance/appearance-settings";
+import { TextSettings } from "./appearance/appearance-settings";
+import { DensityPreview, MotionPreview } from "./appearance/appearance-preview";
+import { AppearanceOptions } from "./appearance/appearance-options";
 
 function Developer() {
   return (
@@ -36,7 +38,7 @@ function Developer() {
           <p className="text-sm text-pretty">
             <SkeletonText>{agentDescriptions.note}</SkeletonText>
           </p>
-          <Skeleton className="h-(--control-height) w-32 rounded-lg" />
+          <SkeletonButton>Lưu cấu hình</SkeletonButton>
         </div>
       </div>
     </>
@@ -64,7 +66,7 @@ function Automation() {
             </div>
           ))}
           <div className="py-(--cell-padding)">
-            <Skeleton className="h-(--control-height) w-32 rounded-lg" />
+            <SkeletonButton>Lưu tùy chọn</SkeletonButton>
           </div>
         </div>
       </div>
@@ -122,37 +124,12 @@ function PermissionRow({
   );
 }
 
-function AppearanceSelect({
-  label,
-  description,
-}: {
-  label: string;
-  description?: keyof typeof appearanceDescriptions;
-}) {
-  return (
-    <div className="grid grid-cols-[minmax(0,1fr)_clamp(9.5rem,55%,14rem)] items-center gap-x-(--field-gap) gap-y-1 @sm:gap-x-(--cell-padding)">
-      <p className="setting-heading text-sm text-balance">
-        <SkeletonText>{label}</SkeletonText>
-      </p>
-      <Skeleton className="col-start-2 row-start-1 h-(--control-height) w-full rounded-lg @md:row-span-2" />
-      {description && (
-        <p
-          data-description={description}
-          className="col-span-2 row-start-2 text-sm text-pretty @md:col-span-1"
-        >
-          <SkeletonText>{appearanceDescriptions[description]}</SkeletonText>
-        </p>
-      )}
-    </div>
-  );
-}
-
 function Appearance() {
   return (
     <div className="space-y-(--section-gap)">
       <PageHeading title="Giao diện" />
       <div className="space-y-(--workspace-gap)">
-        <div className="space-y-(--cell-padding)">
+        <div className="space-y-(--component-gap)">
           <Line className="w-20 text-xl" />
           <div className="workspace-panel workspace-rows @container">
             <div className="grid grid-cols-4 gap-(--field-gap) py-(--cell-padding) @sm:grid-cols-[1.5fr_repeat(3,minmax(0,1fr))] @sm:gap-x-(--cell-padding)">
@@ -171,23 +148,9 @@ function Appearance() {
                 </div>
               ))}
             </div>
-            <div className="space-y-(--row-padding) py-(--cell-padding)">
+            <div className="space-y-(--component-gap) py-(--cell-padding)">
               <div className="space-y-(--field-gap)">
-                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-                  <p className="setting-heading text-sm">
-                    <SkeletonText>Bảng màu</SkeletonText>
-                  </p>
-                  <div className="skeleton flex h-(--control-height) items-center rounded-lg p-1 text-sm font-medium whitespace-nowrap">
-                    {appearanceOptions.paletteMode.map(({ id, label }) => (
-                      <span
-                        key={id}
-                        className="px-2 text-transparent @sm:px-(--control-padding)"
-                      >
-                        {label}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+                <AppearanceOptions setting="paletteMode" label="Bảng màu" />
                 <div className="grid w-fit grid-cols-5 @xl:grid-cols-10">
                   {appearanceOptions.palette.map(({ id }) => (
                     <div
@@ -203,65 +166,22 @@ function Appearance() {
             </div>
           </div>
         </div>
-        <div className="space-y-(--cell-padding)">
-          <Line className="w-48 text-xl" />
+        <div className="space-y-(--component-gap)">
+          <Line className="w-60 text-xl" />
           <div className="workspace-panel workspace-rows @container">
-            <div className="py-(--cell-padding)">
-              <AppearanceSelect label="Ngôn ngữ hệ thống" />
-            </div>
-            <div className="space-y-(--row-padding) py-(--cell-padding)">
-              <AppearanceSelect label="Phông chữ" description="font" />
-              <Skeleton className="h-(--preview-height) w-full rounded-lg @xl:h-[calc(var(--preview-height)+1rem)]" />
-            </div>
-            {[0, 1].map((index) => (
-              <div
-                key={index}
-                className="space-y-(--row-padding) py-(--cell-padding)"
-              >
-                <div>
-                  <Line className="mb-1 w-32 text-sm" />
-                  <div className="flex h-(--control-height) items-center">
-                    <Skeleton className="h-1 w-full" />
-                  </div>
-                  <div className="flex items-baseline justify-between">
-                    <Line
-                      className={index === 0 ? "w-3 text-xs" : "w-3 text-base"}
-                    />
-                    <Line className="w-12 text-xs" />
-                    <Line
-                      className={index === 0 ? "w-3 text-xl" : "w-3 text-base"}
-                    />
-                  </div>
-                </div>
-                <Skeleton className="h-(--preview-height) w-full rounded-lg @xl:h-[calc(var(--preview-height)+1rem)]" />
-              </div>
-            ))}
+            <TextSettings />
           </div>
         </div>
-        <div className="space-y-(--cell-padding)">
+        <div className="space-y-(--component-gap)">
           <Line className="w-40 text-xl" />
           <div className="workspace-panel workspace-rows @container">
-            <div className="space-y-(--row-padding) py-(--cell-padding)">
-              <AppearanceSelect label="Mật độ hiển thị" description="density" />
-              <div className="bg-muted/60 @container rounded-lg border border-transparent p-(--control-padding) @sm:p-(--cell-padding)">
-                <div className="workspace-panel mx-auto max-w-md divide-y divide-(--border)">
-                  {[0, 1, 2].map((row) => (
-                    <div
-                      key={row}
-                      className="flex min-h-(--control-height) items-center gap-(--control-padding) p-(--row-padding)"
-                    >
-                      <Skeleton className="size-(--row-icon-size) rounded-lg" />
-                      <Skeleton className="h-4 w-1/2" />
-                      <Skeleton className="ml-auto h-4 w-10" />
-                    </div>
-                  ))}
-                </div>
-              </div>
+            <div className="space-y-(--component-gap) py-(--cell-padding)">
+              <AppearanceOptions setting="density" label="Mật độ hiển thị" />
+              <DensityPreview loading />
             </div>
-            <div className="space-y-(--row-padding) py-(--cell-padding)">
-              <AppearanceSelect label="Hiệu ứng" />
-              <AppearanceSelect label="Ưu tiên" description="motionPriority" />
-              <Skeleton className="h-(--preview-height) w-full rounded-lg @xl:h-[calc(var(--preview-height)+1rem)]" />
+            <div className="space-y-(--component-gap) py-(--cell-padding)">
+              <AppearanceOptions setting="motion" label="Hiệu ứng" />
+              <MotionPreview />
             </div>
           </div>
         </div>

@@ -1,11 +1,24 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
-import { Check, Monitor, Moon, Plus, Sun } from "@/components/ui/icons";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  Check,
+  Monitor,
+  Moon,
+  Plus,
+  Sun,
+} from "@/components/ui/icons";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
+import { Line, Skeleton, SkeletonText } from "@/components/ui/skeleton";
 import { InitialSettingsScript } from "../initial-settings-script";
-import { AppearancePreview, ThemePreview } from "./appearance-preview";
+import { AppearanceOptions } from "./appearance-options";
+import {
+  AppearancePreview,
+  DensityPreview,
+  MotionPreview,
+  ThemePreview,
+} from "./appearance-preview";
 import {
   appearanceChangedEvent,
   updateWorkspaceAppearance,
@@ -15,45 +28,11 @@ import {
   loadAppearance,
   normalizeAppearance,
   type Appearance,
-  type AppearanceSetting,
 } from "../../../../../../assets/brand/appearance";
 
-const groups = [
-  {
-    id: "appearance-colors",
-    title: "Chủ đề",
-    fields: [
-      { setting: "theme", label: "Chế độ hiển thị" },
-      { setting: "palette", label: "Bảng màu" },
-    ],
-  },
-  {
-    id: "appearance-text",
-    title: "Ngôn ngữ và văn bản",
-    fields: [
-      { setting: "language", label: "Ngôn ngữ hệ thống" },
-      { setting: "font", label: "Phông chữ" },
-      { setting: "fontWeight", label: "Độ đậm chữ và biểu tượng" },
-      { setting: "textSize", label: "Cỡ chữ và biểu tượng" },
-    ],
-  },
-  {
-    id: "appearance-layout",
-    title: "Bố cục và hiệu ứng",
-    fields: [
-      { setting: "density", label: "Mật độ hiển thị" },
-      { setting: "motion", label: "Hiệu ứng" },
-    ],
-  },
-] as const;
-
 const themeIcons = { light: Sun, dark: Moon, system: Monitor };
-export const appearanceDescriptions = {
-  density: "Điều chỉnh kích thước điều khiển và khoảng cách giữa các mục.",
-  font: "Nếu thiết bị chưa có OpenAI Sans, ứng dụng sẽ dùng Geist Sans.",
-  motionPriority:
-    "Giảm chuyển động phụ hoặc thêm hiệu ứng cho nút bấm và danh sách.",
-};
+const fontHint =
+  "Nếu thiết bị chưa có OpenAI Sans, ứng dụng sẽ dùng Geist Sans.";
 const textSliders = {
   fontWeight: appearanceOptions.fontWeight,
   textSize: appearanceOptions.textSize,
@@ -63,7 +42,7 @@ const textSliders = {
 const initialControls = `{
   const settings = document.documentElement.dataset;
   if (settings.theme) {
-    for (const name of ["theme", "palette", "paletteMode"]) {
+    for (const name of ["theme", "palette", "paletteMode", "density", "motion"]) {
       for (const radio of document.getElementsByName("appearance-" + name)) {
         radio.checked = radio.value === settings[name];
       }
@@ -75,10 +54,9 @@ const initialControls = `{
     const picker = document.getElementById("appearance-custom-color");
     picker.value = document.documentElement.style.getPropertyValue("--custom-color") || picker.value;
     picker.parentElement.dataset.selected = String(settings.palette === "custom");
-    for (const name of ["density", "font", "motion", "motionPriority"]) {
+    for (const name of ["font", "iconSet"]) {
       document.getElementById("appearance-" + name).value = settings[name];
     }
-    document.getElementById("appearance-motionPriority").disabled = settings.motion === "none";
     for (const [name, options] of Object.entries(${JSON.stringify(textSliders)})) {
       const selected = options.find(option => option.id === settings[name]);
       const slider = document.getElementById("appearance-" + name);
@@ -87,9 +65,9 @@ const initialControls = `{
       slider.setAttribute("aria-valuetext", selected.label);
       document.getElementById(slider.id + "-label").textContent = selected.label;
     }
-    const hint = document.getElementById("appearance-font-description");
-    hint.hidden = settings.font !== "openai-sans";
-    if (hint.hidden) document.getElementById("appearance-font").removeAttribute("aria-describedby");
+    if (settings.font !== "openai-sans") {
+      document.getElementById("appearance-font").removeAttribute("aria-describedby");
+    }
   }
 }`;
 
@@ -133,43 +111,12 @@ function ThemePicker({
               <ThemePreview scheme={option.scheme} appearance={appearance} />
             </div>
             <span className="text-muted-foreground flex min-h-8 items-center justify-center gap-1.5 text-center text-xs font-normal text-balance @lg:text-sm">
-              <Icon
-                aria-hidden="true"
-                className="hidden shrink-0 @lg:block"
-              />
+              <Icon aria-hidden="true" className="hidden shrink-0 @lg:block" />
               {option.label}
             </span>
           </label>
         );
       })}
-    </div>
-  );
-}
-
-function PaletteModePicker({ appearance }: { appearance: Appearance }) {
-  return (
-    <div
-      role="radiogroup"
-      aria-label="Phạm vi áp dụng màu"
-      className="bg-muted inline-flex rounded-lg p-1"
-    >
-      {appearanceOptions.paletteMode.map(({ id, label }) => (
-        <label key={id} className="-my-1 cursor-pointer py-1">
-          <input
-            type="radio"
-            name="appearance-paletteMode"
-            value={id}
-            checked={appearance.paletteMode === id}
-            className="peer sr-only"
-            onChange={() =>
-              updateWorkspaceAppearance({ ...appearance, paletteMode: id })
-            }
-          />
-          <span className="text-muted-foreground peer-checked:bg-card peer-checked:text-foreground peer-focus-visible:outline-ring flex min-h-[calc(var(--control-height)-0.5rem)] items-center rounded-md px-2 text-sm font-medium whitespace-nowrap peer-checked:shadow-xs peer-focus-visible:outline-2 @sm:px-(--control-padding)">
-            {label}
-          </span>
-        </label>
-      ))}
     </div>
   );
 }
@@ -186,12 +133,11 @@ function PalettePicker({
   )!;
   return (
     <div className="space-y-(--field-gap)">
-      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-        <span id="appearance-palette" className="setting-heading text-sm">
-          {label}
-        </span>
-        <PaletteModePicker appearance={appearance} />
-      </div>
+      <AppearanceOptions
+        setting="paletteMode"
+        label={label}
+        appearance={appearance}
+      />
       <div className="grid w-fit grid-cols-5 @xl:grid-cols-10">
         <div
           role="radiogroup"
@@ -227,12 +173,12 @@ function PalettePicker({
                     "grid size-7 place-items-center rounded-full border [&_svg]:hidden peer-checked:[&_svg]:block " +
                     (option.id === "default"
                       ? "border-input text-foreground bg-[conic-gradient(var(--secondary)_25%,var(--card)_0_50%,var(--secondary)_0_75%,var(--card)_0)] bg-size-[10px_10px]"
-                      : "bg-(--palette-color) text-primary-foreground border-black/10")
+                      : "bg-(--palette-color) text-foreground border-black/10")
                   }
                 >
                   <Check
                     aria-hidden="true"
-                    className="drop-shadow-[0_1px_1px_#000] [stroke-width:calc(var(--icon-stroke-width,2)+1)]"
+                    className="[stroke-width:calc(var(--icon-stroke-width,2)+1)]"
                   />
                 </span>
               </label>
@@ -278,7 +224,7 @@ function TextSlider({
   setting,
   label,
 }: {
-  appearance: Appearance;
+  appearance?: Appearance;
   setting: keyof typeof textSliders;
   label: string;
 }) {
@@ -286,9 +232,26 @@ function TextSlider({
   const min = options[0].value;
   const max = options[options.length - 1].value;
   const selected =
-    options.find((option) => option.id === appearance[setting]) ?? options[0];
+    options.find((option) => option.id === appearance?.[setting]) ?? options[0];
   const id = `appearance-${setting}`;
   const isWeight = setting === "fontWeight";
+  if (!appearance) {
+    return (
+      <div>
+        <p className="setting-heading mb-1 text-sm">
+          <SkeletonText>{label}</SkeletonText>
+        </p>
+        <div className="flex h-(--control-height) items-center">
+          <Skeleton className="h-1 w-full" />
+        </div>
+        <div className="flex items-baseline justify-between">
+          <Line className={isWeight ? "w-3 text-base" : "w-3 text-xs"} />
+          <Line className="w-12 text-xs" />
+          <Line className={isWeight ? "w-3 text-base" : "w-3 text-xl"} />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="min-w-0">
       <Label htmlFor={id} className="setting-heading mb-1">
@@ -335,104 +298,115 @@ function AppearanceSelect({
   label,
   appearance,
 }: {
-  setting: "language" | "font" | "density" | "motion" | "motionPriority";
+  setting: "language" | "font" | "iconSet";
   label: string;
-  appearance: Appearance;
+  appearance?: Appearance;
 }) {
   const id = `appearance-${setting}`;
-  const description =
-    setting === "density" || setting === "font" || setting === "motionPriority"
-      ? appearanceDescriptions[setting]
-      : undefined;
   const showDescription =
-    !!description && (setting !== "font" || appearance.font === "openai-sans");
+    setting === "font" && appearance?.font === "openai-sans";
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)_clamp(9.5rem,55%,14rem)] items-center gap-x-(--field-gap) gap-y-1 @sm:gap-x-(--cell-padding)">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_55%] items-center gap-(--field-gap) @xl:grid-cols-1">
       <Label htmlFor={id} className="setting-heading text-balance">
-        {label}
+        {appearance ? label : <SkeletonText>{label}</SkeletonText>}
       </Label>
-      {description && (
-        <p
-          id={`${id}-description`}
-          hidden={!showDescription}
-          className="text-muted-foreground col-span-2 row-start-2 text-sm text-pretty @md:col-span-1"
+      {appearance ? (
+        <Select
+          id={id}
+          aria-describedby={showDescription ? `${id}-description` : undefined}
+          className="bg-muted/30 border-input/90"
+          value={appearance[setting]}
+          onChange={(event) =>
+            updateWorkspaceAppearance({
+              ...appearance,
+              [setting]: event.target.value,
+            })
+          }
         >
-          {description}
-        </p>
+          {appearanceOptions[setting].map((option) => (
+            <option
+              key={option.id}
+              value={option.id}
+              disabled={"available" in option && !option.available}
+            >
+              {option.label}
+            </option>
+          ))}
+        </Select>
+      ) : (
+        <Skeleton className="h-(--button-height) w-full rounded-lg" />
       )}
-      <Select
-        id={id}
-        disabled={setting === "motionPriority" && appearance.motion === "none"}
-        aria-describedby={showDescription ? `${id}-description` : undefined}
-        className="bg-muted/30 border-input/90 col-start-2 row-start-1 disabled:cursor-not-allowed disabled:opacity-50 @md:aria-[describedby]:row-span-2"
-        value={appearance[setting]}
-        onChange={(event) =>
-          updateWorkspaceAppearance({
-            ...appearance,
-            [setting]: event.target.value,
-          })
-        }
-      >
-        {appearanceOptions[setting].map((option) => (
-          <option
-            key={option.id}
-            value={option.id}
-            disabled={"available" in option && !option.available}
-          >
-            {option.label}
-          </option>
-        ))}
-      </Select>
     </div>
   );
 }
 
-function AppearanceRow({
-  setting,
-  label,
-  appearance,
-}: {
-  setting: Exclude<
-    AppearanceSetting,
-    "paletteMode" | "motionPriority" | "iconSet"
-  >;
-  label: string;
-  appearance: Appearance;
-}) {
+export function TextSettings({ appearance }: { appearance?: Appearance }) {
   return (
-    <div className="space-y-(--row-padding) py-(--cell-padding)">
-      {setting === "theme" ? (
-        <ThemePicker appearance={appearance} label={label} />
-      ) : setting === "palette" ? (
-        <PalettePicker appearance={appearance} label={label} />
-      ) : setting === "textSize" || setting === "fontWeight" ? (
-        <TextSlider appearance={appearance} setting={setting} label={label} />
+    <div className="space-y-(--component-gap) py-(--cell-padding)">
+      <div className="space-y-(--field-gap)">
+        <div className="grid gap-(--row-padding) @xl:grid-cols-3 @xl:gap-(--component-gap)">
+          <AppearanceSelect
+            setting="language"
+            label="Ngôn ngữ"
+            appearance={appearance}
+          />
+          <AppearanceSelect
+            setting="font"
+            label="Phông chữ"
+            appearance={appearance}
+          />
+          <AppearanceSelect
+            setting="iconSet"
+            label="Bộ biểu tượng"
+            appearance={appearance}
+          />
+        </div>
+        <p
+          id="appearance-font-description"
+          data-description="font"
+          className="text-muted-foreground text-xs text-pretty"
+        >
+          {appearance ? fontHint : <SkeletonText>{fontHint}</SkeletonText>}
+        </p>
+      </div>
+      <TextSlider
+        setting="textSize"
+        label="Cỡ chữ và biểu tượng"
+        appearance={appearance}
+      />
+      <TextSlider
+        setting="fontWeight"
+        label="Độ đậm chữ và biểu tượng"
+        appearance={appearance}
+      />
+      {appearance ? (
+        <AppearancePreview setting="textSize" />
       ) : (
-        <AppearanceSelect
-          setting={setting}
-          label={label}
-          appearance={appearance}
-        />
-      )}
-      {setting === "motion" && (
-        <AppearanceSelect
-          setting="motionPriority"
-          label="Ưu tiên"
-          appearance={appearance}
-        />
-      )}
-      {setting !== "theme" && setting !== "language" && (
-        <AppearancePreview
-          key={
-            setting === "motion"
-              ? `${appearance.motion}-${appearance.motionPriority}`
-              : setting
-          }
-          setting={setting}
-        />
+        <Skeleton className="h-(--preview-height) w-full rounded-lg @xl:h-[calc(var(--preview-height)+1rem)]" />
       )}
     </div>
+  );
+}
+
+function AppearanceSection({
+  id,
+  title,
+  children,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="space-y-(--component-gap)">
+      <h2 id={id} className="text-xl font-semibold">
+        {title}
+      </h2>
+      <div className="workspace-panel workspace-rows @container">
+        {children}
+      </div>
+    </section>
   );
 }
 
@@ -453,26 +427,39 @@ export function AppearanceSettings() {
 
   return (
     <div className="space-y-(--workspace-gap)">
-      {groups.map(({ id, title, fields }) => (
-        <section
-          key={id}
-          aria-labelledby={id}
-          className="space-y-(--cell-padding)"
-        >
-          <h2 id={id} className="text-xl font-semibold">
-            {title}
-          </h2>
-          <div className="workspace-panel workspace-rows @container">
-            {fields.map((field) => (
-              <AppearanceRow
-                key={field.setting}
-                {...field}
-                appearance={appearance}
-              />
-            ))}
-          </div>
-        </section>
-      ))}
+      <AppearanceSection id="appearance-colors" title="Chủ đề">
+        <div className="py-(--cell-padding)">
+          <ThemePicker appearance={appearance} label="Chế độ hiển thị" />
+        </div>
+        <div className="space-y-(--component-gap) py-(--cell-padding)">
+          <PalettePicker appearance={appearance} label="Bảng màu" />
+          <AppearancePreview setting="palette" />
+        </div>
+      </AppearanceSection>
+      <AppearanceSection
+        id="appearance-text"
+        title="Ngôn ngữ, chữ và biểu tượng"
+      >
+        <TextSettings appearance={appearance} />
+      </AppearanceSection>
+      <AppearanceSection id="appearance-layout" title="Bố cục và hiệu ứng">
+        <div className="space-y-(--component-gap) py-(--cell-padding)">
+          <AppearanceOptions
+            setting="density"
+            label="Mật độ hiển thị"
+            appearance={appearance}
+          />
+          <DensityPreview />
+        </div>
+        <div className="space-y-(--component-gap) py-(--cell-padding)">
+          <AppearanceOptions
+            setting="motion"
+            label="Hiệu ứng"
+            appearance={appearance}
+          />
+          <MotionPreview key={appearance.motion} motion={appearance.motion} />
+        </div>
+      </AppearanceSection>
       <InitialSettingsScript source={initialControls} />
     </div>
   );

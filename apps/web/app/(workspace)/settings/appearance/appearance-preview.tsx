@@ -1,21 +1,19 @@
 import {
+  Bot,
   BrainCircuit,
   BriefcaseBusiness,
   FileText,
   Mail,
   MapPin,
-  Menu,
   Moon,
+  RefreshCw,
   Sun,
-  X,
 } from "@/components/ui/icons";
 import Image from "next/image";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
-import type {
-  Appearance,
-  AppearanceSetting,
-} from "../../../../../../assets/brand/appearance";
+import { Fragment, useState } from "react";
+import { IconButton } from "@/components/ui/icon-button";
+import { Skeleton, SkeletonText } from "@/components/ui/skeleton";
+import type { Appearance } from "../../../../../../assets/brand/appearance";
 
 function PreviewMark() {
   return (
@@ -146,17 +144,86 @@ function PalettePreview() {
   );
 }
 
-function DensityPreview() {
+export function MotionPreview({ motion }: { motion?: Appearance["motion"] }) {
+  const [replay, setReplay] = useState(0);
+  const reply =
+    "Mạch Studio cần ứng viên biết React hoặc Vue. Bạn đã dùng React trong dự án Taskboard, nên mình sẽ đưa dự án này lên đầu CV.";
+
   return (
-    <div className="bg-card border-border divide-border mx-auto max-w-md divide-y overflow-hidden rounded-lg border shadow-xs">
+    <div
+      data-appearance-preview="motion"
+      className="bg-muted/60 border-border/60 rounded-lg border p-(--control-padding) @sm:p-(--cell-padding)"
+    >
+      <div className="flex items-center gap-(--field-gap)">
+        {motion ? (
+          <Bot
+            className="text-accent-foreground size-(--icon-size-lg) shrink-0"
+            aria-hidden="true"
+          />
+        ) : (
+          <Skeleton className="size-(--icon-size-lg)" />
+        )}
+        <span className="setting-heading text-sm">
+          {motion ? (
+            "Trợ lý ứng tuyển"
+          ) : (
+            <SkeletonText>Trợ lý ứng tuyển</SkeletonText>
+          )}
+        </span>
+        {motion ? (
+          <IconButton
+            className="ml-auto shrink-0 motion-reduce:invisible"
+            icon={RefreshCw}
+            label="Phát lại hiệu ứng"
+            onClick={() => setReplay((count) => count + 1)}
+          />
+        ) : (
+          <Skeleton className="ml-auto size-(--icon-button-size)" />
+        )}
+      </div>
+      <p
+        key={replay}
+        className="mt-(--field-gap) text-sm leading-relaxed text-pretty"
+      >
+        {motion ? (
+          reply.split(" ").map((word, index) => (
+            <Fragment key={index}>
+              {index > 0 && " "}
+              <span
+                className="inline-block"
+                style={{ animationDelay: `${index * 60}ms` }}
+              >
+                {word}
+              </span>
+            </Fragment>
+          ))
+        ) : (
+          <SkeletonText>{reply}</SkeletonText>
+        )}
+      </p>
+    </div>
+  );
+}
+
+export function DensityPreview({ loading = false }: { loading?: boolean }) {
+  return (
+    <div
+      aria-hidden="true"
+      data-appearance-preview="density"
+      className="text-muted-foreground divide-border w-full divide-y"
+    >
       {[BriefcaseBusiness, FileText, Mail].map((Icon) => (
         <div
           key={Icon.displayName}
-          className="flex min-h-(--control-height) items-center gap-(--control-padding) p-(--row-padding)"
+          className="flex min-h-(--control-height) items-center gap-(--control-padding) py-(--row-padding)"
         >
-          <span className="row-icon">
-            <Icon className="size-5" />
-          </span>
+          {loading ? (
+            <Skeleton className="size-(--row-icon-size) rounded-lg" />
+          ) : (
+            <span className="row-icon">
+              <Icon className="size-(--icon-size-lg)" />
+            </span>
+          )}
           <div className="min-w-0 flex-1 space-y-1.5">
             <span className="bg-muted-foreground/40 block h-2 w-3/4 rounded-full" />
             <span className="bg-muted-foreground/20 block h-1.5 w-1/2 rounded-full" />
@@ -168,85 +235,23 @@ function DensityPreview() {
   );
 }
 
-function MotionPreview() {
-  const [open, setOpen] = useState(true);
-
-  return (
-    <div className="flex h-full items-center justify-between gap-(--control-padding) px-(--control-padding)">
-      <div
-        aria-hidden="true"
-        className="bg-card border-border flex h-[calc(var(--control-height)+2rem)] min-w-0 flex-1 overflow-hidden rounded-md border"
-      >
-        <div
-          data-open={open}
-          className="menu-preview bg-sidebar border-border grid w-1/2 shrink-0 place-items-center border-r"
-        >
-          <PreviewMark />
-        </div>
-        <div className="menu-preview-content min-w-0 flex-1 space-y-(--field-gap) p-(--control-padding)">
-          <span className="bg-muted-foreground/40 block h-2 w-1/2 rounded-full" />
-          <span className="bg-border block h-2 w-3/4 rounded-full" />
-          <span className="bg-border block h-2 w-2/3 rounded-full" />
-        </div>
-      </div>
-      <Button
-        variant="outline"
-        className="shrink-0 @max-sm:size-(--icon-button-size) @max-sm:p-0 @sm:w-40"
-        aria-expanded={open}
-        aria-label={open ? "Đóng menu mẫu" : "Mở menu mẫu"}
-        onClick={() => setOpen(!open)}
-      >
-        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-        <span className="hidden @sm:inline">
-          {open ? "Đóng menu" : "Mở menu"}
-        </span>
-      </Button>
-    </div>
-  );
-}
-
 export function AppearancePreview({
   setting,
 }: {
-  setting: Exclude<
-    AppearanceSetting,
-    "theme" | "language" | "paletteMode" | "motionPriority"
-  >;
+  setting: "palette" | "textSize";
 }) {
   return (
     <div
-      aria-hidden={setting !== "motion"}
+      aria-hidden="true"
       data-appearance-preview={setting}
       className={
-        "bg-muted/60 text-muted-foreground border-border/60 @container overflow-hidden rounded-lg border " +
+        "text-muted-foreground border-border/60 @container overflow-hidden rounded-lg border " +
         (setting === "palette"
-          ? "h-[calc(8rem+2*var(--cell-padding))] @xl:h-[calc(10rem+2*var(--cell-padding))]"
-          : setting === "density"
-            ? "p-(--control-padding) @sm:p-(--cell-padding)"
-            : "h-(--preview-height) @xl:h-[calc(var(--preview-height)+1rem)]")
+          ? "bg-muted/60 h-[calc(8rem+2*var(--cell-padding))] @xl:h-[calc(10rem+2*var(--cell-padding))]"
+          : "bg-muted/60 h-(--preview-height) @xl:h-[calc(var(--preview-height)+1rem)]")
       }
     >
       {setting === "palette" && <PalettePreview />}
-      {setting === "font" && (
-        <div className="flex h-full flex-col items-center justify-center gap-2">
-          <span className="text-3xl font-medium tracking-tight sm:text-4xl">
-            Aa
-          </span>
-          <span className="text-sm font-medium">Ứng tuyển</span>
-        </div>
-      )}
-      {setting === "fontWeight" && (
-        <div className="flex h-full flex-col items-center justify-center gap-1 px-(--control-padding) text-center">
-          <p className="text-foreground flex items-center gap-2 text-lg font-medium">
-            <FileText className="size-5 shrink-0" />
-            Hồ sơ ứng tuyển
-          </p>
-          <p className="flex items-center gap-1.5 text-sm font-normal">
-            <MapPin className="shrink-0" />
-            Thiết kế sản phẩm · Hà Nội
-          </p>
-        </div>
-      )}
       {setting === "textSize" && (
         <div className="flex h-full flex-col items-center justify-center gap-1 px-(--control-padding)">
           <p className="text-foreground flex items-center gap-2 text-base font-medium">
@@ -262,8 +267,6 @@ export function AppearancePreview({
           </p>
         </div>
       )}
-      {setting === "density" && <DensityPreview />}
-      {setting === "motion" && <MotionPreview />}
     </div>
   );
 }

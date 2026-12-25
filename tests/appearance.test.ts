@@ -25,7 +25,6 @@ describe("initial appearance script", () => {
       textSize: "larger",
       density: "compact",
       motion: "fade",
-      motionPriority: "effects",
     };
     runInNewContext(initialAppearanceScript(), {
       document: { documentElement: root },
@@ -66,30 +65,21 @@ describe("loadAppearance", () => {
       textSize: "larger",
       density: "narrow",
       motion: "fade",
-      motionPriority: "effects",
     };
     saveAppearance(preferences, storage);
     expect(loadAppearance(storage)).toEqual(preferences);
   });
 
-  it("keeps motion style and priority independent when restoring settings", () => {
-    const restore = (motion: string, motionPriority?: string) =>
-      loadAppearance({
+  it("preserves the selected motion style for older active priorities", () => {
+    for (const [motion, motionPriority] of [
+      ["fade", "performance"],
+      ["smooth", "effects"],
+    ]) {
+      const appearance = loadAppearance({
         getItem: () => JSON.stringify({ motion, motionPriority }),
-        setItem: () => {},
       });
-    expect(restore("fade")).toMatchObject({
-      motion: "fade",
-      motionPriority: "performance",
-    });
-    expect(restore("none", "effects")).toMatchObject({
-      motion: "none",
-      motionPriority: "effects",
-    });
-    expect(restore("smooth", "invalid")).toMatchObject({
-      motion: "smooth",
-      motionPriority: "performance",
-    });
+      expect(appearance).toEqual({ ...defaultAppearance, motion });
+    }
   });
 
   it("maps legacy motion preferences and preserves the small text size", () => {

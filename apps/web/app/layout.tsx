@@ -37,6 +37,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang={defaultAppearance.language}
       data-palette={defaultAppearance.palette}
       data-palette-mode={defaultAppearance.paletteMode}
+      data-density={defaultAppearance.density}
       data-icon-set={defaultAppearance.iconSet}
       suppressHydrationWarning
     >
