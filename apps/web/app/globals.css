@@ -81,6 +81,10 @@
     --icon-stroke-width: calc(1 + var(--font-weight-normal) / 400);
   }
 
+  :root[data-text-size="smaller"] {
+    --text-step: -0.125rem;
+  }
+
   :root[data-text-size="small"] {
     --text-step: -0.0625rem;
   }
@@ -287,6 +291,64 @@ html:has(.mobile-sidebar[open]) {
 }
 
 @layer components {
+  @media (forced-colors: none) {
+    .appearance-slider {
+      --slider-track: var(--color-neutral-200);
+      --thumb-size: 1rem;
+      --track-height: 0.375rem;
+      appearance: none;
+      background: transparent;
+    }
+
+    :root.dark .appearance-slider {
+      --slider-track: var(--color-neutral-500);
+    }
+
+    .appearance-slider::-webkit-slider-runnable-track {
+      /* The thumb travels between the two inset centers. */
+      --fill: calc(
+        var(--thumb-size) / 2 + (100% - var(--thumb-size)) *
+          var(--slider-progress)
+      );
+      height: var(--track-height);
+      border-radius: 999px;
+      background: linear-gradient(
+        to right,
+        var(--primary) var(--fill),
+        var(--slider-track) 0
+      );
+    }
+
+    .appearance-slider::-webkit-slider-thumb {
+      appearance: none;
+      width: var(--thumb-size);
+      height: var(--thumb-size);
+      margin-top: calc((var(--track-height) - var(--thumb-size)) / 2);
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .appearance-slider::-moz-range-track {
+      height: var(--track-height);
+      border-radius: 999px;
+      background: var(--slider-track);
+    }
+
+    .appearance-slider::-moz-range-progress {
+      height: var(--track-height);
+      border-radius: 999px;
+      background: var(--primary);
+    }
+
+    .appearance-slider::-moz-range-thumb {
+      width: var(--thumb-size);
+      height: var(--thumb-size);
+      border: none;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+  }
+
   [data-slot="button"],
   [data-slot="input"],
   [data-slot="select"] {

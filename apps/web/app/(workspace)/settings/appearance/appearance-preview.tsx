@@ -1,4 +1,5 @@
 import {
+  BrainCircuit,
   BriefcaseBusiness,
   FileText,
   Mail,
@@ -248,10 +249,17 @@ export function AppearancePreview({
       )}
       {setting === "textSize" && (
         <div className="flex h-full flex-col items-center justify-center gap-1 px-(--control-padding)">
-          <p className="text-foreground text-base font-medium">
-            Thực tập sinh Frontend
+          <p className="text-foreground flex items-center gap-2 text-base font-medium">
+            <BrainCircuit
+              aria-hidden="true"
+              className="size-(--icon-size-lg) shrink-0"
+            />
+            Kỹ sư AI
           </p>
-          <p className="text-sm">Mạch Studio · Hà Nội</p>
+          <p className="flex items-center gap-1.5 text-sm">
+            <MapPin aria-hidden="true" className="shrink-0" />
+            Mạch Studio · Hà Nội
+          </p>
         </div>
       )}
       {setting === "density" && <DensityPreview />}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { Check, Monitor, Moon, Plus, Sun } from "@/components/ui/icons";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
@@ -34,7 +34,7 @@ const groups = [
       { setting: "language", label: "Ngôn ngữ hệ thống" },
       { setting: "font", label: "Phông chữ" },
       { setting: "fontWeight", label: "Độ đậm chữ và biểu tượng" },
-      { setting: "textSize", label: "Cỡ chữ" },
+      { setting: "textSize", label: "Cỡ chữ và biểu tượng" },
     ],
   },
   {
@@ -83,6 +83,7 @@ const initialControls = `{
       const selected = options.find(option => option.id === settings[name]);
       const slider = document.getElementById("appearance-" + name);
       slider.value = selected.value;
+      slider.setAttribute("style", "--slider-progress:" + (slider.value - slider.min) / (slider.max - slider.min));
       slider.setAttribute("aria-valuetext", selected.label);
       document.getElementById(slider.id + "-label").textContent = selected.label;
     }
@@ -282,6 +283,8 @@ function TextSlider({
   label: string;
 }) {
   const options = textSliders[setting];
+  const min = options[0].value;
+  const max = options[options.length - 1].value;
   const selected =
     options.find((option) => option.id === appearance[setting]) ?? options[0];
   const id = `appearance-${setting}`;
@@ -294,12 +297,17 @@ function TextSlider({
       <input
         id={id}
         type="range"
-        min={options[0].value}
-        max={options[options.length - 1].value}
+        min={min}
+        max={max}
         step={options[1].value - options[0].value}
         value={selected.value}
         aria-valuetext={selected.label}
-        className="accent-primary block h-(--control-height) w-full cursor-pointer rounded-lg"
+        style={
+          {
+            "--slider-progress": String((selected.value - min) / (max - min)),
+          } as CSSProperties
+        }
+        className="appearance-slider block h-(--control-height) w-full cursor-pointer rounded-lg focus-visible:outline-ring focus-visible:outline-2"
         onChange={(event) => {
           const option = options.find(
             (item) => item.value === event.currentTarget.valueAsNumber,

@@ -51,10 +51,11 @@ export const appearanceOptions = {
     (value) => ({ id: `${value}` as const, label: String(value), value }),
   ),
   textSize: [
-    { id: "small", label: "Nhỏ", value: 0 },
-    { id: "default", label: "Mặc định", value: 1 },
-    { id: "large", label: "Lớn", value: 2 },
-    { id: "larger", label: "Rất lớn", value: 3 },
+    { id: "smaller", label: "Rất nhỏ", value: 0 },
+    { id: "small", label: "Nhỏ", value: 1 },
+    { id: "default", label: "Mặc định", value: 2 },
+    { id: "large", label: "Lớn", value: 3 },
+    { id: "larger", label: "Rất lớn", value: 4 },
   ],
   density: [
     { id: "narrow", label: "Hẹp" },
