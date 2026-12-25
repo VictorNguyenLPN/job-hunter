@@ -6,8 +6,12 @@ import {
   Monitor,
   Moon,
   Plus,
+  RotateCcw,
   Sun,
+  Undo2,
 } from "@/components/ui/icons";
+import { PageHeading } from "@/components/page-heading";
+import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select } from "@/components/ui/select";
 import { Line, Skeleton, SkeletonText } from "@/components/ui/skeleton";
@@ -25,9 +29,11 @@ import {
 } from "@/lib/workspace-appearance";
 import {
   appearanceOptions,
+  defaultAppearance,
   loadAppearance,
   normalizeAppearance,
   type Appearance,
+  type AppearanceSetting,
 } from "../../../../../../assets/brand/appearance";
 
 const themeIcons = { light: Sun, dark: Moon, system: Monitor };
@@ -37,6 +43,15 @@ const textSliders = {
   fontWeight: appearanceOptions.fontWeight,
   textSize: appearanceOptions.textSize,
 };
+
+function isDefaultAppearance(value: Appearance, defaults: Appearance) {
+  return (
+    !value.customColor &&
+    (Object.keys(defaults) as AppearanceSetting[]).every(
+      (key) => value[key] === defaults[key],
+    )
+  );
+}
 
 // The root script has already validated the saved IDs and applied them to <html>.
 const initialControls = `{
@@ -54,6 +69,12 @@ const initialControls = `{
     const picker = document.getElementById("appearance-custom-color");
     picker.value = document.documentElement.style.getPropertyValue("--custom-color") || picker.value;
     picker.parentElement.dataset.selected = String(settings.palette === "custom");
+    const isDefault = (${isDefaultAppearance});
+    document.getElementById("appearance-reset").disabled = isDefault({
+      ...settings,
+      language: document.documentElement.lang,
+      customColor: document.documentElement.style.getPropertyValue("--custom-color"),
+    }, ${JSON.stringify(defaultAppearance)});
     for (const name of ["font", "iconSet"]) {
       document.getElementById("appearance-" + name).value = settings[name];
     }
@@ -412,9 +433,11 @@ function AppearanceSection({
 
 export function AppearanceSettings() {
   const [appearance, setAppearance] = useState(loadAppearance);
+  const [previous, setPrevious] = useState<Appearance>();
 
   useEffect(() => {
     function syncAppearance(event: Event) {
+      setPrevious(undefined);
       setAppearance(
         normalizeAppearance((event as CustomEvent<unknown>).detail),
       );
@@ -425,42 +448,75 @@ export function AppearanceSettings() {
       window.removeEventListener(appearanceChangedEvent, syncAppearance);
   }, []);
 
+  const actionLabel = previous ? "Hoàn tác" : "Khôi phục mặc định";
+  const ActionIcon = previous ? Undo2 : RotateCcw;
+
+  function resetOrUndo() {
+    if (previous) {
+      updateWorkspaceAppearance(previous);
+    } else {
+      updateWorkspaceAppearance(defaultAppearance);
+      setPrevious(appearance);
+    }
+  }
+
   return (
-    <div className="space-y-(--workspace-gap)">
-      <AppearanceSection id="appearance-colors" title="Chủ đề">
-        <div className="py-(--cell-padding)">
-          <ThemePicker appearance={appearance} label="Chế độ hiển thị" />
-        </div>
-        <div className="space-y-(--component-gap) py-(--cell-padding)">
-          <PalettePicker appearance={appearance} label="Bảng màu" />
-          <AppearancePreview setting="palette" />
-        </div>
-      </AppearanceSection>
-      <AppearanceSection
-        id="appearance-text"
-        title="Ngôn ngữ, chữ và biểu tượng"
-      >
-        <TextSettings appearance={appearance} />
-      </AppearanceSection>
-      <AppearanceSection id="appearance-layout" title="Bố cục và hiệu ứng">
-        <div className="space-y-(--component-gap) py-(--cell-padding)">
-          <AppearanceOptions
-            setting="density"
-            label="Mật độ hiển thị"
-            appearance={appearance}
-          />
-          <DensityPreview />
-        </div>
-        <div className="space-y-(--component-gap) py-(--cell-padding)">
-          <AppearanceOptions
-            setting="motion"
-            label="Hiệu ứng"
-            appearance={appearance}
-          />
-          <MotionPreview key={appearance.motion} motion={appearance.motion} />
-        </div>
-      </AppearanceSection>
-      <InitialSettingsScript source={initialControls} />
-    </div>
+    <>
+      <PageHeading
+        title="Giao diện"
+        action={
+          <Button
+            id="appearance-reset"
+            variant="outline"
+            title={actionLabel}
+            aria-label={actionLabel}
+            className="@max-lg:size-(--icon-button-size) @max-lg:p-0"
+            disabled={
+              !previous && isDefaultAppearance(appearance, defaultAppearance)
+            }
+            onClick={resetOrUndo}
+          >
+            <ActionIcon aria-hidden="true" />
+            <span className="hidden @lg:inline">{actionLabel}</span>
+          </Button>
+        }
+      />
+      <div className="space-y-(--workspace-gap)">
+        <AppearanceSection id="appearance-colors" title="Chủ đề">
+          <div className="py-(--cell-padding)">
+            <ThemePicker appearance={appearance} label="Chế độ hiển thị" />
+          </div>
+          <div className="space-y-(--component-gap) py-(--cell-padding)">
+            <PalettePicker appearance={appearance} label="Bảng màu" />
+            <AppearancePreview setting="palette" />
+          </div>
+        </AppearanceSection>
+        <AppearanceSection
+          id="appearance-text"
+          title="Ngôn ngữ, chữ và biểu tượng"
+        >
+          <TextSettings appearance={appearance} />
+        </AppearanceSection>
+        <AppearanceSection id="appearance-layout" title="Bố cục và hiệu ứng">
+          <div className="space-y-(--component-gap) py-(--cell-padding)">
+            <AppearanceOptions
+              setting="density"
+              label="Mật độ hiển thị"
+              appearance={appearance}
+            />
+            <DensityPreview />
+          </div>
+          <div className="space-y-(--component-gap) py-(--cell-padding)">
+            <AppearanceOptions
+              setting="motion"
+              label="Hiệu ứng"
+              appearance={appearance}
+            />
+            <MotionPreview key={appearance.motion} motion={appearance.motion} />
+          </div>
+        </AppearanceSection>
+        <InitialSettingsScript source={initialControls} />
+      </div>
+    </>
   );
 }

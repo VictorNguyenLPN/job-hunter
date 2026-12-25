@@ -127,7 +127,12 @@ function PermissionRow({
 function Appearance() {
   return (
     <div className="space-y-(--section-gap)">
-      <PageHeading title="Giao diện" />
+      <PageHeading
+        title="Giao diện"
+        action={
+          <Skeleton className="size-(--icon-button-size) rounded-lg @lg:h-(--button-height) @lg:w-44" />
+        }
+      />
       <div className="space-y-(--workspace-gap)">
         <div className="space-y-(--component-gap)">
           <Line className="w-20 text-xl" />
