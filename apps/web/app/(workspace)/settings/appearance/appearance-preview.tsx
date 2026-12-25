@@ -53,14 +53,14 @@ function ThemeScene({
       className={
         "absolute inset-0 flex items-end justify-center bg-linear-to-br " +
         (dark
-          ? "from-slate-700 via-slate-800 to-indigo-950"
-          : "from-sky-100 via-blue-100 to-slate-200")
+          ? "from-blue-900 via-blue-950 to-slate-950"
+          : "from-sky-500 via-blue-500 to-blue-700")
       }
     >
       {dark ? (
         <Moon className="absolute top-1.5 right-2 size-(--icon-size-sm) fill-slate-300 text-slate-300" />
       ) : (
-        <Sun className="absolute top-1.5 left-2 size-(--icon-size-sm) fill-amber-100 text-amber-500" />
+        <Sun className="absolute top-1.5 left-2 size-(--icon-size-sm) fill-amber-200 text-amber-100" />
       )}
       <div className="bg-card flex h-3/4 w-4/5 overflow-hidden rounded-t-md shadow-sm">
         <div className="bg-sidebar border-border flex w-1/3 flex-col items-center gap-1 border-r p-1">
