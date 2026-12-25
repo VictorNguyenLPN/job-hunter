@@ -1,6 +1,7 @@
 import { runInNewContext } from "node:vm";
 import { describe, expect, it, vi } from "vitest";
 import {
+  appearanceOptions,
   defaultAppearance,
   initialAppearanceScript,
   loadAppearance,
@@ -8,6 +9,31 @@ import {
 } from "../assets/brand/appearance";
 
 describe("initial appearance script", () => {
+  it.each([
+    { motion: "fade", motionPriority: "off" },
+    { motion: "none", motionPriority: "effects" },
+  ])(
+    "disables animations on first paint for $motion with $motionPriority priority",
+    (saved) => {
+      const root = {
+        dataset: {},
+        classList: { toggle: vi.fn() },
+        style: { setProperty: vi.fn() },
+      };
+      const storage = { getItem: () => JSON.stringify(saved) };
+      runInNewContext(initialAppearanceScript(), {
+        document: { documentElement: root },
+        localStorage: storage,
+      });
+      expect(root.dataset).toMatchObject({ motion: "none" });
+      expect(root.dataset).not.toHaveProperty("motionPriority");
+      expect(loadAppearance(storage)).toEqual({
+        ...defaultAppearance,
+        motion: "none",
+      });
+    },
+  );
+
   it("applies saved preferences before React loads, including system dark mode", () => {
     const root = {
       dataset: {},
@@ -21,6 +47,7 @@ describe("initial appearance script", () => {
       palette: "ocean",
       paletteMode: "normal",
       font: "geist",
+      iconSet: "phosphor",
       fontWeight: "550",
       textSize: "larger",
       density: "compact",
@@ -48,6 +75,59 @@ describe("initial appearance script", () => {
 });
 
 describe("loadAppearance", () => {
+  it("restores the icon set and falls back to Lucide for unknown or missing sets", () => {
+    let stored = "";
+    const storage = {
+      getItem: () => stored,
+      setItem: (_key: string, value: string) => {
+        stored = value;
+      },
+    };
+    for (const iconSet of ["lucide", "phosphor", "lobehub", "openai"]) {
+      saveAppearance({ iconSet }, storage);
+      expect(loadAppearance(storage).iconSet).toBe(iconSet);
+    }
+    for (const iconSet of [undefined, "obsolete"]) {
+      stored = JSON.stringify({ iconSet, font: "geist" });
+      expect(loadAppearance(storage)).toMatchObject({
+        iconSet: "lucide",
+        font: "geist",
+      });
+    }
+  });
+
+  it("uses five text and icon sizes with the default in the middle", () => {
+    const sizes = appearanceOptions.textSize;
+    expect(sizes.map(({ value }) => value)).toEqual([0, 1, 2, 3, 4]);
+    expect(sizes[2].id).toBe(defaultAppearance.textSize);
+    for (const { id } of sizes) {
+      const saved = loadAppearance({
+        getItem: () => JSON.stringify({ textSize: id }),
+      });
+      expect(saved.textSize).toBe(id);
+    }
+  });
+
+  it("uses three density levels and defaults to the middle level", () => {
+    expect(appearanceOptions.density.map((option) => option.label)).toEqual([
+      "Gọn",
+      "Tiêu chuẩn",
+      "Thoáng",
+    ]);
+    expect(defaultAppearance.density).toBe("compact");
+  });
+
+  it("maps the retired density to the largest remaining level", () => {
+    const appearance = loadAppearance({
+      getItem: () => JSON.stringify({ density: "comfortable", theme: "dark" }),
+    });
+    expect(appearance).toEqual({
+      ...defaultAppearance,
+      theme: "dark",
+      density: "default",
+    });
+  });
+
   it("round-trips the system preference and display options without pinning a color scheme", () => {
     let stored = "";
     const storage = {
