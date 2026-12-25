@@ -39,23 +39,25 @@ The default palette uses these values in the product.
 
 Use the foreground color on the sidebar, cards, secondary controls, and selected items. Informational labels pair the secondary surface with muted text. Both palettes share the success, warning, and destructive colors below.
 
+For primary actions, pair `primary` with `primary-foreground`. Use `primary-border` for the button edge and `ring` for keyboard focus. Derive the hover and pressed fills from the primary color and its foreground so they stay consistent across surfaces.
+
 The **Job Hunter** palette uses these values in **Đầy đủ** mode. The public site uses its own landing page styles.
 
 | Token                                    | Light                 | Dark                  | Use                                             |
 | ---------------------------------------- | --------------------- | --------------------- | ----------------------------------------------- |
 | `background` / `foreground`              | `#FFFFFF` / `#111111` | `#000000` / `#F5F5F5` | Workspace and body text                         |
 | `card` / `card-foreground`               | `#FFFFFF` / `#111111` | `#111111` / `#F5F5F5` | Distinct surfaces such as sign-in or a dialog   |
-| `primary` / `primary-foreground`         | `#8C3F24` / `#FFFFFF` | `#E89A76` / `#111111` | Main action                                     |
+| `primary` / `primary-foreground`         | `#FA8659` / `#35231C` | `#FCC0A9` / `#111111` | Main action                                     |
 | `secondary` / `secondary-foreground`     | `#EEEEEE` / `#242424` | `#242424` / `#EEEEEE` | Supporting actions                              |
 | `muted` / `muted-foreground`             | `#F5F5F5` / `#525252` | `#181818` / `#A3A3A3` | Quiet surfaces and supporting text              |
-| `accent` / `accent-foreground`           | `#F5EAE5` / `#78361F` | `#251711` / `#F2AB8D` | Selection and low-emphasis highlights           |
+| `accent` / `accent-foreground`           | `#FEE7DE` / `#573427` | `#40281F` / `#F7D4C6` | Selection and low-emphasis highlights           |
 | `success` / `success-foreground`         | `#EAF2EC` / `#285037` | `#14231A` / `#B9DDC2` | Confirmed facts and approved revisions          |
 | `warning` / `warning-foreground`         | `#F7EEDC` / `#664411` | `#2A2113` / `#ECCC90` | Facts to verify and revisions awaiting approval |
 | `info` / `info-foreground`               | `#EEEEEE` / `#434343` | `#242424` / `#D6D6D6` | Processing and informational notices            |
 | `destructive` / `destructive-foreground` | `#A12A36` / `#FFFFFF` | `#F3A3A7` / `#341418` | Error states and destructive actions            |
 | `border`                                 | `#DEDEDE`             | `#333333`             | Section dividers                                |
 | `input`                                  | `#858585`             | `#737373`             | Visible control boundaries                      |
-| `ring`                                   | `#8C3F24`             | `#E89A76`             | Keyboard focus                                  |
+| `ring`                                   | `#A2573A`             | `#FCB093`             | Keyboard focus                                  |
 
 ## Layout and typography
 
@@ -85,7 +87,7 @@ The **Job Hunter** palette uses these values in **Đầy đủ** mode. The publi
 
 Use the shared styles in [the product stylesheet](../apps/web/app/globals.css) for signed-in pages, authentication forms, and dialogs.
 
-- Place the page title and its primary action above the content. Put each section heading above its panel, with related actions on the same line when space allows. Use `--workspace-gap` between sections and `--cell-padding` between the heading and panel.
+- Place the page title and its primary action above the content. Put each section heading above its panel, with related actions on the same line when space allows. Use `--workspace-gap` between sections, `--section-gap` between nested groups, and `--component-gap` between headings, panels, and previews. Keep panel padding independent of these gaps.
 - Use `workspace-panel` for the card surface, thin border, 10 px radius, and subtle shadow. Use `workspace-rows` for inset dividers and horizontal padding in a group of rows. Use `--panel-padding` for standalone forms and empty states. Tables can extend to the panel edges.
 - In list and table rows, use `row-icon` to align leading icons at the active density. Tint the background with the icon color when the title has secondary text. Use `bg-transparent` for a title alone.
 - Align each setting's label and optional description on the left and the control on the right. Stack long fields when the panel is narrow. Place previews and sliders below the label. Use `--cell-padding` for setting rows and `--row-padding` for compact lists.
@@ -115,11 +117,11 @@ Use the shared styles in [the product stylesheet](../apps/web/app/globals.css) f
 | Palette mode | `full`        | Use `data-palette-mode` on the document and theme previews. **Đơn giản** (`normal`) colors primary actions, selected controls, text selection, and focus. **Đầy đủ** (`full`) also tints surfaces, dividers, and navigation. Keep status colors independent of the palette. |
 | Language     | `vi`          | Add the locale ID and its translated messages. Use the selected language on the document and for localized formatting.                                                                                                                                                      |
 | Font         | `openai-sans` | Register the font stack and its CSS variable. For a webfont, confirm deployment rights and verify the original files cover the required weights and Vietnamese glyphs before enabling it.                                                                                   |
-| Weight       | `400`         | Use 50-unit steps from 200 to 600 for body text. Derive medium and semibold weights from the selected base. Scale Lucide strokes from 1.5 to 2.5, with 2 at weight 400.                                                                                                     |
-| Text size    | `default`     | Scale interface text with the shared type tokens. Keep the CV template's own typography.                                                                                                                                                                                    |
-| Density      | `default`     | Use the same spacing and control tokens for live components, previews, and loading states. Minimum control heights are 44, 46, 48, and 52 px from narrow to comfortable. Preserve 44 px touch targets.                                                                      |
-| Motion       | `smooth`      | Apply the selected motion to menus and previews. Honor the system preference for reduced motion.                                                                                                                                                                            |
-| Motion priority | `performance` | Group the priority with motion and share one preview. **Độ mượt** shortens transitions and limits secondary animations. **Nhiều hiệu ứng** adds feedback to controls, lists, and loading states. Disable the priority control when motion is off and retain the selected value. |
+| Icon set     | `lucide`      | Use Lucide, Phosphor, LobeHub, or OpenAI for workspace controls, navigation, and previews. LobeHub uses Lucide and Lobe UI extensions. OpenAI uses Apps SDK UI icons with Lucide for missing roles. Apply the saved set on first paint and keep brand marks independent.    |
+| Weight       | `400`         | Use 50-unit steps from 200 to 600 for body text. Derive medium and semibold weights from the selected base. Scale Lucide strokes from 1.5 to 2.5 and adjust Phosphor and OpenAI outlines at the same steps.                                                                 |
+| Text size    | `default`     | Scale interface text and icons together across five sizes from 14 to 18 px in 1 px steps at the default root size. Use the body size for standard icons and 0.75×, 1.25×, and 1.5× for other sizes. Preserve button targets and the CV template's typography.               |
+| Density      | `compact`     | **Gọn**, **Tiêu chuẩn**, and **Thoáng** use 44, 46, and 48 px controls. At 768 px and up with a fine pointer and hover, reduce inputs, selects, buttons, and menu rows by 8 px. Keep 44 px touch targets. Restore legacy `comfortable` as `default`.                        |
+| Motion       | `smooth`      | Apply the selected motion to menus and previews. In the sample assistant reply, fade in the whole message or reveal words in sequence. Show the full message immediately when motion is off or reduced.                                                                     |
 
 ## Next.js setup
 
