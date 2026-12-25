@@ -377,7 +377,7 @@ function Usage() {
             ))}
           </div>
           <Skeleton className="h-1.5 w-full rounded-full" />
-          <Skeleton className="h-(--control-height) w-40 rounded-lg" />
+          <SkeletonButton outline>Xem gói hiện tại</SkeletonButton>
         </div>
       </div>
     </>
@@ -473,8 +473,8 @@ export function SettingsSkeleton({ path }: { path: string }) {
     "/settings/trash": (
       <>
         <PageHeading title="Thùng rác" />
-        <div className="workspace-panel grid justify-items-center gap-(--row-padding) px-(--panel-padding) py-[calc(var(--section-gap)+1rem)]">
-          <Skeleton className="size-6" />
+        <div className="workspace-panel grid justify-items-center gap-(--row-padding) px-(--panel-padding) py-[calc(var(--cell-padding)+1.5rem)]">
+          <Skeleton className="size-(--icon-size-xl)" />
           <Line className="w-40 text-sm" />
         </div>
       </>

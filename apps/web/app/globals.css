@@ -309,7 +309,7 @@ html:has(.mobile-sidebar[open]) {
     background-color: var(--popover);
     color: var(--popover-foreground);
     font: inherit;
-    padding: var(--field-gap) var(--control-padding);
+    padding: var(--button-padding-y) var(--button-padding);
   }
 
   @supports (appearance: base-select) and selector(::picker(select)) {
