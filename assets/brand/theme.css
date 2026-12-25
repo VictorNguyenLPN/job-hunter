@@ -43,6 +43,17 @@
   --card-foreground: var(--foreground);
   --primary: var(--foreground);
   --primary-foreground: var(--background);
+  --primary-border: transparent;
+  --primary-hover: color-mix(
+    in srgb,
+    var(--primary) 94%,
+    var(--primary-foreground)
+  );
+  --primary-active: color-mix(
+    in srgb,
+    var(--primary) 90%,
+    var(--primary-foreground)
+  );
   --secondary: #eaeaea;
   --secondary-foreground: var(--foreground);
   --muted: #f5f5f5;
@@ -94,28 +105,21 @@
   --sidebar-ring: var(--muted-foreground);
 }
 
-/* Keep the swatch and its control colors independent of the surface tint. */
-:is(:root, [data-preview-scheme])[data-palette="job-hunter"] {
+/* The official site uses the brand colors without a workspace palette mode. */
+:root[data-palette="job-hunter"]:not([data-palette-mode]) {
   --palette-color: var(--brand-rust);
   --accent: #f5eae5;
   --accent-foreground: #78361f;
   --ring: #8c3f24;
 }
 
-:is(
-    :root,
-    [data-preview-scheme]
-  )[data-palette="job-hunter"][data-palette-mode] {
-  --primary: var(--ring);
-}
-
-:is(:root.dark, [data-preview-scheme="dark"])[data-palette="job-hunter"] {
+:root.dark[data-palette="job-hunter"]:not([data-palette-mode]) {
   --accent: #251711;
   --accent-foreground: #f2ab8d;
   --ring: #e89a76;
 }
 
-/* The public site uses the original Job Hunter palette without a mode. */
+/* Full Job Hunter mode uses the neutral brand surfaces. */
 :is(:root, [data-preview-scheme])[data-palette="job-hunter"]:not(
     [data-palette-mode="normal"]
   ) {
@@ -144,69 +148,43 @@
   --info-foreground: #d6d6d6;
 }
 
-:is(:root, [data-preview-scheme])[data-palette="ocean"] {
-  --accent: #dceafa;
-  --accent-foreground: #254e79;
-  --primary: #315d8c;
-  --ring: #3c6b98;
+[data-palette="job-hunter"]:is([data-palette-mode], [data-preview-scheme]) {
+  --palette-color: #fa8659;
 }
 
-:is(:root.dark, [data-preview-scheme="dark"])[data-palette="ocean"] {
-  --accent: #283f58;
-  --accent-foreground: #bfdcff;
-  --primary: #a8c9ec;
-  --ring: #a1c5ec;
+[data-palette="ocean"] {
+  --palette-color: #54a9ff;
 }
 
-:is(:root, [data-preview-scheme])[data-palette="sage"] {
-  --accent: #dfede3;
-  --accent-foreground: #2d5942;
-  --primary: #326148;
-  --ring: #48765c;
+[data-palette="sage"] {
+  --palette-color: #64c792;
 }
 
-:is(:root.dark, [data-preview-scheme="dark"])[data-palette="sage"] {
-  --accent: #304a3b;
-  --accent-foreground: #c1e5cd;
-  --primary: #acd3ba;
-  --ring: #a3c8af;
-}
-
-:is(:root, [data-preview-scheme])[data-palette="lavender"] {
-  --accent: #eae4f6;
-  --accent-foreground: #583e80;
-  --primary: #654b8a;
-  --ring: #735994;
-}
-
-:is(:root.dark, [data-preview-scheme="dark"])[data-palette="lavender"] {
-  --accent: #453956;
-  --accent-foreground: #dfcff8;
-  --primary: #ccbae8;
-  --ring: #c7b0e6;
+[data-palette="lavender"] {
+  --palette-color: #b69afb;
 }
 
 [data-palette="rose"] {
-  --palette-color: #d64b76;
+  --palette-color: #fc7fa7;
 }
 
 [data-palette="amber"] {
-  --palette-color: #e0931d;
+  --palette-color: #ffbc45;
 }
 
 [data-palette="teal"] {
-  --palette-color: #219f92;
+  --palette-color: #42c8b9;
 }
 
 [data-palette="indigo"] {
-  --palette-color: #565ed0;
+  --palette-color: #8b92ff;
 }
 
 [data-palette="custom"] {
   --palette-color: var(--custom-color);
 }
 
-/* Use the same surface scale for presets and the custom picker. */
+/* Tint workspace surfaces only in full mode. */
 :is(:root, [data-preview-scheme])[data-palette-mode="full"]:not(
     [data-palette="default"],
     [data-palette="job-hunter"]
@@ -217,26 +195,57 @@
   --muted: color-mix(in srgb, var(--palette-color) 9%, var(--card));
   --secondary: color-mix(in srgb, var(--palette-color) 15%, var(--card));
   --border: color-mix(in srgb, var(--palette-color) 12%, #e5e5e5);
+  --input: color-mix(in srgb, var(--palette-color) 15%, #727272);
 }
 
 :is(:root.dark, [data-preview-scheme="dark"])[data-palette-mode="full"]:not(
     [data-palette="default"],
     [data-palette="job-hunter"]
   ) {
-  --background: color-mix(in srgb, var(--palette-color) 6%, #1a1a1a);
-  --card: color-mix(in srgb, var(--palette-color) 8%, #212121);
-  --sidebar: color-mix(in srgb, var(--palette-color) 5%, #151515);
+  --background: color-mix(in srgb, var(--palette-color) 8%, #212121);
+  --card: color-mix(in srgb, var(--palette-color) 10%, #272727);
+  --sidebar: color-mix(in srgb, var(--palette-color) 8%, #181818);
+  --muted-foreground: #bfbfbf;
   --border: color-mix(in srgb, var(--palette-color) 12%, #404040);
+  --input: color-mix(in srgb, var(--palette-color) 15%, #8b8b8b);
 }
 
-/* The swatch keeps the chosen color. Keep text legible on the controls. */
-:is(:root, [data-preview-scheme]):is(
-  [data-palette="rose"],
-  [data-palette="amber"],
-  [data-palette="teal"],
-  [data-palette="indigo"],
-  [data-palette="custom"]
-) {
+/* Keep the button edge close to the fill and reserve the stronger ring for focus. */
+:is(:root, [data-preview-scheme])[data-palette-mode]:not(
+    [data-palette="default"],
+    [data-palette="custom"]
+  ) {
+  --primary: var(--palette-color);
+  --primary-foreground: color-mix(in srgb, var(--palette-color) 16%, #101010);
+  --primary-border: color-mix(
+    in srgb,
+    var(--primary) 68%,
+    var(--primary-foreground)
+  );
+  --accent: color-mix(in srgb, var(--palette-color) 20%, var(--card));
+  --accent-foreground: color-mix(
+    in srgb,
+    var(--palette-color) 30%,
+    var(--foreground)
+  );
+  --ring: color-mix(in srgb, var(--palette-color) 65%, black);
+}
+
+:is(:root.dark, [data-preview-scheme="dark"])[data-palette-mode]:not(
+    [data-palette="default"],
+    [data-palette="custom"]
+  ) {
+  --primary: color-mix(in srgb, var(--palette-color) 52%, white);
+  --primary-border: color-mix(
+    in srgb,
+    var(--primary) 88%,
+    var(--primary-foreground)
+  );
+  --ring: color-mix(in srgb, var(--palette-color) 65%, white);
+}
+
+/* Preserve the user's exact swatch and adapt its controls for legibility. */
+:is(:root, [data-preview-scheme])[data-palette="custom"] {
   --accent: color-mix(in srgb, var(--palette-color) 20%, var(--card));
   --accent-foreground: color-mix(
     in srgb,
@@ -247,35 +256,28 @@
   --primary: color-mix(in srgb, var(--palette-color) 44%, black);
 }
 
-:is(:root.dark, [data-preview-scheme="dark"]):is(
-  [data-palette="rose"],
-  [data-palette="amber"],
-  [data-palette="teal"],
-  [data-palette="indigo"],
-  [data-palette="custom"]
-) {
+:is(:root.dark, [data-preview-scheme="dark"])[data-palette="custom"] {
   --ring: color-mix(in srgb, var(--palette-color) 48%, white);
   --primary: color-mix(in srgb, var(--palette-color) 34%, white);
 }
 
 @supports (color: oklch(from red l c h)) {
-  :is(:root, [data-preview-scheme]):is(
-    [data-palette="rose"],
-    [data-palette="amber"],
-    [data-palette="teal"],
-    [data-palette="indigo"],
-    [data-palette="custom"]
-  ) {
-    --primary: oklch(from var(--palette-color) min(l, 0.49) c h);
+  :is(:root, [data-preview-scheme])[data-palette-mode]:not(
+      [data-palette="default"],
+      [data-palette="custom"],
+      .dark,
+      [data-preview-scheme="dark"]
+    ) {
+    --primary-border: oklch(
+      from var(--primary) min(0.65, calc(l - 0.05)) calc(c * 0.85) h
+    );
   }
 
-  :is(:root.dark, [data-preview-scheme="dark"]):is(
-    [data-palette="rose"],
-    [data-palette="amber"],
-    [data-palette="teal"],
-    [data-palette="indigo"],
-    [data-palette="custom"]
-  ) {
+  :is(:root, [data-preview-scheme])[data-palette="custom"] {
+    --primary: oklch(from var(--palette-color) min(l, 0.46) c h);
+  }
+
+  :is(:root.dark, [data-preview-scheme="dark"])[data-palette="custom"] {
     --primary: oklch(from var(--palette-color) max(l, 0.8) c h);
   }
 }
