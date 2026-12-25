@@ -234,7 +234,7 @@ export function ConnectedServices() {
                     </div>
                     <Button
                       variant="ghost"
-                      className="text-destructive mt-(--row-padding) w-full justify-start px-2"
+                      className="text-destructive mt-(--row-padding) w-full justify-start"
                       aria-label={`Ngắt kết nối ${name}`}
                       onClick={() => setConnection(service, false)}
                     >
@@ -280,7 +280,7 @@ export function ConnectedServices() {
               <button
                 key={service.id}
                 type="button"
-                className="hover:bg-muted flex min-h-(--control-height) w-full cursor-pointer items-center gap-(--control-padding) rounded-md px-(--control-padding) py-(--row-padding) text-left text-sm font-medium"
+                className="hover:bg-muted flex min-h-(--button-height) w-full cursor-pointer items-center gap-(--field-gap) rounded-md px-(--button-padding) py-(--button-padding-y) text-left text-sm font-medium"
                 aria-label={`Kết nối ${service.name}`}
                 onClick={() => setConnection(service, true)}
               >

@@ -27,7 +27,7 @@ function Developer() {
                   <SkeletonText>{description}</SkeletonText>
                 </p>
               </div>
-              <Skeleton className="h-(--control-height) w-full rounded-lg" />
+              <Skeleton className="h-(--button-height) w-full rounded-lg" />
             </div>
           ),
         )}
@@ -59,7 +59,7 @@ function Automation() {
           {[0, 1, 2, 3, 4].map((row) => (
             <div key={row} className="settings-field">
               <Line className="w-36 text-sm" />
-              <Skeleton className="h-(--control-height) w-full rounded-lg" />
+              <Skeleton className="h-(--button-height) w-full rounded-lg" />
             </div>
           ))}
           <div className="py-(--cell-padding)">

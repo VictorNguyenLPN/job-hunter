@@ -6,7 +6,7 @@ export function Select({ className, ...props }: ComponentProps<"select">) {
     <select
       data-slot="select"
       className={cn(
-        "border-input bg-background min-h-(--control-height) w-full min-w-0 rounded-lg border px-(--control-padding) text-sm",
+        "border-input bg-background w-full min-w-0 rounded-lg border text-sm",
         className,
       )}
       {...props}

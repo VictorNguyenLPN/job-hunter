@@ -41,8 +41,8 @@ function Applications() {
             </p>
           </div>
           <div className="flex w-full items-center gap-2 sm:w-auto">
-            <Skeleton className="h-(--control-height) flex-1 rounded-lg sm:w-64" />
-            <Skeleton className="size-(--icon-button-size) rounded-lg" />
+            <Skeleton className="h-(--button-height) flex-1 rounded-lg sm:w-64" />
+            <Skeleton className="size-(--button-height) rounded-lg" />
           </div>
         </div>
         <div className="workspace-panel @container">
@@ -79,7 +79,7 @@ function Applications() {
               <Line className="ml-(--row-padding) hidden w-10 @3xl:flex" />
               <div className="col-start-2 px-(--row-padding) @3xl:col-start-auto">
                 <span className="inline-flex items-center gap-2 font-medium">
-                  <Skeleton className="size-4 rounded-full" />
+                  <Skeleton className="size-(--icon-size) rounded-full" />
                   <SkeletonText>Chờ duyệt</SkeletonText>
                 </span>
               </div>
@@ -92,10 +92,10 @@ function Applications() {
               />
               <div className="col-start-3 row-span-2 row-start-1 flex flex-col items-center justify-center @3xl:col-start-auto @3xl:row-span-1 @3xl:flex-row">
                 <div className="grid size-(--icon-button-size) place-items-center">
-                  <Skeleton className="size-4" />
+                  <Skeleton className="size-(--icon-size)" />
                 </div>
                 <div className="grid size-(--icon-button-size) place-items-center">
-                  <Skeleton className="size-4" />
+                  <Skeleton className="size-(--icon-size)" />
                 </div>
               </div>
             </div>
@@ -139,7 +139,7 @@ function Rows({
             <span className="col-start-2 row-start-2 whitespace-nowrap sm:row-span-2 sm:row-start-1">
               {evidence ? (
                 <span className="inline-flex items-center gap-2 text-sm font-medium">
-                  <Skeleton className="size-4" />
+                  <Skeleton className="size-(--icon-size)" />
                   <SkeletonText>Đã xác nhận</SkeletonText>
                 </span>
               ) : (
@@ -151,7 +151,7 @@ function Rows({
               )}
             </span>
           </div>
-          <Skeleton className="size-4" />
+          <Skeleton className="size-(--icon-size)" />
         </div>
       ))}
     </div>
@@ -164,9 +164,9 @@ function DisclosureRows({ count }: { count: number }) {
       {Array.from({ length: count }, (_, row) => (
         <div key={row}>
           <div className="flex min-h-(--control-height) items-center gap-(--control-padding) py-(--row-padding)">
-            <Skeleton className="size-4" />
+            <Skeleton className="size-(--icon-size)" />
             <Line className="w-36 text-sm" />
-            <Skeleton className="ml-auto size-4" />
+            <Skeleton className="ml-auto size-(--icon-size)" />
           </div>
         </div>
       ))}
@@ -190,19 +190,19 @@ function Jobs() {
         <div className="workspace-panel grid grid-cols-[minmax(0,1fr)_auto] items-end gap-(--component-gap) p-(--panel-padding) sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto]">
           <div className="col-span-2 space-y-(--field-gap) sm:col-span-1">
             <Line className="w-12 text-sm" />
-            <Skeleton className="h-(--control-height) w-full rounded-lg" />
+            <Skeleton className="h-(--button-height) w-full rounded-lg" />
           </div>
           <div className="space-y-(--field-gap)">
             <Line className="w-16 text-sm" />
-            <Skeleton className="h-(--control-height) w-full rounded-lg" />
+            <Skeleton className="h-(--button-height) w-full rounded-lg" />
           </div>
-          <Skeleton className="size-(--icon-button-size) rounded-lg" />
+          <Skeleton className="size-(--button-height) rounded-lg" />
         </div>
         <div className="space-y-(--component-gap)">
           <div className="flex h-(--icon-button-size) items-center gap-3">
             <Line className="w-20 text-xl" />
             <Line className="w-10 text-sm" />
-            <Skeleton className="ml-auto size-5" />
+            <Skeleton className="ml-auto size-(--icon-size-lg)" />
           </div>
           <Rows count={5} />
         </div>
@@ -212,8 +212,8 @@ function Jobs() {
               <Line className="w-40 text-xl" />
               <Line className="w-44 text-sm" />
             </div>
-            <Skeleton className="size-5" />
-            <Skeleton className="size-5" />
+            <Skeleton className="size-(--icon-size-lg)" />
+            <Skeleton className="size-(--icon-size-lg)" />
           </div>
           <DisclosureRows count={1} />
         </div>
@@ -249,13 +249,13 @@ function Profile() {
         <div className="workspace-panel space-y-(--cell-padding) p-(--panel-padding)">
           <div className="space-y-(--field-gap)">
             <Line className="w-20 text-sm" />
-            <Skeleton className="h-(--control-height) w-full rounded-lg" />
+            <Skeleton className="h-(--button-height) w-full rounded-lg" />
           </div>
           <div className="space-y-(--field-gap)">
             <Line className="w-16 text-sm" />
             <Skeleton className="h-[calc(var(--control-height)+2.25rem)] w-full rounded-lg" />
           </div>
-          <Skeleton className="h-(--control-height) w-24 rounded-lg" />
+          <SkeletonButton>Lưu hồ sơ</SkeletonButton>
         </div>
       </div>
       <div className="space-y-(--component-gap)">
@@ -272,7 +272,7 @@ function Profile() {
       <div className="space-y-(--component-gap)">
         <div className="flex h-(--icon-button-size) items-center justify-between">
           <Line className="w-40 text-xl" />
-          <Skeleton className="size-5" />
+          <Skeleton className="size-(--icon-size-lg)" />
         </div>
         <Rows count={3} evidence />
       </div>
@@ -288,8 +288,8 @@ function Cv() {
         title="Duyệt CV"
         toolbar={
           <div className="flex min-w-0 items-center gap-2">
-            <Skeleton className="h-(--control-height) w-full rounded-lg @2xl:w-56" />
-            <Skeleton className="hidden size-(--icon-button-size) @2xl:block" />
+            <Skeleton className="h-(--button-height) w-full rounded-lg @2xl:w-56" />
+            <Skeleton className="hidden size-(--button-height) @2xl:block" />
           </div>
         }
       />
@@ -313,8 +313,8 @@ function Cv() {
         <div className="workspace-panel space-y-(--cell-padding) p-(--panel-padding) lg:row-span-2">
           <div className="flex h-(--icon-button-size) items-center gap-3">
             <Line className="mr-auto w-24 text-xl" />
-            <Skeleton className="size-5" />
-            <Skeleton className="size-5" />
+            <Skeleton className="size-(--icon-size-lg)" />
+            <Skeleton className="size-(--icon-size-lg)" />
           </div>
           <div className="space-y-1">
             <Line className="w-24" />
@@ -323,7 +323,7 @@ function Cv() {
           </div>
           <div className="border-border space-y-(--row-padding) border-t pt-(--cell-padding) text-sm">
             <div className="flex items-start gap-2 font-medium">
-              <Skeleton className="mt-0.5 size-4" />
+              <Skeleton className="mt-0.5 size-(--icon-size)" />
               <p>
                 <SkeletonText>{draft.subject}</SkeletonText>
               </p>
@@ -335,7 +335,7 @@ function Cv() {
           </div>
           <div className="border-border border-t pt-(--cell-padding)">
             <span className="inline-flex items-center gap-2 text-sm font-medium">
-              <Skeleton className="size-4" />
+              <Skeleton className="size-(--icon-size)" />
               <SkeletonText>Chờ duyệt</SkeletonText>
             </span>
           </div>
@@ -344,7 +344,7 @@ function Cv() {
               Mô phỏng gửi sau 15 giây. Có thể hủy trước khi gửi.
             </SkeletonText>
           </p>
-          <Skeleton className="mb-(--cell-padding) h-(--control-height) w-full rounded-lg" />
+          <Skeleton className="mb-(--cell-padding) h-(--button-height) w-full rounded-lg" />
         </div>
         <DisclosureRows count={3} />
       </div>

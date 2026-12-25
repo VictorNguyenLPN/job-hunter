@@ -20,8 +20,7 @@ import {
   accountPasswordMinLength,
 } from "@/lib/auth-fields.mts";
 
-const fieldIcon =
-  "text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) -translate-y-1/2";
+const fieldIcon = "input-icon";
 const emailSchema = z.email();
 const emailRequiredMessage = "Nhập địa chỉ email.";
 const emailFormatMessage = "Nhập email đúng định dạng, ví dụ ban@example.com.";
@@ -51,7 +50,7 @@ function PasswordField({
           name={id}
           type={showPassword ? "text" : "password"}
           autoComplete={signingUp ? "new-password" : "current-password"}
-          className="h-(--control-height) pr-[calc(var(--icon-button-size)+0.25rem)] pl-[calc(var(--control-padding)+1.75rem)]"
+          className="pr-[calc(var(--button-height)+0.25rem)]"
           aria-describedby={
             showRequirements ? "password-requirements" : undefined
           }
@@ -173,7 +172,6 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
               id="name"
               name="name"
               autoComplete="name"
-              className="h-(--control-height) pl-[calc(var(--control-padding)+1.75rem)]"
               maxLength={accountNameLimit}
               required
             />
@@ -193,7 +191,6 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
             autoCapitalize="none"
             spellCheck={false}
             placeholder="ban@example.com"
-            className="h-(--control-height) pl-[calc(var(--control-padding)+1.75rem)]"
             aria-invalid={Boolean(emailError)}
             aria-describedby={emailError ? "email-error" : undefined}
             onChange={() => setEmailError("")}
@@ -235,7 +232,7 @@ export function CredentialsForm({ mode }: { mode: "sign-in" | "sign-up" }) {
       <Button
         type="submit"
         disabled={pending}
-        className="h-(--control-height) w-full"
+        className="w-full"
       >
         {signingUp
           ? pending

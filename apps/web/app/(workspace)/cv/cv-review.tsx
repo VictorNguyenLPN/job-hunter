@@ -341,7 +341,7 @@ export function CvReview({ jobId }: { jobId?: string }) {
                 asChild
                 variant="ghost"
                 size="icon"
-                className="hidden @2xl:inline-flex"
+                className="hidden size-(--button-height) min-h-(--button-height) @2xl:inline-flex"
               >
                 <Link href="/" title="Về tổng quan" aria-label="Về tổng quan">
                   <ArrowLeft aria-hidden="true" />

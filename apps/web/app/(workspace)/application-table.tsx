@@ -146,15 +146,12 @@ export function ApplicationTable() {
         </div>
         <div className="flex w-full items-center gap-2 sm:w-auto">
           <div className="relative min-w-0 flex-1 sm:w-64">
-            <Search
-              className="text-muted-foreground pointer-events-none absolute top-1/2 left-(--control-padding) -translate-y-1/2"
-              aria-hidden="true"
-            />
+            <Search className="input-icon" aria-hidden="true" />
             <Input
               type="search"
               aria-label="Tìm đơn ứng tuyển"
               placeholder="Vị trí, công ty"
-              className="pl-[calc(var(--control-padding)+1.75rem)] text-sm"
+              className="text-sm"
               value={query}
               onChange={(event) => {
                 setQuery(event.target.value);
@@ -167,11 +164,8 @@ export function ApplicationTable() {
             icon={SlidersHorizontal}
             aria-expanded={showFilters}
             aria-controls="application-filters"
-            className={
-              showFilters || filter !== "all" || sort !== "recent"
-                ? "bg-accent text-accent-foreground"
-                : ""
-            }
+            className="size-(--button-height) min-h-(--button-height) data-[active=true]:bg-accent data-[active=true]:text-accent-foreground"
+            data-active={showFilters || filter !== "all" || sort !== "recent"}
             onClick={() => setShowFilters(!showFilters)}
           />
         </div>

@@ -21,7 +21,7 @@ import { authClient } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 
 const itemClass =
-  "flex min-h-(--control-height) cursor-pointer items-center gap-(--control-padding) rounded-md px-(--control-padding) text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:shrink-0";
+  "flex min-h-(--button-height) cursor-pointer items-center gap-(--field-gap) rounded-md px-(--button-padding) py-(--button-padding-y) text-sm font-medium focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_svg]:shrink-0";
 const actionClass = cn(itemClass, "md:data-highlighted:bg-muted");
 
 function HelpMenuItems({

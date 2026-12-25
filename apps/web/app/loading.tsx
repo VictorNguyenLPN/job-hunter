@@ -21,7 +21,7 @@ function SidebarLoading({ settings }: { settings: boolean }) {
         ) : (
           <BrandLink variant="wordmark" />
         )}
-        <Skeleton className="size-5" />
+        <Skeleton className="size-(--icon-size-lg)" />
       </div>
       <div className="space-y-(--component-gap)">
         {(settings ? [4, 3] : [4]).map((count, index) => (
@@ -35,7 +35,7 @@ function SidebarLoading({ settings }: { settings: boolean }) {
                   key={row}
                   className="flex min-h-(--control-height) items-center gap-(--control-padding) py-(--row-padding) pl-(--control-padding)"
                 >
-                  <Skeleton className="size-5" />
+                  <Skeleton className="size-(--icon-size-lg)" />
                   <Line className="w-24 text-sm leading-5" />
                 </div>
               ))}

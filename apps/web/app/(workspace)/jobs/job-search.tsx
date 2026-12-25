@@ -173,6 +173,7 @@ export function JobSearch() {
           label="Tìm việc làm"
           icon={Search}
           variant="default"
+          className="size-(--button-height) min-h-(--button-height)"
           type="submit"
         />
       </form>

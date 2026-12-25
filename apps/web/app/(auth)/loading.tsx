@@ -12,11 +12,11 @@ export default function AuthLoading() {
         {Array.from({ length: signingUp ? 4 : 2 }, (_, index) => (
           <div key={index} className="space-y-(--field-gap)">
             <Line className="w-20 text-sm" />
-            <Skeleton className="h-(--control-height) w-full rounded-lg" />
+            <Skeleton className="h-(--button-height) w-full rounded-lg" />
             {signingUp && index === 2 && <Line className="w-28 text-xs" />}
           </div>
         ))}
-        <Skeleton className="h-(--control-height) w-full rounded-lg" />
+        <Skeleton className="h-(--button-height) w-full rounded-lg" />
       </div>
       <div className="flex h-(--control-height) items-center justify-center">
         <Line className="w-48 text-sm" />
